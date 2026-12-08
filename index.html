@@ -262,6 +262,25 @@ textarea.fld{min-height:170px;resize:vertical}
 .pv{border:1px dashed #8fb9dc;border-radius:10px;padding:10px 14px;background:linear-gradient(#f4fbff,#fff)}
 .pv summary{cursor:pointer;color:#1f6fd0;font-size:14px;min-height:28px}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+#vLock{display:grid;place-items:center;padding:18px 0}
+.lock19{width:min(380px,100%);display:grid;justify-items:center;gap:8px;text-align:center;color:#fff;padding:22px 20px 18px;border-radius:12px;
+background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(#1a3cff,#0a2be0 60%,#0820b8);
+border:3px solid #fff;box-shadow:0 0 0 1px #0820b8,0 8px 20px rgba(8,30,150,.35)}
+.lock19 .lkic{width:36px;height:36px;shape-rendering:crispEdges}
+.lock19 b{font:20px DotGothic16,monospace;letter-spacing:.04em;color:#ffe100;text-shadow:2px 2px 0 #0820b8}
+.lock19 p{margin:0;font-size:14px;line-height:1.5}
+.lock19 form{display:flex;gap:6px;width:100%;margin-top:4px}
+.lock19 input{flex:1;height:42px;border:2px solid #fff;border-radius:0;background:rgba(255,255,255,.95);color:#0a2be0;font:16px DotGothic16,monospace;letter-spacing:.12em;padding:0 10px;outline:none}
+.lock19 input:focus{box-shadow:0 0 0 3px #ffe100}
+.lock19 button{height:42px;padding:0 16px;border:2px solid #fff;border-radius:0;background:#ffe100;color:#0a2be0;font:15px DotGothic16,monospace;box-shadow:3px 3px 0 #0820b8}
+.lock19 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0820b8}
+.lkhint{image-rendering:pixelated;justify-self:start;opacity:.95}
+.lkerr{min-height:1.2em;font:13px DotGothic16,monospace;color:#ffd0e4}
+.lock19.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.b19{display:inline-grid;place-items:center;font:11px/1 DotGothic16,monospace;color:#fff;background:#ff2a6d;border-radius:4px;padding:2px 5px;margin-right:6px;vertical-align:2px}
+.it.locked{background:linear-gradient(#eef2ff,#dfe6ff);border-color:#b8c6ff}
+.it.locked .t b{color:#2a3fb5}
 </style>
   <section class="win" id="wOOC" role="dialog" aria-modal="true" aria-labelledby="tOOC" hidden>
     <div class="tb"><span class="ic"></span><b id="tOOC">OOC.exe</b><button class="wb" data-min aria-label="최소화">–</button><button class="wb" data-max aria-label="최대화">□</button><button class="wb x" data-close aria-label="닫기">✕</button></div>
@@ -269,7 +288,8 @@ textarea.fld{min-height:170px;resize:vertical}
     <div class="pane">
       <div id="viewer">
         <div class="empty" id="vEmpty">다람쥐 초콜릿(목록)에서 OOC를 골라 주세요.</div>
-        <article id="vFull" hidden><div class="vmeta"><span id="vNum"></span><span id="vDate"></span></div><h2 class="vtitle" id="vTitle"></h2><div class="vbody" id="vBody"></div></article>
+        <div id="vLock" hidden></div>
+        <article id="vFull" hidden><div class="vmeta"><span id="vNum"></span><span id="vDate"></span><span class="b19" id="v19" hidden>19</span></div><h2 class="vtitle" id="vTitle"></h2><div class="vbody" id="vBody"></div></article>
       </div>
       <form class="ed" id="editor" hidden>
         <div class="edh"><span class="tag0" id="edTag">NEW</span><span id="edHead">새 OOC 쓰기</span></div>
@@ -277,6 +297,7 @@ textarea.fld{min-height:170px;resize:vertical}
         <label class="lbl">OOC 내용<textarea class="fld" id="eBody"></textarea></label>
         <label class="lbl">해시태그 (최대 3개, 띄어쓰기로 구분)<input class="fld" id="eTags" autocomplete="off" placeholder="#태그 #태그 #태그"></label>
         <div class="hint" id="tagPrev"></div>
+        <div class="hint">#19금 을 넣으면 내용이 비밀번호로 잠겨서 게시돼요</div>
         <div class="row2">
           <label class="lbl">링크 미리보기 이미지 업로드<input class="fld" id="eImg" type="file" accept="image/*"></label>
           <label class="lbl">또는 이미지 링크 (https://)<input class="fld" id="eUrl" type="url" placeholder="https://…/image.jpg" autocomplete="off"></label>
@@ -364,10 +385,14 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const KV = {s:'3b5d9c43d4813992aee5a4701bea48fe', h:'e8b62849e3a73986b1dfa529e639114a58e67837b2110aa3a5ec8f6442016f66', i:310000};
 // GitHub 토큰: 호스트 키로만 풀리는 AES-GCM 암호문
 const TK = {"s":"050811932eab6a185ab1ceef2edfae2e","iv":"79d510cf5801ce995ab97d57","ct":"n6N5gQtcAzTciLGJvtcnJ/cEohA/nrjhKXBtXwELcgJGXBRDDVsJw9RI1gvro7C7ayeumq3D4GP0gNKTPN8YH3pWc2daL1ElQmBTCOddqy0EVS2LHEHZJjgtzRY+HaQI46DRa0F1Iqa7fFDNeg=="};
+// 19금 잠금: 비밀번호 확인용 암호문(AD), 호스트 키로만 풀리는 비밀번호 사본(AP). 비밀번호 원문 없음.
+const AD = {"s":"594d779b5f7df80e0d5792d644afc038","iv":"c175d20ead632c3c11809fab","ct":"4WeVzR5Nv9hI6VbOUuHlCF4Gs0fw8QBHRjpe0Q4="};
+const AP = {"s":"0d80f0b6a1018427dd5ac665cdfa8afd","iv":"c299ac0dfe6370cfbbc0fe5f","ct":"r3J6Nzy7ZKoJOfilNI5p4beUu5jJ9Q=="};
+const ADULT='19금';
 const GH = {owner:'bear-care-club', repo:'fluffy-lovely', branch:'main'};
 const SITE = 'https://bear-care-club.github.io/fluffy-lovely/';
 const EMBED = JSON.parse($('#ooc-data').textContent || '{}');
-const S = {live:new Map(), list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, at:EMBED.exportedAt||0, view:'all', tagF:null, win:null, cur:null, editId:null, draftImg:'', host:false, token:null, ver:0, pubVer:0, listEdit:false, flash:null, drag:null};
+const S = {live:new Map(), list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, at:EMBED.exportedAt||0, view:'all', tagF:null, win:null, cur:null, editId:null, draftImg:'', host:false, token:null, adultKey:null, ver:0, pubVer:0, listEdit:false, flash:null, drag:null};
 
 /* ========== 장식 생성 ========== */
 const NS='http://www.w3.org/2000/svg';
@@ -597,9 +622,47 @@ const fmt=ms=>{const d=new Date(ms);return d.getFullYear()+'.'+pad(d.getMonth()+
 const imgSrc=v=>v&&(v.startsWith('data:image/')||v.startsWith('https://')||/^img\/[\w.-]+$/.test(v))?v:'';
 const linkOf=it=>SITE+'ooc/'+it.n+'/';
 const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const full=it=>(it.title||'')+'\n\n'+(it.body||'');
+const full=it=>it.lock?'':(it.title||'')+'\n\n'+(it.body||'');
 const tagsOf=it=>Array.isArray(it.tags)?it.tags:[];
 function parseTags(str){const out=[];for(const t of String(str).split(/[\s,]+/)){const v=t.replace(/^#+/,'').trim().slice(0,20);if(v&&!out.includes(v))out.push(v)}return out}
+const isAdult=it=>tagsOf(it).includes(ADULT);
+/* ========== 19금 암호화 ========== */
+const b64e=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pbk(pass,salt,use){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hx(salt),iterations:310000},b,{name:'AES-GCM',length:256},false,use)}
+async function encS(k,str){const iv=crypto.getRandomValues(new Uint8Array(12));return {iv:hex(iv),ct:b64e(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(str)))}}
+async function decS(k,o){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hx(o.iv)},k,b64d(o.ct)))}
+async function tryAdult(pw){
+  if(!(window.crypto&&crypto.subtle))return false;
+  const k=await pbk('fluffylove-19:'+String(pw).trim().toUpperCase(),AD.s,['encrypt','decrypt']);
+  try{if(await decS(k,AD)!=='fluffylove-19')return false}catch(e){return false}
+  S.adultKey=k;await openAll();return true}
+async function openItem(it){if(!it.lock||!S.adultKey)return it;
+  try{const o=Object.assign({},it,JSON.parse(await decS(S.adultKey,it.lock)));delete o.lock;return o}catch(e){return it}}
+async function openAll(){const v=S.ver,l=await Promise.all(S.list.map(openItem));if(v!==S.ver)return;S.list=l;if(S.cur)S.cur=S.list.find(x=>x.n===S.cur.n)||S.cur;render()}
+async function seal(it){const o=Object.assign({},it);if(!isAdult(o)||o.lock)return o;
+  if(!S.adultKey)throw new Error('19금 잠금 키가 없어요. 호스트 키를 다시 입력해 주세요');
+  const p={title:o.title||'',body:o.body||'',img:o.img||''};delete o.title;delete o.body;delete o.img;
+  o.lock=await encS(S.adultKey,JSON.stringify(p));return o}
+// 도트 글씨: 작은 글씨를 계단 모양 그대로(안티에일리어싱 없이) 그려 크게 확대
+async function dotText(cv,text,px){try{await document.fonts.load('700 '+px+'px "Noto Sans KR"')}catch(e){}
+  const g=cv.getContext('2d');g.font='700 '+px+'px "Noto Sans KR",sans-serif';const w=Math.ceil(g.measureText(text).width)+2,h=px+4;
+  cv.width=w;cv.height=h;g.font='700 '+px+'px "Noto Sans KR",sans-serif';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(text,1,h/2+.5);
+  const d=g.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){const on=a[i+3]>105;a[i]=a[i+1]=a[i+2]=255;a[i+3]=on?255:0}g.putImageData(d,0,0);
+  cv.style.width=w*2+'px';cv.style.height=h*2+'px'}
+function lockPanel(sub){
+  const w=document.createElement('div');w.className='lock19';
+  w.innerHTML='<svg class="lkic" viewBox="0 0 12 12" aria-hidden="true"><path fill="#fff" d="M3 2h1V1h4v1h1v3h1v6H2V5h1zM4 5h4V2H4zM5 7v2h2V7z"/></svg>'+
+    '<b>19금 · 잠금</b><p></p><form><input type="password" autocomplete="off" placeholder="PASSWORD" aria-label="19금 비밀번호"><button>확인</button></form>'+
+    '<canvas class="lkhint" role="img" aria-label="비밀번호 힌트: 아기곰!"></canvas><span class="lkerr" role="alert"></span>';
+  w.querySelector('p').textContent=sub||'권한이 필요해요 · 비밀번호를 입력해 주세요';
+  dotText(w.querySelector('.lkhint'),'아기곰!',11);
+  const f=w.querySelector('form'),inp=f.querySelector('input'),err=w.querySelector('.lkerr');
+  f.onsubmit=async e=>{e.preventDefault();const v=inp.value;if(!v.trim()){inp.focus();return}err.textContent='확인 중…';
+    if(await tryAdult(v)){toast('19금 잠금을 풀었어요');return}
+    err.textContent='비밀번호가 달라요';inp.value='';w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');inp.focus()};
+  return w}
 function setTop(){$('#mode').textContent=S.host?'HOST':'GUEST'}
 function changed(delay){S.ver++;setTop();autoPublish(delay);render()}
 
@@ -634,24 +697,26 @@ function renderOOC(){
   const host=S.host,it=S.cur;
   $('#tOOC').textContent=host?'OOC 작성.exe':'OOC.exe';
   $('#viewer').hidden=host;$('#editor').hidden=!host;
-  ['#fCopyT','#fCopyB','#fCopyA','#fShare'].forEach(id=>$(id).hidden=host||!it);
+  const lk=!!(it&&it.lock);
+  ['#fCopyT','#fCopyB','#fCopyA'].forEach(id=>$(id).hidden=host||!it||lk);$('#fShare').hidden=host||!it;
   $('#fNew').hidden=!host;$('#fSave').hidden=!host;
   if(host){setAddr(S.editId!=null?linkOf({n:S.editId}):SITE);stat('#oStat',lastPub||pubText());updPreview();return}
   setAddr(it?linkOf(it):SITE);stat('#oStat','');
-  $('#vEmpty').hidden=!!it;$('#vFull').hidden=!it;
-  if(it){$('#vNum').textContent='#'+it.n;$('#vDate').textContent=fmt(it.created);$('#vTitle').textContent=it.title||'(제목 없음)';$('#vBody').textContent=it.body||''}
+  $('#vEmpty').hidden=!!it;$('#vFull').hidden=!it||lk;
+  const vl=$('#vLock');vl.replaceChildren();vl.hidden=!lk;if(lk){vl.append(lockPanel('#'+it.n+' · 권한이 필요해요 · 비밀번호를 입력해 주세요'));return}
+  if(it){$('#vNum').textContent='#'+it.n;$('#vDate').textContent=fmt(it.created);$('#vTitle').textContent=it.title||'(제목 없음)';$('#v19').hidden=!isAdult(it);$('#vBody').textContent=it.body||''}
 }
-$('#fCopyT').onclick=()=>S.cur&&copy(S.cur.title||'','제목을 복사했어요');
-$('#fCopyB').onclick=()=>S.cur&&copy(S.cur.body||'','내용을 복사했어요');
-$('#fCopyA').onclick=()=>S.cur&&copy(full(S.cur),'전체를 복사했어요');
+$('#fCopyT').onclick=()=>S.cur&&!S.cur.lock&&copy(S.cur.title||'','제목을 복사했어요');
+$('#fCopyB').onclick=()=>S.cur&&!S.cur.lock&&copy(S.cur.body||'','내용을 복사했어요');
+$('#fCopyA').onclick=()=>S.cur&&!S.cur.lock&&copy(full(S.cur),'전체를 복사했어요');
 $('#fShare').onclick=async()=>{if(!S.cur)return;const url=linkOf(S.cur);
-  if(navigator.share){try{await navigator.share({title:'#'+S.cur.n+' '+(S.cur.title||'OOC'),url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'#'+S.cur.n+' '+(S.cur.lock?'19금 OOC':(S.cur.title||'OOC')),url});return}catch(e){if(e&&e.name==='AbortError')return}}
   copy(url,'공유 링크를 복사했어요')};
 
 function updPreview(){
   $('#pTitle').textContent=$('#eTitle').value.trim()||'(제목 없음)';$('#pBody').textContent=$('#eBody').value;
   const tg=parseTags($('#eTags').value),box=$('#tagPrev');box.replaceChildren();
-  tg.slice(0,3).forEach(t=>{const s=document.createElement('span');s.className='tg';s.textContent='#'+t;box.append(s)});
+  tg.slice(0,3).forEach(t=>{const s=document.createElement('span');s.className='tg';s.textContent=(t===ADULT?'🔒 #':'#')+t;box.append(s)});
   if(tg.length>3){const s=document.createElement('span');s.style.color='#c62f6b';s.textContent='3개까지만 저장돼요';box.append(s)}
   const v=S.draftImg;$('#eImgState').textContent=!v?'이미지 없음 · 링크를 공유할 때 카드 이미지로 쓰여요':v.startsWith('https://')?'링크 이미지 사용 중':'업로드 이미지 사용 중';$('#eImgDel').hidden=!v;
 }
@@ -697,14 +762,15 @@ function renderList(){
   const tagNames=[...all.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
   bar.hidden=S.view!=='tag'||!tagNames.length;
   if(S.view==='tag'){const c0=document.createElement('button');c0.className='chip';c0.textContent='모든 태그';c0.setAttribute('aria-pressed',String(!S.tagF));c0.onclick=()=>{S.tagF=null;render()};bar.append(c0);
-    tagNames.forEach(t=>{const c=document.createElement('button');c.className='chip';c.textContent='#'+t+' '+all.get(t);c.setAttribute('aria-pressed',String(S.tagF===t));c.onclick=()=>{S.tagF=t;render()};bar.append(c)})}
+    tagNames.forEach(t=>{const c=document.createElement('button');c.className='chip';c.textContent=(t===ADULT?(S.adultKey?'🔓 #':'🔒 #'):'#')+t+' '+all.get(t);c.setAttribute('aria-pressed',String(S.tagF===t));c.onclick=()=>{S.tagF=t;render()};bar.append(c)})}
   if(!S.list.length){const d=document.createElement('div');d.className='empty';d.textContent=S.host?'아직 OOC가 없어요. 곰 초콜릿(OOC)에서 첫 글을 써 보세요.':'아직 등록된 OOC가 없어요.';box.append(d);return}
   const edit=S.host&&S.listEdit&&S.view==='all';
   if(S.view==='all')S.list.forEach((it,i)=>box.append(row(it,i,S.list.length,edit)));
   else if(S.view==='date'){let last=null;[...S.list].sort((a,b)=>b.created-a.created).forEach(it=>{const g=fmt(it.created);if(g!==last){box.append(head(g));last=g}box.append(row(it))})}
   else{
     const groups=S.tagF?[S.tagF]:tagNames;
-    groups.forEach(t=>{box.append(head('#'+t));S.list.filter(it=>tagsOf(it).includes(t)).forEach(it=>box.append(row(it)))});
+    if(S.tagF===ADULT&&!S.adultKey&&S.list.some(it=>it.lock)){box.append(head('🔒 #'+ADULT),lockPanel('#19금 목록은 잠겨 있어요 · 비밀번호를 입력해 주세요'));return}
+    groups.forEach(t=>{box.append(head((t===ADULT?(S.adultKey?'🔓 #':'🔒 #'):'#')+t));S.list.filter(it=>tagsOf(it).includes(t)).forEach(it=>box.append(row(it)))});
     if(!S.tagF){const none=S.list.filter(it=>!tagsOf(it).length);if(none.length){box.append(head('태그 없음'));none.forEach(it=>box.append(row(it)))}}
   }
   if(S.flash!=null){const r=box.querySelector(`[data-n="${S.flash}"]`);if(r){r.classList.add('flash');r.scrollIntoView({block:'nearest'})}S.flash=null}
@@ -720,23 +786,27 @@ function row(it,i,len,edit){
   const n=document.createElement('span');n.className='n';n.textContent='#'+it.n;
   const t=document.createElement('div');t.className='t';
   const tb=document.createElement('button');tb.style.cssText='all:unset;cursor:pointer;display:grid;gap:2px;min-width:0';
-  const b=document.createElement('b');b.textContent=it.title||'(제목 없음)';const sm=document.createElement('small');sm.textContent=fmt(it.created);tb.append(b,sm);
-  tb.onclick=()=>{if(S.host){copy(full(it),'#'+it.n+' 전체를 복사했어요');return}S.cur=it;history.replaceState(null,'','#ooc-'+it.n);openWin('ooc')};
+  const lck=!!it.lock;if(lck)r.classList.add('locked');
+  const b=document.createElement('b');b.textContent=lck?'🔒 비밀번호가 필요한 OOC':(it.title||'(제목 없음)');
+  if(isAdult(it)&&!lck){const q=document.createElement('span');q.className='b19';q.textContent='19';b.prepend(q)}
+  const sm=document.createElement('small');sm.textContent=lck?'19금 · 잠금 · 권한 필요':fmt(it.created);tb.append(b,sm);
+  tb.onclick=()=>{if(lck){S.cur=it;history.replaceState(null,'','#ooc-'+it.n);openWin('ooc');setTimeout(()=>{const i=$('#vLock input');if(i)i.focus()},50);return}
+    if(S.host){copy(full(it),'#'+it.n+' 전체를 복사했어요');return}S.cur=it;history.replaceState(null,'','#ooc-'+it.n);openWin('ooc')};
   t.append(tb);
   const lr=document.createElement('div');lr.className='lrow';
   const lk=document.createElement('a');lk.className='lnk';lk.href=linkOf(it);lk.target='_blank';lk.rel='noopener';lk.textContent=linkOf(it).replace('https://','');
   const lv=S.live.get(it.n),bg=document.createElement('span');bg.className='badge';
   if(lv===true){bg.dataset.s='ok';bg.textContent='게시됨'}else if(lv===false){bg.dataset.s='wait';bg.textContent='반영 대기'}
   lr.append(lk);if(bg.textContent)lr.append(bg);t.append(lr);
-  if(tagsOf(it).length){const tg=document.createElement('div');tg.className='tags';tagsOf(it).forEach(x=>{const c=document.createElement('button');c.textContent='#'+x;c.onclick=()=>{S.view='tag';S.tagF=x;S.listEdit=false;render()};tg.append(c)});t.append(tg)}
+  if(tagsOf(it).length){const tg=document.createElement('div');tg.className='tags';tagsOf(it).forEach(x=>{const c=document.createElement('button');c.textContent=(x===ADULT?(S.adultKey?'🔓 #':'🔒 #'):'#')+x;c.onclick=()=>{S.view='tag';S.tagF=x;S.listEdit=false;render()};tg.append(c)});t.append(tg)}
   const a=document.createElement('div');a.className='acts';
   const cpL=()=>btn('링크 복사','',()=>copy(linkOf(it),'#'+it.n+' 링크를 복사했어요'));
-  if(!edit)a.append(btn('복사','',()=>copy(full(it),'#'+it.n+' 복사했어요')),cpL());
+  if(!edit){if(lck)a.append(btn('🔒 열기','',()=>tb.onclick()),cpL());else a.append(btn('복사','',()=>copy(full(it),'#'+it.n+' 복사했어요')),cpL())}
   else{
     const up=btn('▲','',()=>moveBy(it.n,-1),'위로'),dn=btn('▼','',()=>moveBy(it.n,1),'아래로');up.disabled=i===0;dn.disabled=i===len-1;
     const del=btn('삭제','del',()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent='정말?';setTimeout(()=>{delete del.dataset.arm;del.textContent='삭제'},3000);return}
       S.list=S.list.filter(x=>x.n!==it.n);if(S.cur&&S.cur.n===it.n)S.cur=null;if(S.editId===it.n)resetEditor();changed(800);toast('#'+it.n+' 삭제했어요')});
-    a.append(up,dn,btn('✎ 편집','',()=>startEdit(it)),cpL(),del);
+    const ed=btn('✎ 편집','',()=>startEdit(it));ed.disabled=lck;a.append(up,dn,ed,cpL(),del);
   }
   r.append(n,t,a);return r;
 }
@@ -748,9 +818,9 @@ function moveTo(from,to){if(from==null||from===to)return;const i=S.list.findInde
 const buildIndex=(items,seq,at)=>{const data=JSON.stringify({exportedAt:at,seq,items}).replace(/</g,'\\u003c');
   return TEMPLATE.replace(/(<script id="ooc-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b)};
 function oocPage(it){
-  const title='#'+it.n+' '+(it.title||'OOC'),tg=tagsOf(it).map(t=>'#'+t).join(' '),
-    desc=((tg?tg+' · ':'')+(it.body||'').replace(/\s+/g,' ')).slice(0,140)||'Fluffy Love OOC',
-    img=it.img?(it.img.startsWith('https://')?it.img:SITE+it.img):'',go='../../#ooc-'+it.n;
+  const ad=isAdult(it),title='#'+it.n+' '+(ad?'🔒 19금 OOC':(it.title||'OOC')),tg=tagsOf(it).map(t=>'#'+t).join(' '),
+    desc=ad?'비밀번호가 필요한 OOC예요':(((tg?tg+' · ':'')+(it.body||'').replace(/\s+/g,' ')).slice(0,140)||'Fluffy Love OOC'),
+    img=ad?'':it.img?(it.img.startsWith('https://')?it.img:SITE+it.img):'',go='../../#ooc-'+it.n;
   return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'+
     '<title>'+escH(title)+'</title>\n<meta name="description" content="'+escH(desc)+'">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Fluffy Love OOC">\n'+
     '<meta property="og:title" content="'+escH(title)+'">\n<meta property="og:description" content="'+escH(desc)+'">\n<meta property="og:url" content="'+escH(linkOf(it))+'">\n'+
@@ -773,7 +843,7 @@ async function ghPublish(){
     const ref=await gh('/git/ref/heads/'+GH.branch),hd=await gh('/git/commits/'+ref.object.sha),tree=await gh('/git/trees/'+hd.tree.sha+'?recursive=1');
     const have=new Set((tree.tree||[]).filter(x=>x.type==='blob').map(x=>x.path)),entries=[],keep=new Set();
     for(const it of items){
-      if(it.img&&it.img.startsWith('data:image/')){
+      if(it.img&&it.img.startsWith('data:image/')&&!isAdult(it)){
         const m=/^data:image\/(\w+);base64,(.+)$/.exec(it.img),path='img/'+it.n+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
         const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:m[2],encoding:'base64'})});
         entries.push({path,mode:'100644',type:'blob',sha:blob.sha});up.push({n:it.n,data:it.img,path});it.img=path;
@@ -781,9 +851,9 @@ async function ghPublish(){
       if(it.img&&it.img.startsWith('img/'))keep.add(it.img);
       const p='ooc/'+it.n+'/index.html';keep.add(p);entries.push({path:p,mode:'100644',type:'blob',content:oocPage(it)});
     }
-    const at=Date.now();
-    entries.push({path:'index.html',mode:'100644',type:'blob',content:buildIndex(items,S.seq,at)});
-    entries.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify({exportedAt:at,seq:S.seq,items})});
+    const at=Date.now(),sealed=await Promise.all(items.map(seal));
+    entries.push({path:'index.html',mode:'100644',type:'blob',content:buildIndex(sealed,S.seq,at)});
+    entries.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify({exportedAt:at,seq:S.seq,items:sealed})});
     if(!have.has('.nojekyll'))entries.push({path:'.nojekyll',mode:'100644',type:'blob',content:''});
     for(const p of have)if((/^ooc\/\d+\/index\.html$/.test(p)||/^img\//.test(p))&&!keep.has(p))entries.push({path:p,mode:'100644',type:'blob',sha:null});
     const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:hd.tree.sha,tree:entries})});
@@ -801,17 +871,18 @@ function autoPublish(delay){if(!S.host)return;clearTimeout(pubT);pubT=setTimeout
 async function runPub(){if(pubBusy){pubAgain=true;return}pubBusy=true;const done=await ghPublish();pubBusy=false;
   if(pubAgain||!done){pubAgain=false;if(S.ver!==S.pubVer&&S.token)runPub()}}
 $('#fPub').onclick=()=>{clearTimeout(pubT);runPub()};
-$('#fBackup').onclick=()=>{const blob=new Blob([buildIndex(S.list,S.seq,Date.now())],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
+$('#fBackup').onclick=async()=>{let l;try{l=await Promise.all(S.list.map(seal))}catch(e){toast(e.message);return}const blob=new Blob([buildIndex(l,S.seq,Date.now())],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('백업용 index.html을 내려받았어요')};
 addEventListener('beforeunload',e=>{if(S.host&&(S.ver!==S.pubVer||pubBusy)){e.preventDefault();e.returnValue=''}});
 
 /* ========== 최신 데이터 ========== */
-function adopt(d){
+async function adopt(d){
   if(!d||!Array.isArray(d.items)||(d.exportedAt||0)<=S.at||S.ver!==S.pubVer)return;
-  S.list=d.items;S.seq=d.seq||0;S.at=d.exportedAt;if(S.cur)S.cur=S.list.find(x=>x.n===S.cur.n)||null;render();
+  const v=S.ver,l=await Promise.all(d.items.map(openItem));if(v!==S.ver||(d.exportedAt||0)<=S.at)return;
+  S.list=l;S.seq=d.seq||0;S.at=d.exportedAt;if(S.cur)S.cur=S.list.find(x=>x.n===S.cur.n)||null;render();
 }
-async function refresh(){try{const r=await fetch(new URL('data.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});if(r.ok)adopt(await r.json())}catch(e){}}
-async function pullLatest(){try{const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/data.json?ref='+GH.branch,{headers:{Accept:'application/vnd.github.raw',Authorization:'Bearer '+S.token},cache:'no-store'});if(r.ok)adopt(await r.json())}catch(e){}}
+async function refresh(){try{const r=await fetch(new URL('data.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});if(r.ok)await adopt(await r.json())}catch(e){}}
+async function pullLatest(){try{const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/data.json?ref='+GH.branch,{headers:{Accept:'application/vnd.github.raw',Authorization:'Bearer '+S.token},cache:'no-store'});if(r.ok)await adopt(await r.json())}catch(e){}}
 
 /* ========== 호스트 키 ========== */
 const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
@@ -839,7 +910,8 @@ async function checkKey(){
   if(!(window.crypto&&crypto.subtle))return setHost(false,'https 주소에서 열어 주세요');
   $('#keyhint').textContent='확인 중…';
   const ok=(await derive(k))===KV.h;if(my!==kseq)return;
-  if(ok){try{S.token=await unlockToken(k)}catch(e){S.token=null}}else S.token=null;
+  if(ok){try{S.token=await unlockToken(k)}catch(e){S.token=null}
+    if(!S.adultKey){try{const kk=await pbk('fluffylove-19pw:'+k,AP.s,['decrypt']);await tryAdult(await decS(kk,AP))}catch(e){}}}else S.token=null;
   if(my!==kseq)return;
   setHost(ok,ok?(S.token?'호스트 모드 ON · 자동 게시 켜짐':'호스트 모드 ON · 토큰 해제 실패'):'키가 달라요');
 }
