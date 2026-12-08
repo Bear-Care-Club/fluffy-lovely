@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fluffy Love OOC</title>
@@ -8,7 +7,7 @@
 <meta property="og:title" content="Fluffy Love OOC">
 <meta property="og:description" content="OOC 백업 · 복사해서 가져가세요">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DotGothic16&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&amp;family=DotGothic16&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE: 키치 + Y2K, 비비드 원색, 사진 같은 실물 질감
    IDEA: 원색 파랑 식탁 위 노란 도자기 접시, 누운 반쪽 레몬, 이리저리 붙인 스티커 / 양옆 세로 초콜릿 조각상
@@ -29,59 +28,59 @@ button{font:inherit;cursor:pointer}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="drop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#000a40" flood-opacity=".42"/></filter>
-    <filter id="dropS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#4a3600" flood-opacity=".3"/></filter>
-    <filter id="blur30" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
-    <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
-    <filter id="frost" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
-    <filter id="gloss" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="28" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".7"/></filter>
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#000a40" flood-opacity=".42"></feDropShadow></filter>
+    <filter id="dropS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#4a3600" flood-opacity=".3"></feDropShadow></filter>
+    <filter id="blur30" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"></feGaussianBlur></filter>
+    <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter>
+    <filter id="frost" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"></feGaussianBlur></filter>
+    <filter id="gloss" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"></feGaussianBlur><feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="28" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"></feDistantLight></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".7"></feComposite></filter>
     <!-- 실물 질감: 확산광(볼륨) × 원색 + 반사광 -->
-    <filter id="choc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b0"/><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".025" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
-      <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.22" result="sh"/>
-      <feSpecularLighting in="b" surfaceScale="10" specularConstant="1.05" specularExponent="38" lighting-color="#fff3e2" result="s"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
-      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".75" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
-    <filter id="detail" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"/>
-      <feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="32" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".7" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
-    <filter id="ceramic" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" result="sh"/>
-      <feSpecularLighting in="b" surfaceScale="6" specularConstant=".8" specularExponent="45" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".6" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
-    <filter id="peel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b0"/><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".07" result="b"/>
-      <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"/>
-      <feSpecularLighting in="b" surfaceScale="9" specularConstant=".9" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
-      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".55" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
-    <filter id="wet" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"/><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".18" result="h"/><feSpecularLighting in="h" surfaceScale="3" specularConstant="1.3" specularExponent="40" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".9"/></filter>
-    <filter id="paper" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"/><feFuncG type="linear" slope=".3" intercept=".76"/><feFuncB type="linear" slope=".3" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="p"/><feDropShadow in="p" dx="6" dy="10" stdDeviation="7" flood-color="#2a1d00" flood-opacity=".35"/></filter>
-    <filter id="stkPaper" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"/><feFuncG type="linear" slope=".3" intercept=".76"/><feFuncB type="linear" slope=".3" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="d" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="d" operator="in" result="p"/><feDropShadow in="p" dx="1.2" dy="2" stdDeviation="1.2" flood-color="#3a2a00" flood-opacity=".26"/></filter>
-    <filter id="flap" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values=".9 0 0 0 0 0 .87 0 0 0 0 0 .8 0 0 0 0 0 1 0" result="t"/><feDropShadow in="t" dx="3" dy="4" stdDeviation="2.4" flood-color="#2a1d00" flood-opacity=".45"/></filter>
-    <filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="21" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".5" intercept=".66"/><feFuncG type="linear" slope=".5" intercept=".66"/><feFuncB type="linear" slope=".5" intercept=".66"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>
-    <filter id="spr" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/><feSpecularLighting in="b" surfaceScale="2.5" specularConstant="1" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".85" result="l"/><feDropShadow in="l" dx="1.2" dy="2.2" stdDeviation="1" flood-color="#1a0d00" flood-opacity=".5"/></filter>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <radialGradient id="rimG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffdf0"/><stop offset=".6" stop-color="#fff2a6"/><stop offset="1" stop-color="#f0d466"/></radialGradient>
-    <radialGradient id="wellG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffef4"/><stop offset=".7" stop-color="#fff5c2"/><stop offset="1" stop-color="#ffec9c"/></radialGradient>
-    <radialGradient id="wellShade"><stop offset=".8" stop-color="#9a7400" stop-opacity="0"/><stop offset="1" stop-color="#9a7400" stop-opacity=".3"/></radialGradient>
-    <radialGradient id="peelG" cx=".62" cy=".32" r=".8"><stop offset="0" stop-color="#fff58a"/><stop offset=".4" stop-color="#ffe41f"/><stop offset=".8" stop-color="#f4c400"/><stop offset="1" stop-color="#d79e00"/></radialGradient>
-    <radialGradient id="pithG"><stop offset=".85" stop-color="#fffef2"/><stop offset="1" stop-color="#fff1b8"/></radialGradient>
-    <radialGradient id="segG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="258" gradientTransform="translate(-30 0) scale(.46 1)"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".35" stop-color="#fff27e" stop-opacity=".92"/><stop offset=".8" stop-color="#ffe43c" stop-opacity=".92"/><stop offset="1" stop-color="#ffd200"/></radialGradient>
-    <radialGradient id="dropG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".04"/><stop offset=".9" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></radialGradient>
-    <radialGradient id="juiceG" cx=".45" cy=".45" r=".55"><stop offset="0" stop-color="#fff6c8" stop-opacity=".5"/><stop offset=".6" stop-color="#ffcf2e" stop-opacity=".62"/><stop offset=".88" stop-color="#e48f00" stop-opacity=".78"/><stop offset="1" stop-color="#8a4f00" stop-opacity=".85"/></radialGradient>
-    <linearGradient id="juiceR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffec8a" stop-opacity=".82"/><stop offset=".5" stop-color="#ffc21a" stop-opacity=".74"/><stop offset="1" stop-color="#e08400" stop-opacity=".86"/></linearGradient>
-    <linearGradient id="juiceW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2" stop-opacity=".45"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".45"/><stop offset="1" stop-color="#d99a00" stop-opacity=".62"/></linearGradient>
-    <linearGradient id="juiceS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a8" stop-opacity=".97"/><stop offset=".45" stop-color="#ffd52a" stop-opacity=".95"/><stop offset="1" stop-color="#ffa600" stop-opacity=".97"/></linearGradient>
-    <radialGradient id="chocD" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#7b4426"/><stop offset=".6" stop-color="#55290f"/><stop offset="1" stop-color="#341707"/></radialGradient>
-    <radialGradient id="chocM" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#b9784a"/><stop offset=".6" stop-color="#8d522a"/><stop offset="1" stop-color="#5e3115"/></radialGradient>
-    <radialGradient id="whiteC" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffcf2"/><stop offset=".7" stop-color="#f4e6c8"/><stop offset="1" stop-color="#e2cca0"/></radialGradient>
-    <radialGradient id="pinkC" cx=".4" cy=".35"><stop offset="0" stop-color="#ffc8d6"/><stop offset="1" stop-color="#f58aa8"/></radialGradient>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eeff"/><stop offset=".55" stop-color="#b9c8ff"/><stop offset="1" stop-color="#7e96ff"/></linearGradient>
-    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9d0de"/><stop offset="1" stop-color="#8d97ac"/></linearGradient>
-    <linearGradient id="heartG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset="1" stop-color="#ff2e88"/></linearGradient>
-    <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3e6"/><stop offset=".3" stop-color="#b3f0ff"/><stop offset=".55" stop-color="#fff6a3"/><stop offset=".8" stop-color="#c9b3ff"/><stop offset="1" stop-color="#b3ffd9"/></linearGradient>
-    <radialGradient id="gelB" cx=".4" cy=".35"><stop offset="0" stop-color="#e6f6ff"/><stop offset="1" stop-color="#3d9bff" stop-opacity=".8"/></radialGradient>
-    <path id="star5" d="M0-30L8.8-12.1 28.5-9.3 14.3 4.6 17.6 24.3 0 15-17.6 24.3-14.3 4.6-28.5-9.3-8.8-12.1Z"/>
-    <path id="heart" d="M0 12C-26-4-22-26-8-24C-3-23 0-19 0-16C0-19 3-23 8-24C22-26 26-4 0 12Z"/>
+    <filter id="choc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n"></feTurbulence><feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b0"></feGaussianBlur><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".025" result="b"></feComposite>
+      <feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"></feDistantLight></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.22" result="sh"></feComposite>
+      <feSpecularLighting in="b" surfaceScale="10" specularConstant="1.05" specularExponent="38" lighting-color="#fff3e2" result="s"><feDistantLight azimuth="225" elevation="38"></feDistantLight></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".75" result="l"></feComposite><feComposite in="l" in2="SourceAlpha" operator="in"></feComposite></filter>
+    <filter id="detail" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"></feGaussianBlur>
+      <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="55"></feDistantLight></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"></feComposite>
+      <feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="32" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"></feDistantLight></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".7" result="l"></feComposite><feComposite in="l" in2="SourceAlpha" operator="in"></feComposite></filter>
+    <filter id="ceramic" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"></feGaussianBlur>
+      <feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="60"></feDistantLight></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" result="sh"></feComposite>
+      <feSpecularLighting in="b" surfaceScale="6" specularConstant=".8" specularExponent="45" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"></feDistantLight></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".6" result="l"></feComposite><feComposite in="l" in2="SourceAlpha" operator="in"></feComposite></filter>
+    <filter id="peel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b0"></feGaussianBlur><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".07" result="b"></feComposite>
+      <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"></feDistantLight></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"></feComposite>
+      <feSpecularLighting in="b" surfaceScale="9" specularConstant=".9" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"></feDistantLight></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".55" result="l"></feComposite><feComposite in="l" in2="SourceAlpha" operator="in"></feComposite></filter>
+    <filter id="wet" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="4" result="n"></feTurbulence><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"></feGaussianBlur><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".18" result="h"></feComposite><feSpecularLighting in="h" surfaceScale="3" specularConstant="1.3" specularExponent="40" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"></feDistantLight></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".9"></feComposite></filter>
+    <filter id="paper" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2" result="n"></feTurbulence><feColorMatrix in="n" type="saturate" values="0" result="g"></feColorMatrix><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"></feFuncR><feFuncG type="linear" slope=".3" intercept=".76"></feFuncG><feFuncB type="linear" slope=".3" intercept=".76"></feFuncB><feFuncA type="linear" slope="0" intercept="1"></feFuncA></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"></feBlend><feComposite in="m" in2="SourceAlpha" operator="in" result="p"></feComposite><feDropShadow in="p" dx="6" dy="10" stdDeviation="7" flood-color="#2a1d00" flood-opacity=".35"></feDropShadow></filter>
+    <filter id="stkPaper" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="11" result="w"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"></feTurbulence><feColorMatrix in="n" type="saturate" values="0" result="g"></feColorMatrix><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"></feFuncR><feFuncG type="linear" slope=".3" intercept=".76"></feFuncG><feFuncB type="linear" slope=".3" intercept=".76"></feFuncB><feFuncA type="linear" slope="0" intercept="1"></feFuncA></feComponentTransfer><feBlend in="d" in2="g2" mode="multiply" result="m"></feBlend><feComposite in="m" in2="d" operator="in" result="p"></feComposite><feDropShadow in="p" dx="1.2" dy="2" stdDeviation="1.2" flood-color="#3a2a00" flood-opacity=".26"></feDropShadow></filter>
+    <filter id="flap" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values=".9 0 0 0 0 0 .87 0 0 0 0 0 .8 0 0 0 0 0 1 0" result="t"></feColorMatrix><feDropShadow in="t" dx="3" dy="4" stdDeviation="2.4" flood-color="#2a1d00" flood-opacity=".45"></feDropShadow></filter>
+    <filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="21" result="n"></feTurbulence><feColorMatrix in="n" type="saturate" values="0" result="g"></feColorMatrix><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".5" intercept=".66"></feFuncR><feFuncG type="linear" slope=".5" intercept=".66"></feFuncG><feFuncB type="linear" slope=".5" intercept=".66"></feFuncB><feFuncA type="linear" slope="0" intercept="1"></feFuncA></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"></feBlend><feComposite in="m" in2="SourceAlpha" operator="in"></feComposite></filter>
+    <filter id="spr" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"></feGaussianBlur><feSpecularLighting in="b" surfaceScale="2.5" specularConstant="1" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"></feDistantLight></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".85" result="l"></feComposite><feDropShadow in="l" dx="1.2" dy="2.2" stdDeviation="1" flood-color="#1a0d00" flood-opacity=".5"></feDropShadow></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+    <radialGradient id="rimG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffdf0"></stop><stop offset=".6" stop-color="#fff2a6"></stop><stop offset="1" stop-color="#f0d466"></stop></radialGradient>
+    <radialGradient id="wellG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffef4"></stop><stop offset=".7" stop-color="#fff5c2"></stop><stop offset="1" stop-color="#ffec9c"></stop></radialGradient>
+    <radialGradient id="wellShade"><stop offset=".8" stop-color="#9a7400" stop-opacity="0"></stop><stop offset="1" stop-color="#9a7400" stop-opacity=".3"></stop></radialGradient>
+    <radialGradient id="peelG" cx=".62" cy=".32" r=".8"><stop offset="0" stop-color="#fff58a"></stop><stop offset=".4" stop-color="#ffe41f"></stop><stop offset=".8" stop-color="#f4c400"></stop><stop offset="1" stop-color="#d79e00"></stop></radialGradient>
+    <radialGradient id="pithG"><stop offset=".85" stop-color="#fffef2"></stop><stop offset="1" stop-color="#fff1b8"></stop></radialGradient>
+    <radialGradient id="segG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="258" gradientTransform="translate(-30 0) scale(.46 1)"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"></stop><stop offset=".35" stop-color="#fff27e" stop-opacity=".92"></stop><stop offset=".8" stop-color="#ffe43c" stop-opacity=".92"></stop><stop offset="1" stop-color="#ffd200"></stop></radialGradient>
+    <radialGradient id="dropG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"></stop><stop offset=".7" stop-color="#fff" stop-opacity=".04"></stop><stop offset=".9" stop-color="#000" stop-opacity=".07"></stop><stop offset="1" stop-color="#000" stop-opacity=".24"></stop></radialGradient>
+    <radialGradient id="juiceG" cx=".45" cy=".45" r=".55"><stop offset="0" stop-color="#fff6c8" stop-opacity=".5"></stop><stop offset=".6" stop-color="#ffcf2e" stop-opacity=".62"></stop><stop offset=".88" stop-color="#e48f00" stop-opacity=".78"></stop><stop offset="1" stop-color="#8a4f00" stop-opacity=".85"></stop></radialGradient>
+    <linearGradient id="juiceR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffec8a" stop-opacity=".82"></stop><stop offset=".5" stop-color="#ffc21a" stop-opacity=".74"></stop><stop offset="1" stop-color="#e08400" stop-opacity=".86"></stop></linearGradient>
+    <linearGradient id="juiceW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2" stop-opacity=".45"></stop><stop offset=".5" stop-color="#ffd84a" stop-opacity=".45"></stop><stop offset="1" stop-color="#d99a00" stop-opacity=".62"></stop></linearGradient>
+    <linearGradient id="juiceS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a8" stop-opacity=".97"></stop><stop offset=".45" stop-color="#ffd52a" stop-opacity=".95"></stop><stop offset="1" stop-color="#ffa600" stop-opacity=".97"></stop></linearGradient>
+    <radialGradient id="chocD" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#7b4426"></stop><stop offset=".6" stop-color="#55290f"></stop><stop offset="1" stop-color="#341707"></stop></radialGradient>
+    <radialGradient id="chocM" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#b9784a"></stop><stop offset=".6" stop-color="#8d522a"></stop><stop offset="1" stop-color="#5e3115"></stop></radialGradient>
+    <radialGradient id="whiteC" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffcf2"></stop><stop offset=".7" stop-color="#f4e6c8"></stop><stop offset="1" stop-color="#e2cca0"></stop></radialGradient>
+    <radialGradient id="pinkC" cx=".4" cy=".35"><stop offset="0" stop-color="#ffc8d6"></stop><stop offset="1" stop-color="#f58aa8"></stop></radialGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eeff"></stop><stop offset=".55" stop-color="#b9c8ff"></stop><stop offset="1" stop-color="#7e96ff"></stop></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset=".5" stop-color="#c9d0de"></stop><stop offset="1" stop-color="#8d97ac"></stop></linearGradient>
+    <linearGradient id="heartG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d9"></stop><stop offset="1" stop-color="#ff2e88"></stop></linearGradient>
+    <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3e6"></stop><stop offset=".3" stop-color="#b3f0ff"></stop><stop offset=".55" stop-color="#fff6a3"></stop><stop offset=".8" stop-color="#c9b3ff"></stop><stop offset="1" stop-color="#b3ffd9"></stop></linearGradient>
+    <radialGradient id="gelB" cx=".4" cy=".35"><stop offset="0" stop-color="#e6f6ff"></stop><stop offset="1" stop-color="#3d9bff" stop-opacity=".8"></stop></radialGradient>
+    <path id="star5" d="M0-30L8.8-12.1 28.5-9.3 14.3 4.6 17.6 24.3 0 15-17.6 24.3-14.3 4.6-28.5-9.3-8.8-12.1Z"></path>
+    <path id="heart" d="M0 12C-26-4-22-26-8-24C-3-23 0-19 0-16C0-19 3-23 8-24C22-26 26-4 0 12Z"></path>
   </defs>
 </svg>
 
@@ -121,77 +120,77 @@ button{font:inherit;cursor:pointer}
 
   <div class="plate">
     <svg viewBox="0 0 1000 1000" aria-hidden="true">
-      <ellipse cx="540" cy="565" rx="470" ry="460" fill="#000a45" opacity=".5" filter="url(#blur30)"/>
-      <circle cx="500" cy="500" r="470" fill="url(#rimG)" filter="url(#ceramic)"/>
-      <circle cx="500" cy="508" r="382" fill="#d9bc56" opacity=".5" filter="url(#blur3)"/>
-      <circle cx="500" cy="500" r="374" fill="url(#wellG)"/>
-      <circle cx="500" cy="500" r="374" fill="url(#wellShade)"/>
-      <path d="M150 360A365 365 0 0 1 400 112" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".5" filter="url(#blur3)"/>
-      <polygon id="spikes" fill="#1f6bff" stroke="#fff" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"/>
+      <ellipse cx="540" cy="565" rx="470" ry="460" fill="#000a45" opacity=".5" filter="url(#blur30)"></ellipse>
+      <circle cx="500" cy="500" r="470" fill="url(#rimG)" filter="url(#ceramic)"></circle>
+      <circle cx="500" cy="508" r="382" fill="#d9bc56" opacity=".5" filter="url(#blur3)"></circle>
+      <circle cx="500" cy="500" r="374" fill="url(#wellG)"></circle>
+      <circle cx="500" cy="500" r="374" fill="url(#wellShade)"></circle>
+      <path d="M150 360A365 365 0 0 1 400 112" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".5" filter="url(#blur3)"></path>
+      <polygon id="spikes" fill="#1f6bff" stroke="#fff" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"></polygon>
 
       <g class="stk" filter="url(#stkPaper)" transform="translate(170 232) rotate(-12) scale(1.25)"><g filter="url(#gloss)">
-        <circle cx="-28" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><circle cx="0" cy="-12" r="26" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><circle cx="26" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="-44" y="-2" width="88" height="22" rx="11" fill="#fff"/>
-        <path d="M-26 18v14a6 6 0 0 0 12 0v-14Z" fill="#ffd84a"/><path d="M-6 18v22a6 6 0 0 0 12 0v-22Z" fill="#7fd3ff"/><path d="M14 18v12a6 6 0 0 0 12 0v-12Z" fill="#ff8fd0"/>
-        <circle cx="-11" cy="-4" r="3.5" fill="#2b2b5a"/><circle cx="11" cy="-4" r="3.5" fill="#2b2b5a"/><path d="M-6 4q6 6 12 0" stroke="#2b2b5a" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="-21" cy="4" rx="5" ry="3" fill="#ffb3cf"/><ellipse cx="21" cy="4" rx="5" ry="3" fill="#ffb3cf"/>
+        <circle cx="-28" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"></circle><circle cx="0" cy="-12" r="26" fill="#fff" stroke="#c9d4ff" stroke-width="2"></circle><circle cx="26" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"></circle><rect x="-44" y="-2" width="88" height="22" rx="11" fill="#fff"></rect>
+        <path d="M-26 18v14a6 6 0 0 0 12 0v-14Z" fill="#ffd84a"></path><path d="M-6 18v22a6 6 0 0 0 12 0v-22Z" fill="#7fd3ff"></path><path d="M14 18v12a6 6 0 0 0 12 0v-12Z" fill="#ff8fd0"></path>
+        <circle cx="-11" cy="-4" r="3.5" fill="#2b2b5a"></circle><circle cx="11" cy="-4" r="3.5" fill="#2b2b5a"></circle><path d="M-6 4q6 6 12 0" stroke="#2b2b5a" stroke-width="3" fill="none" stroke-linecap="round"></path>
+        <ellipse cx="-21" cy="4" rx="5" ry="3" fill="#ffb3cf"></ellipse><ellipse cx="21" cy="4" rx="5" ry="3" fill="#ffb3cf"></ellipse>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(236 652) rotate(14) scale(1.25)"><g filter="url(#gloss)">
-        <ellipse cx="-20" cy="-14" rx="24" ry="18" transform="rotate(-30 -20 -14)" fill="url(#gelB)"/><ellipse cx="20" cy="-14" rx="24" ry="18" transform="rotate(30 20 -14)" fill="url(#gelB)"/>
-        <ellipse cx="-14" cy="14" rx="15" ry="12" fill="url(#gelB)"/><ellipse cx="14" cy="14" rx="15" ry="12" fill="url(#gelB)"/>
-        <rect x="-4" y="-22" width="8" height="46" rx="4" fill="#2758c9"/>
-        <circle cx="-22" cy="-16" r="2" fill="#fff"/><circle cx="24" cy="-10" r="2" fill="#fff"/><circle cx="-12" cy="16" r="1.6" fill="#fff"/><circle cx="16" cy="12" r="1.6" fill="#fff"/>
+        <ellipse cx="-20" cy="-14" rx="24" ry="18" transform="rotate(-30 -20 -14)" fill="url(#gelB)"></ellipse><ellipse cx="20" cy="-14" rx="24" ry="18" transform="rotate(30 20 -14)" fill="url(#gelB)"></ellipse>
+        <ellipse cx="-14" cy="14" rx="15" ry="12" fill="url(#gelB)"></ellipse><ellipse cx="14" cy="14" rx="15" ry="12" fill="url(#gelB)"></ellipse>
+        <rect x="-4" y="-22" width="8" height="46" rx="4" fill="#2758c9"></rect>
+        <circle cx="-22" cy="-16" r="2" fill="#fff"></circle><circle cx="24" cy="-10" r="2" fill="#fff"></circle><circle cx="-12" cy="16" r="1.6" fill="#fff"></circle><circle cx="16" cy="12" r="1.6" fill="#fff"></circle>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(330 806) rotate(8) scale(1.25)"><g filter="url(#gloss)">
-        <path d="M-12-6Q-6-40 14-46M14-46Q22-30 26-4" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14-46q16-8 24 4-14 6-24-4Z" fill="#5ed46a"/>
-        <circle cx="-14" cy="6" r="19" fill="#ff2d4f"/><circle cx="26" cy="8" r="19" fill="#ff2d4f"/><circle cx="-20" cy="-1" r="5.5" fill="#fff" opacity=".85"/><circle cx="20" cy="1" r="5.5" fill="#fff" opacity=".85"/>
+        <path d="M-12-6Q-6-40 14-46M14-46Q22-30 26-4" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M14-46q16-8 24 4-14 6-24-4Z" fill="#5ed46a"></path>
+        <circle cx="-14" cy="6" r="19" fill="#ff2d4f"></circle><circle cx="26" cy="8" r="19" fill="#ff2d4f"></circle><circle cx="-20" cy="-1" r="5.5" fill="#fff" opacity=".85"></circle><circle cx="20" cy="1" r="5.5" fill="#fff" opacity=".85"></circle>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(500 935) rotate(-4) scale(1.2)"><g filter="url(#gloss)">
-        <path d="M-50 18A50 50 0 0 1 50 18" stroke="#ff4f7a" stroke-width="8" fill="none"/><path d="M-41 18A41 41 0 0 1 41 18" stroke="#ffd21f" stroke-width="8" fill="none"/><path d="M-32 18A32 32 0 0 1 32 18" stroke="#3fd07a" stroke-width="8" fill="none"/><path d="M-23 18A23 23 0 0 1 23 18" stroke="#2ec8ff" stroke-width="8" fill="none"/>
-        <use href="#star5" transform="translate(44 -26) scale(.55)" fill="#ffe100" stroke="#ff9a00" stroke-width="3"/>
+        <path d="M-50 18A50 50 0 0 1 50 18" stroke="#ff4f7a" stroke-width="8" fill="none"></path><path d="M-41 18A41 41 0 0 1 41 18" stroke="#ffd21f" stroke-width="8" fill="none"></path><path d="M-32 18A32 32 0 0 1 32 18" stroke="#3fd07a" stroke-width="8" fill="none"></path><path d="M-23 18A23 23 0 0 1 23 18" stroke="#2ec8ff" stroke-width="8" fill="none"></path>
+        <use href="#star5" transform="translate(44 -26) scale(.55)" fill="#ffe100" stroke="#ff9a00" stroke-width="3"></use>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(650 858) rotate(10) scale(1.25)"><g filter="url(#gloss)">
-        <circle cx="-22" cy="-22" r="14" fill="#b97a4b"/><circle cx="22" cy="-22" r="14" fill="#b97a4b"/><circle r="32" fill="#b97a4b"/><circle cx="-22" cy="-22" r="7" fill="#e9b892"/><circle cx="22" cy="-22" r="7" fill="#e9b892"/>
-        <ellipse cy="10" rx="15" ry="11" fill="#f6e2c6"/><circle cx="-11" cy="-5" r="3.5" fill="#2a1208"/><circle cx="11" cy="-5" r="3.5" fill="#2a1208"/><ellipse cy="5" rx="5" ry="3.5" fill="#2a1208"/>
-        <ellipse cx="-20" cy="8" rx="5" ry="3" fill="#ff9fb8"/><ellipse cx="20" cy="8" rx="5" ry="3" fill="#ff9fb8"/>
+        <circle cx="-22" cy="-22" r="14" fill="#b97a4b"></circle><circle cx="22" cy="-22" r="14" fill="#b97a4b"></circle><circle r="32" fill="#b97a4b"></circle><circle cx="-22" cy="-22" r="7" fill="#e9b892"></circle><circle cx="22" cy="-22" r="7" fill="#e9b892"></circle>
+        <ellipse cy="10" rx="15" ry="11" fill="#f6e2c6"></ellipse><circle cx="-11" cy="-5" r="3.5" fill="#2a1208"></circle><circle cx="11" cy="-5" r="3.5" fill="#2a1208"></circle><ellipse cy="5" rx="5" ry="3.5" fill="#2a1208"></ellipse>
+        <ellipse cx="-20" cy="8" rx="5" ry="3" fill="#ff9fb8"></ellipse><ellipse cx="20" cy="8" rx="5" ry="3" fill="#ff9fb8"></ellipse>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(902 360) rotate(14) scale(1.2)"><g filter="url(#gloss)">
-        <rect x="-8" y="-68" width="6" height="22" rx="3" fill="#ff6fb5"/>
-        <rect x="-22" y="-48" width="44" height="42" rx="10" fill="#ff6fb5"/><rect x="-14" y="-40" width="28" height="24" rx="4" fill="#a9f1ff"/>
+        <rect x="-8" y="-68" width="6" height="22" rx="3" fill="#ff6fb5"></rect>
+        <rect x="-22" y="-48" width="44" height="42" rx="10" fill="#ff6fb5"></rect><rect x="-14" y="-40" width="28" height="24" rx="4" fill="#a9f1ff"></rect>
         <text x="0" y="-23" text-anchor="middle" font-family="DotGothic16,monospace" font-size="10" fill="#0b1f8a">hi!♡</text>
-        <rect x="-24" y="-8" width="48" height="8" rx="4" fill="#e0559c"/><rect x="-22" y="2" width="44" height="46" rx="10" fill="#ff8cc6"/>
-        <g fill="#fff"><circle cx="-11" cy="14" r="3.5"/><circle cx="0" cy="14" r="3.5"/><circle cx="11" cy="14" r="3.5"/><circle cx="-11" cy="25" r="3.5"/><circle cx="0" cy="25" r="3.5"/><circle cx="11" cy="25" r="3.5"/><circle cx="-11" cy="36" r="3.5"/><circle cx="0" cy="36" r="3.5"/><circle cx="11" cy="36" r="3.5"/></g>
+        <rect x="-24" y="-8" width="48" height="8" rx="4" fill="#e0559c"></rect><rect x="-22" y="2" width="44" height="46" rx="10" fill="#ff8cc6"></rect>
+        <g fill="#fff"><circle cx="-11" cy="14" r="3.5"></circle><circle cx="0" cy="14" r="3.5"></circle><circle cx="11" cy="14" r="3.5"></circle><circle cx="-11" cy="25" r="3.5"></circle><circle cx="0" cy="25" r="3.5"></circle><circle cx="11" cy="25" r="3.5"></circle><circle cx="-11" cy="36" r="3.5"></circle><circle cx="0" cy="36" r="3.5"></circle><circle cx="11" cy="36" r="3.5"></circle></g>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(772 214) rotate(-8) scale(1.2)"><g filter="url(#gloss)">
-        <path d="M-50-24h100a14 14 0 0 1 14 14v22a14 14 0 0 1-14 14h-70l-14 14v-14h-16a14 14 0 0 1-14-14v-22a14 14 0 0 1 14-14Z" fill="#ff2a8a"/>
+        <path d="M-50-24h100a14 14 0 0 1 14 14v22a14 14 0 0 1-14 14h-70l-14 14v-14h-16a14 14 0 0 1-14-14v-22a14 14 0 0 1 14-14Z" fill="#ff2a8a"></path>
         <text x="0" y="12" text-anchor="middle" font-family="'Bagel Fat One',sans-serif" font-size="30" fill="#fff">LOVE</text>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(98 470) rotate(-8) scale(1.2)"><g filter="url(#gloss)">
-        <use href="#star5" transform="scale(1.5)" fill="url(#silver)" stroke="#8a93a8" stroke-width="2"/>
-        <circle cx="-9" cy="-2" r="3.5" fill="#222"/><circle cx="9" cy="-2" r="3.5" fill="#222"/><path d="M-7 7q7 7 14 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <use href="#star5" transform="scale(1.5)" fill="url(#silver)" stroke="#8a93a8" stroke-width="2"></use>
+        <circle cx="-9" cy="-2" r="3.5" fill="#222"></circle><circle cx="9" cy="-2" r="3.5" fill="#222"></circle><path d="M-7 7q7 7 14 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"></path>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(352 84) rotate(12) scale(1.1)"><g filter="url(#gloss)">
-        <use href="#heart" transform="scale(2.1)" fill="url(#heartG)"/>
-        <g fill="#fff"><circle cx="-14" cy="-26" r="2"/><circle cx="10" cy="-20" r="1.6"/><circle cx="-4" cy="-6" r="1.4"/><circle cx="16" cy="-34" r="1.4"/></g>
-        <ellipse cx="-20" cy="-34" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 -20 -34)"/>
+        <use href="#heart" transform="scale(2.1)" fill="url(#heartG)"></use>
+        <g fill="#fff"><circle cx="-14" cy="-26" r="2"></circle><circle cx="10" cy="-20" r="1.6"></circle><circle cx="-4" cy="-6" r="1.4"></circle><circle cx="16" cy="-34" r="1.4"></circle></g>
+        <ellipse cx="-20" cy="-34" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 -20 -34)"></ellipse>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(610 78) scale(1.15)"><g filter="url(#gloss)">
-        <circle r="34" fill="url(#iri)"/><circle r="11" fill="#e4e9f3" stroke="#aab3c6" stroke-width="2"/><circle r="4" fill="#fff4b8"/>
-        <path d="M-26-14A30 30 0 0 1-10-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+        <circle r="34" fill="url(#iri)"></circle><circle r="11" fill="#e4e9f3" stroke="#aab3c6" stroke-width="2"></circle><circle r="4" fill="#fff4b8"></circle>
+        <path d="M-26-14A30 30 0 0 1-10-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"></path>
       </g></g>
       <g class="stk" filter="url(#stkPaper)" transform="translate(912 590) rotate(-12) scale(1.25)"><g filter="url(#gloss)">
-        <ellipse cy="8" rx="16" ry="20" fill="#d98b3a"/><path d="M-20 0q20-24 40 0Z" fill="#7a4a1f"/><rect x="-2.5" y="-20" width="5" height="10" rx="2" fill="#5a3412"/><ellipse cx="-6" cy="8" rx="4" ry="8" fill="#fff" opacity=".4"/>
+        <ellipse cy="8" rx="16" ry="20" fill="#d98b3a"></ellipse><path d="M-20 0q20-24 40 0Z" fill="#7a4a1f"></path><rect x="-2.5" y="-20" width="5" height="10" rx="2" fill="#5a3412"></rect><ellipse cx="-6" cy="8" rx="4" ry="8" fill="#fff" opacity=".4"></ellipse>
       </g></g>
       <!-- 누운 반쪽 레몬 -->
       <g id="juiceBack"></g>
-      <ellipse cx="560" cy="650" rx="400" ry="290" fill="#3a2a00" opacity=".45" filter="url(#blur30)" transform="rotate(-24 560 650)"/>
+      <ellipse cx="560" cy="650" rx="400" ry="290" fill="#3a2a00" opacity=".45" filter="url(#blur30)" transform="rotate(-24 560 650)"></ellipse>
       <g filter="url(#grain)"><g transform="translate(470 540) rotate(-24) scale(1.28)">
-        <ellipse cx="345" cy="0" rx="30" ry="24" fill="#e9b200" filter="url(#peel)"/>
-        <ellipse cx="95" cy="0" rx="258" ry="286" fill="url(#peelG)" filter="url(#peel)"/>
-        <ellipse cx="-30" cy="0" rx="140" ry="288" fill="#f7cf10"/>
-        <ellipse cx="-30" cy="0" rx="129" ry="273" fill="url(#pithG)"/>
+        <ellipse cx="345" cy="0" rx="30" ry="24" fill="#e9b200" filter="url(#peel)"></ellipse>
+        <ellipse cx="95" cy="0" rx="258" ry="286" fill="url(#peelG)" filter="url(#peel)"></ellipse>
+        <ellipse cx="-30" cy="0" rx="140" ry="288" fill="#f7cf10"></ellipse>
+        <ellipse cx="-30" cy="0" rx="129" ry="273" fill="url(#pithG)"></ellipse>
         <g id="segs" filter="url(#wet)"></g>
-        <ellipse cx="-30" cy="0" rx="11" ry="22" fill="#fffef4"/>
-        <ellipse cx="-70" cy="-120" rx="40" ry="90" fill="#fff" opacity=".22" filter="url(#blur3)"/>
+        <ellipse cx="-30" cy="0" rx="11" ry="22" fill="#fffef4"></ellipse>
+        <ellipse cx="-70" cy="-120" rx="40" ry="90" fill="#fff" opacity=".22" filter="url(#blur3)"></ellipse>
         <g id="lemSpr" filter="url(#spr)"></g>
       </g></g>
       <g id="juiceFront" filter="url(#grain)"></g>
@@ -203,7 +202,7 @@ button{font:inherit;cursor:pointer}
     </svg>
     <div class="keybox">
       <input id="key" type="password" autocomplete="off" placeholder="KEY" inputmode="numeric" maxlength="16" aria-label="호스트 키">
-      <div class="chk" id="chk" title="호스트 키 상태"><svg viewBox="0 0 8 8" id="chkIcon"><path fill="#fff" d="M1 1h1v1H1zM2 2h1v1H2zM3 3h2v2H3zM5 2h1v1H5zM6 1h1v1H6zM2 5h1v1H2zM1 6h1v1H1zM5 5h1v1H5zM6 6h1v1H6z"/></svg></div>
+      <div class="chk" id="chk" title="호스트 키 상태"><svg viewBox="0 0 8 8" id="chkIcon"><path fill="#fff" d="M1 1h1v1H1zM2 2h1v1H2zM3 3h2v2H3zM5 2h1v1H5zM6 1h1v1H6zM2 5h1v1H2zM1 6h1v1H1zM5 5h1v1H5zM6 6h1v1H6z"></path></svg></div>
       <div class="keyhint" id="keyhint">키 미입력</div>
     </div>
   </div>
@@ -244,7 +243,7 @@ background:linear-gradient(#b4e1ff,#4aa8f0 48%,#1f86e0 52%,#5fbcff);box-shadow:i
 @media(max-width:600px){.win{padding:0 5px 5px}.nav .gb{display:none}.pill{padding:0 16px;flex:1 1 auto}.foot .st{flex-basis:100%}}
 </style>
 
-<div class="veil" id="veil" hidden>
+<div class="veil" id="veil" hidden="">
 <style>
 .vmeta{font:13px DotGothic16,monospace;color:#2f8a1f;display:flex;gap:10px;flex-wrap:wrap}
 .vtitle{font-size:clamp(22px,3.2vw,30px);line-height:1.2;color:#1f86e0;font-weight:500;margin:4px 0 12px;overflow-wrap:anywhere}
@@ -263,15 +262,15 @@ textarea.fld{min-height:170px;resize:vertical}
 .pv summary{cursor:pointer;color:#1f6fd0;font-size:14px;min-height:28px}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <section class="win" id="wOOC" role="dialog" aria-modal="true" aria-labelledby="tOOC" hidden>
-    <div class="tb"><span class="ic"></span><b id="tOOC">OOC.exe</b><button class="wb" data-min aria-label="최소화">–</button><button class="wb" data-max aria-label="최대화">□</button><button class="wb x" data-close aria-label="닫기">✕</button></div>
+  <section class="win" id="wOOC" role="dialog" aria-modal="true" aria-labelledby="tOOC" hidden="">
+    <div class="tb"><span class="ic"></span><b id="tOOC">OOC.exe</b><button class="wb" data-min="" aria-label="최소화">–</button><button class="wb" data-max="" aria-label="최대화">□</button><button class="wb x" data-close="" aria-label="닫기">✕</button></div>
     <div class="nav"><div class="addr"><i></i><span id="addr"></span></div><button class="gb" id="addrCopy">링크 복사</button></div>
     <div class="pane">
       <div id="viewer">
         <div class="empty" id="vEmpty">다람쥐 초콜릿(목록)에서 OOC를 골라 주세요.</div>
-        <article id="vFull" hidden><div class="vmeta"><span id="vNum"></span><span id="vDate"></span></div><h2 class="vtitle" id="vTitle"></h2><div class="vbody" id="vBody"></div></article>
+        <article id="vFull" hidden=""><div class="vmeta"><span id="vNum"></span><span id="vDate"></span></div><h2 class="vtitle" id="vTitle"></h2><div class="vbody" id="vBody"></div></article>
       </div>
-      <form class="ed" id="editor" hidden>
+      <form class="ed" id="editor" hidden="">
         <div class="edh"><span class="tag0" id="edTag">NEW</span><span id="edHead">새 OOC 쓰기</span></div>
         <label class="lbl">OOC 제목<input class="fld" id="eTitle" maxlength="200" autocomplete="off"></label>
         <label class="lbl">OOC 내용<textarea class="fld" id="eBody"></textarea></label>
@@ -281,18 +280,18 @@ textarea.fld{min-height:170px;resize:vertical}
           <label class="lbl">링크 미리보기 이미지 업로드<input class="fld" id="eImg" type="file" accept="image/*"></label>
           <label class="lbl">또는 이미지 링크 (https://)<input class="fld" id="eUrl" type="url" placeholder="https://…/image.jpg" autocomplete="off"></label>
         </div>
-        <div class="hint"><span id="eImgState">이미지 없음 · 링크를 공유할 때 카드 이미지로 쓰여요</span><button type="button" class="gb" id="eImgDel" hidden>이미지 빼기</button></div>
+        <div class="hint"><span id="eImgState">이미지 없음 · 링크를 공유할 때 카드 이미지로 쓰여요</span><button type="button" class="gb" id="eImgDel" hidden="">이미지 빼기</button></div>
         <details class="pv"><summary>게스트 화면 미리보기</summary><div style="margin-top:10px"><h2 class="vtitle" id="pTitle"></h2><div class="vbody" id="pBody"></div></div></details>
       </form>
     </div>
     <div class="foot">
       <span class="st" id="oStat"></span>
-      <button class="pill" id="fCopyT" hidden>제목 복사</button>
-      <button class="pill" id="fCopyB" hidden>내용 복사</button>
-      <button class="pill g" id="fCopyA" hidden>전체 복사</button>
-      <button class="pill" id="fShare" hidden>공유</button>
-      <button class="pill" id="fNew" hidden>새로 쓰기</button>
-      <button class="pill g" id="fSave" hidden>목록에 저장</button>
+      <button class="pill" id="fCopyT" hidden="">제목 복사</button>
+      <button class="pill" id="fCopyB" hidden="">내용 복사</button>
+      <button class="pill g" id="fCopyA" hidden="">전체 복사</button>
+      <button class="pill" id="fShare" hidden="">공유</button>
+      <button class="pill" id="fNew" hidden="">새로 쓰기</button>
+      <button class="pill g" id="fSave" hidden="">목록에 저장</button>
     </div>
   </section>
 
@@ -326,21 +325,21 @@ background:radial-gradient(ellipse 60% 40% at 50% 22%,rgba(255,255,255,.85),tran
 .it.drag{opacity:.45}.it.over{border-color:#ff2a8a;box-shadow:0 0 0 2px #ffb3d9}
 @media(max-width:600px){.it,.it.editing{grid-template-columns:auto minmax(0,1fr)}.it .acts{grid-column:1/-1;justify-content:flex-start}.it.editing .handle{display:none}}
 </style>
-  <section class="win" id="wList" role="dialog" aria-modal="true" aria-labelledby="tList" hidden>
-    <div class="tb"><span class="ic g"></span><b id="tList">목록.exe</b><button class="wb" data-min aria-label="최소화">–</button><button class="wb" data-max aria-label="최대화">□</button><button class="wb x" data-close aria-label="닫기">✕</button></div>
+  <section class="win" id="wList" role="dialog" aria-modal="true" aria-labelledby="tList" hidden="">
+    <div class="tb"><span class="ic g"></span><b id="tList">목록.exe</b><button class="wb" data-min="" aria-label="최소화">–</button><button class="wb" data-max="" aria-label="최대화">□</button><button class="wb x" data-close="" aria-label="닫기">✕</button></div>
     <div class="pane">
       <div class="ltb">
         <button class="chip" data-view="all">전체목록</button><button class="chip" data-view="date">날짜별</button><button class="chip" data-view="tag">해시태그별</button>
-        <button class="pencil" id="pencil" aria-pressed="false" aria-label="목록 편집" title="목록 편집 (블록 위치 변경)" hidden><svg viewBox="0 0 20 20"><path d="M3 14.5V17h2.5L15 7.5 12.5 5 3 14.5Z" fill="#fff"/><path d="m13.5 4 2.5 2.5 1.2-1.2a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0L13.5 4Z" fill="#fff"/></svg></button>
-        <button class="gb" id="addNew" hidden>+ 새 OOC</button>
+        <button class="pencil" id="pencil" aria-pressed="false" aria-label="목록 편집" title="목록 편집 (블록 위치 변경)" hidden=""><svg viewBox="0 0 20 20"><path d="M3 14.5V17h2.5L15 7.5 12.5 5 3 14.5Z" fill="#fff"></path><path d="m13.5 4 2.5 2.5 1.2-1.2a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0L13.5 4Z" fill="#fff"></path></svg></button>
+        <button class="gb" id="addNew" hidden="">+ 새 OOC</button>
       </div>
-      <div class="tagbar" id="tagbar" hidden></div>
+      <div class="tagbar" id="tagbar" hidden=""></div>
       <div class="lst" id="list"></div>
     </div>
     <div class="foot">
       <span class="st" id="lStat"></span>
-      <button class="pill" id="fBackup" hidden>백업 내려받기</button>
-      <button class="pill g" id="fPub" hidden>지금 게시</button>
+      <button class="pill" id="fBackup" hidden="">백업 내려받기</button>
+      <button class="pill g" id="fPub" hidden="">지금 게시</button>
     </div>
   </section>
 </div>
@@ -351,7 +350,7 @@ background:radial-gradient(ellipse 60% 40% at 50% 22%,rgba(255,255,255,.85),tran
 </style>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="ooc-data" type="application/json">{"exportedAt":0,"seq":0,"items":[]}</script>
+<script id="ooc-data" type="application/json">{"exportedAt":1796739079685,"seq":1,"items":[{"n":1,"title":"3가지 소원","body":"*OOC: NPC는 첫눈 오는 날 소원을 빈다. NPC가 빈 3가지 소원과, 그중에서 가장 지금 바로 이뤄지길 바란 소원과 소원을 빌며 떠올린 풍경과 감상을 포함해서 상세히 서술한다. NPC와 PC의 관계 롤플레잉 유저노트 장기기억을 반영한다.*","tags":["감동","겨울"],"img":"","created":1796739077209}]}</script>
 <script>
 {
 const TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -829,6 +828,4 @@ setTop();
 const routed=route();
 refresh().then(()=>{if(!routed&&location.hash.startsWith('#ooc-')&&!route())toast('해당 OOC를 찾을 수 없어요')});
 }
-</script>
-</body>
-</html>
+</script></body></html>
