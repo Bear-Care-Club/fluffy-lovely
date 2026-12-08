@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fluffy Love OOC</title>
@@ -7,636 +8,827 @@
 <meta property="og:title" content="Fluffy Love OOC">
 <meta property="og:description" content="OOC 백업 · 복사해서 가져가세요">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Jua&amp;family=DotGothic16&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DotGothic16&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 장난스럽고 말랑한 개인 굿즈 테이블
-   IDEA: 파란 식탁 위 Y2K 소품을 올린 노란 접시 — 접시 자체가 대문
-   PICTURE: 광택 낸 3D 느낌 접시 + 스퀴시 레몬 + 곰/다람쥐 초콜릿
-   COLOUR/TYPE: 코발트 #2d44c9, 버터 옐로 #ffe35a, 초콜릿 브라운, 아쿠아 글래스 / Jua, Chewy, DotGothic16
-   LAYOUT: PC 곰|접시|다람쥐 가로, 모바일 접시 위 · 초콜릿 둘 아래 세로 */
-:root{color-scheme:light;--blue:#2d44c9;--blue2:#1d2f9e;--ink:#16204f;--aqua:#3fb6ff;--ok:#26c95a;--no:#ff3b5c}
+/* VOICE: 키치 + Y2K, 비비드 원색, 사진 같은 실물 질감
+   IDEA: 원색 파랑 식탁 위 노란 도자기 접시, 누운 반쪽 레몬, 이리저리 붙인 스티커 / 양옆 세로 초콜릿 조각상
+   PICTURE: 확산광+반사광 필터로 그린 사진풍 오브젝트, 물방울, 종이 질감
+   COLOUR/TYPE: 코발트 #0a2be0, 비비드 블루 #1240ff, 비비드 옐로 #ffe100 / Playfair Display 900, Noto Sans KR, DotGothic16
+   LAYOUT: PC 곰|접시|다람쥐 가로, 모바일 접시 위 · 초콜릿 둘 아래 / 창은 프루티거 에어로 */
+:root{color-scheme:light;--blue:#0a2be0;--ink:#0e1b4d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;
-background:radial-gradient(120% 80% at 50% 30%,#3d58e6 0%,var(--blue) 45%,var(--blue2) 100%)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(45deg,#fff0 0 3px,#ffffff22 3px 4px),repeating-linear-gradient(-45deg,#fff0 0 3px,#00000022 3px 4px)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--blue);color:var(--ink);font:16px/1.55 "Noto Sans KR","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 55% at 20% 10%,rgba(255,255,255,.22),transparent 62%),radial-gradient(60% 50% at 85% 95%,rgba(0,8,90,.5),transparent 70%)}
+body::after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.22;mix-blend-mode:overlay;animation:grain .8s steps(5) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#000a40" flood-opacity=".42"/></filter>
+    <filter id="dropS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#4a3600" flood-opacity=".3"/></filter>
+    <filter id="blur30" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="frost" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="gloss" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="28" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".7"/></filter>
+    <!-- 실물 질감: 확산광(볼륨) × 원색 + 반사광 -->
+    <filter id="choc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b0"/><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".025" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.22" result="sh"/>
+      <feSpecularLighting in="b" surfaceScale="10" specularConstant="1.05" specularExponent="38" lighting-color="#fff3e2" result="s"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".75" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="detail" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"/>
+      <feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="32" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".7" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="ceramic" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" result="sh"/>
+      <feSpecularLighting in="b" surfaceScale="6" specularConstant=".8" specularExponent="45" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".6" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="peel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b0"/><feComposite in="b0" in2="n" operator="arithmetic" k2="1" k3=".07" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.18" result="sh"/>
+      <feSpecularLighting in="b" surfaceScale="9" specularConstant=".9" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3=".55" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="wet" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"/><feComposite in="b" in2="n" operator="arithmetic" k2="1" k3=".18" result="h"/><feSpecularLighting in="h" surfaceScale="3" specularConstant="1.3" specularExponent="40" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".9"/></filter>
+    <filter id="paper" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"/><feFuncG type="linear" slope=".3" intercept=".76"/><feFuncB type="linear" slope=".3" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="p"/><feDropShadow in="p" dx="6" dy="10" stdDeviation="7" flood-color="#2a1d00" flood-opacity=".35"/></filter>
+    <filter id="stkPaper" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".3" intercept=".76"/><feFuncG type="linear" slope=".3" intercept=".76"/><feFuncB type="linear" slope=".3" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="d" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="d" operator="in" result="p"/><feDropShadow in="p" dx="1.2" dy="2" stdDeviation="1.2" flood-color="#3a2a00" flood-opacity=".26"/></filter>
+    <filter id="flap" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values=".9 0 0 0 0 0 .87 0 0 0 0 0 .8 0 0 0 0 0 1 0" result="t"/><feDropShadow in="t" dx="3" dy="4" stdDeviation="2.4" flood-color="#2a1d00" flood-opacity=".45"/></filter>
+    <filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="21" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".5" intercept=".66"/><feFuncG type="linear" slope=".5" intercept=".66"/><feFuncB type="linear" slope=".5" intercept=".66"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="spr" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/><feSpecularLighting in="b" surfaceScale="2.5" specularConstant="1" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".85" result="l"/><feDropShadow in="l" dx="1.2" dy="2.2" stdDeviation="1" flood-color="#1a0d00" flood-opacity=".5"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="rimG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffdf0"/><stop offset=".6" stop-color="#fff2a6"/><stop offset="1" stop-color="#f0d466"/></radialGradient>
+    <radialGradient id="wellG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffef4"/><stop offset=".7" stop-color="#fff5c2"/><stop offset="1" stop-color="#ffec9c"/></radialGradient>
+    <radialGradient id="wellShade"><stop offset=".8" stop-color="#9a7400" stop-opacity="0"/><stop offset="1" stop-color="#9a7400" stop-opacity=".3"/></radialGradient>
+    <radialGradient id="peelG" cx=".62" cy=".32" r=".8"><stop offset="0" stop-color="#fff58a"/><stop offset=".4" stop-color="#ffe41f"/><stop offset=".8" stop-color="#f4c400"/><stop offset="1" stop-color="#d79e00"/></radialGradient>
+    <radialGradient id="pithG"><stop offset=".85" stop-color="#fffef2"/><stop offset="1" stop-color="#fff1b8"/></radialGradient>
+    <radialGradient id="segG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="258" gradientTransform="translate(-30 0) scale(.46 1)"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".35" stop-color="#fff27e" stop-opacity=".92"/><stop offset=".8" stop-color="#ffe43c" stop-opacity=".92"/><stop offset="1" stop-color="#ffd200"/></radialGradient>
+    <radialGradient id="dropG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".04"/><stop offset=".9" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></radialGradient>
+    <radialGradient id="juiceG" cx=".45" cy=".45" r=".55"><stop offset="0" stop-color="#fff6c8" stop-opacity=".5"/><stop offset=".6" stop-color="#ffcf2e" stop-opacity=".62"/><stop offset=".88" stop-color="#e48f00" stop-opacity=".78"/><stop offset="1" stop-color="#8a4f00" stop-opacity=".85"/></radialGradient>
+    <linearGradient id="juiceR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffec8a" stop-opacity=".82"/><stop offset=".5" stop-color="#ffc21a" stop-opacity=".74"/><stop offset="1" stop-color="#e08400" stop-opacity=".86"/></linearGradient>
+    <linearGradient id="juiceW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2" stop-opacity=".45"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".45"/><stop offset="1" stop-color="#d99a00" stop-opacity=".62"/></linearGradient>
+    <linearGradient id="juiceS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a8" stop-opacity=".97"/><stop offset=".45" stop-color="#ffd52a" stop-opacity=".95"/><stop offset="1" stop-color="#ffa600" stop-opacity=".97"/></linearGradient>
+    <radialGradient id="chocD" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#7b4426"/><stop offset=".6" stop-color="#55290f"/><stop offset="1" stop-color="#341707"/></radialGradient>
+    <radialGradient id="chocM" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#b9784a"/><stop offset=".6" stop-color="#8d522a"/><stop offset="1" stop-color="#5e3115"/></radialGradient>
+    <radialGradient id="whiteC" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffcf2"/><stop offset=".7" stop-color="#f4e6c8"/><stop offset="1" stop-color="#e2cca0"/></radialGradient>
+    <radialGradient id="pinkC" cx=".4" cy=".35"><stop offset="0" stop-color="#ffc8d6"/><stop offset="1" stop-color="#f58aa8"/></radialGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eeff"/><stop offset=".55" stop-color="#b9c8ff"/><stop offset="1" stop-color="#7e96ff"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9d0de"/><stop offset="1" stop-color="#8d97ac"/></linearGradient>
+    <linearGradient id="heartG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset="1" stop-color="#ff2e88"/></linearGradient>
+    <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3e6"/><stop offset=".3" stop-color="#b3f0ff"/><stop offset=".55" stop-color="#fff6a3"/><stop offset=".8" stop-color="#c9b3ff"/><stop offset="1" stop-color="#b3ffd9"/></linearGradient>
+    <radialGradient id="gelB" cx=".4" cy=".35"><stop offset="0" stop-color="#e6f6ff"/><stop offset="1" stop-color="#3d9bff" stop-opacity=".8"/></radialGradient>
+    <path id="star5" d="M0-30L8.8-12.1 28.5-9.3 14.3 4.6 17.6 24.3 0 15-17.6 24.3-14.3 4.6-28.5-9.3-8.8-12.1Z"/>
+    <path id="heart" d="M0 12C-26-4-22-26-8-24C-3-23 0-19 0-16C0-19 3-23 8-24C22-26 26-4 0 12Z"/>
+  </defs>
+</svg>
+
 <style>
-.table{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);grid-template-areas:"bear plate squ";align-items:center;gap:clamp(8px,2vw,32px);padding:clamp(20px,4vw,56px) max(3vw,14px);min-height:100vh}
-.plate-wrap{grid-area:plate;position:relative;aspect-ratio:1;width:100%}
-.plate-wrap>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(18px 26px 0 #0f1d7a66)}
-.ip{position:absolute;left:50%;top:13.5%;transform:translateX(-50%);color:#fff;font:14px/1.2 DotGothic16,monospace;letter-spacing:.02em;text-shadow:0 1px 0 #c9a100,0 2px 6px #0006;white-space:nowrap;background:#0000002e;padding:5px 12px;border-radius:99px}
-.keybox{position:absolute;right:15%;bottom:24%;display:flex;gap:6px;align-items:center;transform:scale(.6);transform-origin:right bottom}
-.keybox input{width:112px;height:34px;font:16px DotGothic16,monospace;padding:0 8px;border:3px solid #1b1b3a;border-radius:0;background:#fffdf0;color:#1b1b3a;box-shadow:3px 3px 0 #1b1b3a;outline:none}
-.keybox input::placeholder{color:#b9a76a}
-.keybox input:focus{background:#fff;box-shadow:3px 3px 0 var(--aqua)}
-.chk{width:34px;height:34px;flex:none;border:3px solid #1b1b3a;box-shadow:3px 3px 0 #1b1b3a;display:grid;place-items:center;background:var(--no);transition:background .2s}
-.chk.ok{background:var(--ok)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(80vh,700px)) minmax(0,1fr);grid-template-areas:"bear plate squ";align-items:center;gap:clamp(6px,2vw,32px);padding:clamp(16px,3vw,44px) max(2.5vw,12px);min-height:100vh;min-height:100dvh}
+.plate{grid-area:plate;position:relative;aspect-ratio:1;width:100%}
+.plate>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.screenfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.mode{position:fixed;top:12px;right:16px;z-index:5;color:#fff;font:12px/1 DotGothic16,monospace;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,40,.5)}
+.keybox{position:absolute;right:11%;bottom:17%;display:flex;gap:6px;align-items:center;transform:scale(.58);transform-origin:right bottom;z-index:3}
+.keybox input{width:112px;height:34px;font:16px DotGothic16,monospace;padding:0 8px;border:3px solid #0b1f8a;border-radius:0;background:#fffdf0;color:#0b1f8a;box-shadow:3px 3px 0 #0b1f8a;outline:none}
+.keybox input::placeholder{color:#9aa5d8}
+.keybox input:focus{background:#fff;box-shadow:3px 3px 0 #ff2a8a}
+.chk{width:34px;height:34px;flex:none;border:3px solid #0b1f8a;box-shadow:3px 3px 0 #0b1f8a;display:grid;place-items:center;background:#ff3b5c;transition:background .2s}
+.chk.ok{background:#22c55e}
 .chk svg{width:18px;height:18px;shape-rendering:crispEdges}
-.keyhint{position:absolute;right:0;top:calc(100% + 8px);font:16px DotGothic16,monospace;color:#7a5a00;white-space:nowrap;background:#fff7c2dd;padding:1px 8px}
-.choco{cursor:pointer;display:grid;justify-items:center;gap:10px;background:none;border:0;padding:0;color:#fff;-webkit-tap-highlight-color:transparent}
-.choco svg{width:min(250px,100%);height:auto;filter:drop-shadow(10px 16px 0 #0f1d7a77);transition:transform .25s}
-.choco:hover svg,.choco:focus-visible svg{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+.keyhint{position:absolute;right:0;top:calc(100% + 8px);font:16px DotGothic16,monospace;color:#0b1f8a;white-space:nowrap;background:#fff7c2e6;padding:1px 8px}
+.choco{position:relative;z-index:3;border:0;background:none;padding:0;justify-self:center;-webkit-tap-highlight-color:transparent;width:100%;display:grid;place-items:center}
+.card{position:relative;width:min(300px,100%);aspect-ratio:300/560;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.film{position:absolute;inset:0;overflow:hidden;box-shadow:0 0 0 2px #fff,0 18px 30px rgba(0,8,70,.45);background:#e7ebf5}
+.film canvas{display:block;width:100%;height:100%}
+.film::after{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:.28;mix-blend-mode:multiply;animation:grain .6s steps(4) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-3%)}75%{transform:translate(-3%,-5%)}}
+.net{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.choco:hover .card,.choco:focus-visible .card{transform:translateY(-8px)}
 .choco:focus-visible{outline:3px dashed #fff;outline-offset:6px}
-.bear{grid-area:bear;justify-self:end}.squ{grid-area:squ;justify-self:start}
-.chip{font-size:18px;padding:8px 18px;border-radius:99px;background:linear-gradient(#ffffffe6,#d8f1ffcc 50%,#a9dcffcc 51%,#e6f7ffe6);color:#173a8a;border:1px solid #fff;box-shadow:0 4px 14px #0003}
-.bear svg{animation:bob 3.2s ease-in-out infinite}.squ svg{animation:bob 3.2s 1.6s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -6px}}
-@media(max-width:760px){.table{grid-template-columns:1fr 1fr;grid-template-areas:"plate plate" "bear squ";align-content:start;gap:18px}.bear,.squ{justify-self:center}.choco svg{width:min(180px,42vw)}.ip{font-size:12px;top:12%}}
+.bear{grid-area:bear}.squ{grid-area:squ}
+@media(max-width:760px){.stage{grid-template-columns:1fr 1fr;grid-template-areas:"plate plate" "bear squ";align-content:center;gap:18px 10px;padding-top:34px}.plate{max-width:560px;justify-self:center}.card{width:min(190px,100%)}}
 </style>
 
-<main class="table">
-  <button class="choco bear" id="openArea" aria-label="OOC 영역 열기" title="OOC 영역">
-    <svg viewBox="0 0 240 250" aria-hidden="true">
-      <defs>
-        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
-        <radialGradient id="bTop" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#c79a78"></stop><stop offset=".6" stop-color="#a87856"></stop><stop offset="1" stop-color="#8a5c3e"></stop></radialGradient>
-        <radialGradient id="wTop" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf6"></stop><stop offset="1" stop-color="#f3e6cc"></stop></radialGradient>
-        <radialGradient id="pk" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd0da"></stop><stop offset="1" stop-color="#ff9fb4"></stop></radialGradient>
-        <g id="bearS"><circle cx="58" cy="66" r="34"></circle><circle cx="182" cy="66" r="34"></circle><ellipse cx="120" cy="136" rx="96" ry="84"></ellipse></g>
-        <rect id="jm" x="-7" y="-2.5" width="14" height="5" rx="2.5"></rect>
-      </defs>
-      <use href="#bearS" fill="#0b145c" opacity=".35" filter="url(#sh)" transform="translate(8 20)"></use>
-      <use href="#bearS" fill="#5e3a24" transform="translate(0 11)"></use>
-      <use href="#bearS" fill="#7a4d30" transform="translate(0 5)"></use>
-      <use href="#bearS" fill="url(#bTop)"></use>
-      <ellipse cx="58" cy="64" rx="18" ry="16" fill="#e2b89a"></ellipse><ellipse cx="182" cy="64" rx="18" ry="16" fill="#e2b89a"></ellipse>
-      <ellipse cx="54" cy="58" rx="8" ry="5" fill="#fff" opacity=".45"></ellipse>
-      <path d="M44 120 Q60 70 120 58" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"></path>
-      <ellipse cx="120" cy="170" rx="48" ry="36" fill="#d8c3a2"></ellipse>
-      <ellipse cx="120" cy="166" rx="48" ry="36" fill="url(#wTop)"></ellipse>
-      <ellipse cx="104" cy="150" rx="16" ry="6" fill="#fff" opacity=".9"></ellipse>
-      <ellipse cx="120" cy="154" rx="12" ry="8.5" fill="#3b2216"></ellipse><ellipse cx="116" cy="151" rx="4" ry="2" fill="#fff" opacity=".7"></ellipse>
-      <path d="M108 170q6 7 12 0q6 7 12 0" stroke="#3b2216" stroke-width="4" fill="none" stroke-linecap="round"></path>
-      <g stroke="#3b2216" stroke-width="4.5" stroke-linecap="round" fill="none">
-        <path d="M66 122h22M71 122v12M83 122v12M64 134h26"></path><path d="M152 122h22M157 122v12M169 122v12M150 134h26"></path>
-      </g>
-      <ellipse cx="66" cy="160" rx="15" ry="10" fill="url(#pk)"></ellipse><ellipse cx="174" cy="160" rx="15" ry="10" fill="url(#pk)"></ellipse>
-      <ellipse cx="62" cy="157" rx="5" ry="2.5" fill="#fff" opacity=".8"></ellipse><ellipse cx="170" cy="157" rx="5" ry="2.5" fill="#fff" opacity=".8"></ellipse>
-      <!-- bow tie -->
-      <g transform="translate(120 214)">
-        <path d="M-6 0-40-18Q-48 0-40 18Z" fill="#3a1f12" transform="translate(0 4)"></path><path d="M6 0 40-18Q48 0 40 18Z" fill="#3a1f12" transform="translate(0 4)"></path>
-        <path d="M-6 0-40-18Q-48 0-40 18Z" fill="#6b3a22"></path><path d="M6 0 40-18Q48 0 40 18Z" fill="#6b3a22"></path>
-        <rect x="-11" y="-11" width="22" height="22" rx="8" fill="#4e2816"></rect><rect x="-7" y="-8" width="8" height="4" rx="2" fill="#fff" opacity=".4"></rect>
-        <path d="M-36-10Q-30-4-34 6" stroke="#fff" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"></path>
-      </g>
-      <!-- sprinkles -->
-      <use href="#jm" fill="#ff7eb6" transform="translate(96 84) rotate(25)"></use>
-      <use href="#jm" fill="#7fe0c8" transform="translate(140 76) rotate(-30)"></use>
-      <use href="#jm" fill="#ffe066" transform="translate(118 98) rotate(80)"></use>
-      <use href="#jm" fill="#b49cff" transform="translate(166 100) rotate(10)"></use>
-      <use href="#jm" fill="#7cc8ff" transform="translate(76 102) rotate(-55)"></use>
-      <use href="#jm" fill="#ff9a6b" transform="translate(186 128) rotate(60)"></use>
-      <use href="#jm" fill="#ffffff" transform="translate(48 140) rotate(-20)"></use>
-      <use href="#jm" fill="#ff7eb6" transform="translate(196 170) rotate(-40)"></use>
-      <use href="#jm" fill="#7fe0c8" transform="translate(42 178) rotate(35)"></use>
-      <path d="M0 4C-7-1-6-7-2-7 0-7 0-5 0-4 0-5 0-7 2-7 6-7 7-1 0 4Z" fill="#ff5c8a" transform="translate(150 92) scale(1.6) rotate(15)"></path>
-      <g fill="#fff"><circle cx="108" cy="72" r="2.5"></circle><circle cx="160" cy="118" r="2.5"></circle><circle cx="86" cy="118" r="2"></circle></g>
-      <g fill="#ffe066"><circle cx="130" cy="88" r="2.5"></circle><circle cx="60" cy="122" r="2"></circle></g>
-      <g fill="#ff7eb6"><circle cx="22" cy="214" r="3"></circle><circle cx="214" cy="40" r="3"></circle></g>
-      <use href="#jm" fill="#ffe066" transform="translate(212 222) rotate(30)"></use><use href="#jm" fill="#7cc8ff" transform="translate(20 30) rotate(-30)"></use>
-    </svg>
+<svg class="screenfx" id="screenFx" aria-hidden="true"></svg>
+<div class="mode" id="mode">GUEST</div>
+<main class="stage">
+  <button class="choco bear" id="openOOC" aria-label="OOC 열기" title="OOC">
+    <div class="card" id="card-bear"><div class="film"><canvas width="600" height="1120"></canvas></div><svg class="net" viewBox="0 0 300 560" aria-hidden="true"></svg></div>
   </button>
 
-  <div class="plate-wrap">
-    <svg viewBox="0 0 600 600" aria-hidden="true">
-      <defs>
-        <radialGradient id="rim" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff59a"></stop><stop offset=".7" stop-color="#ffde45"></stop><stop offset="1" stop-color="#e9b812"></stop></radialGradient>
-        <radialGradient id="well" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff9c4"></stop><stop offset=".8" stop-color="#ffe866"></stop><stop offset="1" stop-color="#f3c826"></stop></radialGradient>
-        <radialGradient id="lem" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fffbb0"></stop><stop offset=".45" stop-color="#fff03a"></stop><stop offset="1" stop-color="#e8b800"></stop></radialGradient>
-        <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffef0"></stop><stop offset=".5" stop-color="#fff59c"></stop><stop offset="1" stop-color="#ffe14a"></stop></linearGradient>
-        <linearGradient id="drop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".5" stop-color="#bff0ff"></stop><stop offset="1" stop-color="#5cc8ff"></stop></linearGradient>
-        <linearGradient id="stP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6f0"></stop><stop offset="1" stop-color="#ff7fc8"></stop></linearGradient>
-        <linearGradient id="stB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2ff"></stop><stop offset="1" stop-color="#7ab8ff"></stop></linearGradient>
-        <linearGradient id="stS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#9aa3b8"></stop></linearGradient>
-        <path id="star" d="M0-30 9-9 31-8 14 6 20 28 0 16-20 28-14 6-31-8-9-9Z"></path>
-        <path id="heart" d="M0 10C-18-2-14-18-4-16-1-15 0-12 0-10 0-12 1-15 4-16 14-18 18-2 0 10Z"></path>
-      </defs>
-      <circle cx="300" cy="300" r="282" fill="url(#rim)"></circle>
-      <circle cx="300" cy="300" r="282" fill="none" stroke="#fff8" stroke-width="3"></circle>
-      <circle cx="300" cy="306" r="222" fill="#d9a80c" opacity=".55"></circle>
-      <circle cx="300" cy="300" r="222" fill="url(#well)"></circle>
-      <path d="M110 190A220 220 0 0 1 300 78" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"></path>
-      <!-- beads -->
-      <g id="beads">
-        <circle cx="380" cy="100" r="6" fill="#ff8fd0"></circle><circle cx="394" cy="104" r="6" fill="#7fd8ff"></circle><circle cx="407" cy="112" r="6" fill="#c9ff7a"></circle><circle cx="418" cy="122" r="6" fill="#ffe45a" stroke="#e0b400"></circle><circle cx="427" cy="134" r="6" fill="#b892ff"></circle><circle cx="433" cy="148" r="6" fill="#ff8fd0"></circle><circle cx="436" cy="162" r="6" fill="#7fd8ff"></circle>
-      </g>
-      <use href="#beads" transform="translate(-260 330) rotate(18 400 130)"></use>
-      <!-- stars -->
-      <use href="#star" transform="translate(140 150) rotate(-12) scale(1.3)" fill="url(#stB)" stroke="#5a7de0" stroke-width="2"></use>
-      <text x="132" y="160" font-family="Chewy" font-size="30" fill="#ff7fc8" transform="rotate(-12 140 150)">F</text>
-      <use href="#star" transform="translate(468 300) rotate(10) scale(1.25)" fill="url(#stS)" stroke="#7a8296" stroke-width="2"></use>
-      <g transform="translate(468 304)"><circle cx="-8" cy="-2" r="3" fill="#222"></circle><circle cx="8" cy="-2" r="3" fill="#222"></circle><path d="M-6 6q6 6 12 0" stroke="#222" stroke-width="2.5" fill="none"></path><ellipse cx="-14" cy="5" rx="4" ry="2.5" fill="#ff9ac6"></ellipse><ellipse cx="14" cy="5" rx="4" ry="2.5" fill="#ff9ac6"></ellipse></g>
-      <use href="#star" transform="translate(330 470) scale(.7) rotate(20)" fill="url(#stP)"></use>
-      <use href="#star" transform="translate(214 108) scale(.45)" fill="url(#stP)"></use>
-      <!-- flip phone -->
-      <g transform="translate(442 150) rotate(12)"><rect x="-30" y="-22" width="60" height="44" rx="10" fill="#d8ff6a" stroke="#a7c93a" stroke-width="2"></rect><rect x="-20" y="-14" width="26" height="20" rx="3" fill="#5865f2"></rect><circle cx="17" cy="-6" r="4" fill="#ff8fd0"></circle><circle cx="17" cy="8" r="4" fill="#7fd8ff"></circle><rect x="-18" y="-12" width="10" height="4" fill="#fff8"></rect></g>
-      <!-- cherries -->
-      <g transform="translate(118 300)"><path d="M0-8Q4-40 22-46M22-46Q30-30 34-6" stroke="#2f9e44" stroke-width="4" fill="none"></path><path d="M22-46q14-8 22 2-12 6-22-2Z" fill="#5ed46a"></path><circle cx="-2" cy="4" r="17" fill="#ff3d5a"></circle><circle cx="34" cy="6" r="17" fill="#ff3d5a"></circle><circle cx="-8" cy="-2" r="5" fill="#fff9"></circle><circle cx="28" cy="0" r="5" fill="#fff9"></circle></g>
-      <!-- smiley -->
-      <g transform="translate(176 420)"><circle r="30" fill="#ffd23a" stroke="#e2a900" stroke-width="2"></circle><ellipse cx="-10" cy="-6" rx="3.5" ry="6" fill="#3a2600"></ellipse><ellipse cx="10" cy="-6" rx="3.5" ry="6" fill="#3a2600"></ellipse><path d="M-14 8q14 14 28 0" stroke="#3a2600" stroke-width="3" fill="none"></path><ellipse cx="6" cy="16" rx="5" ry="6" fill="#ff6f8f"></ellipse><circle cx="-12" cy="-16" r="5" fill="#fff8"></circle></g>
-      <!-- bear charm -->
-      <g transform="translate(128 474)"><circle cx="-14" cy="-14" r="9" fill="#c98a55"></circle><circle cx="14" cy="-14" r="9" fill="#c98a55"></circle><circle r="20" fill="#c98a55"></circle><ellipse cy="6" rx="9" ry="7" fill="#f3d2b0"></ellipse><circle cx="-7" cy="-3" r="2.5" fill="#2a1206"></circle><circle cx="7" cy="-3" r="2.5" fill="#2a1206"></circle><circle cy="3" r="2.5" fill="#2a1206"></circle><circle cx="0" cy="-28" r="5" fill="none" stroke="#c0c7d8" stroke-width="2.5"></circle></g>
-      <!-- acorn charm -->
-      <g transform="translate(378 524) rotate(-15)"><ellipse cy="6" rx="13" ry="16" fill="#d98b3a"></ellipse><path d="M-16-2q16-18 32 0Z" fill="#7a4a1f"></path><rect x="-2" y="-16" width="4" height="8" fill="#5a3412"></rect><ellipse cx="-5" cy="6" rx="3" ry="6" fill="#fff6"></ellipse></g>
-      <!-- hearts & sprinkles -->
-      <use href="#heart" transform="translate(240 520) scale(1.3)" fill="#ff7fc8"></use>
-      <use href="#heart" transform="translate(510 230) scale(.9)" fill="#7fd8ff"></use>
-      <use href="#heart" transform="translate(96 230)" fill="#b892ff"></use>
-      <g fill="#ff8fd0"><circle cx="250" cy="170" r="5"></circle><circle cx="420" cy="250" r="5"></circle><circle cx="160" cy="360" r="4"></circle></g>
-      <g fill="#7fd8ff"><circle cx="372" cy="196" r="5"></circle><circle cx="226" cy="470" r="4"></circle><circle cx="488" cy="360" r="4"></circle></g>
-      <g fill="#8be05f"><circle cx="198" cy="214" r="4"></circle><circle cx="418" cy="456" r="5"></circle><circle cx="120" cy="388" r="4"></circle></g>
-      <!-- squishy lemon -->
-      <g transform="rotate(-10 300 352)">
-        <ellipse cx="306" cy="372" rx="128" ry="78" fill="#c79600" opacity=".35"></ellipse>
-        <ellipse cx="176" cy="352" rx="18" ry="13" fill="#f2c400"></ellipse><ellipse cx="424" cy="352" rx="18" ry="13" fill="#f2c400"></ellipse>
-        <ellipse cx="300" cy="352" rx="128" ry="82" fill="url(#lem)"></ellipse>
-        <ellipse cx="258" cy="314" rx="52" ry="20" fill="#fff" opacity=".6"></ellipse>
-        <circle cx="342" cy="306" r="8" fill="#fff" opacity=".8"></circle>
-        <path d="M410 318q34-38 70-24-30 40-70 24Z" fill="#62d26f" stroke="#2f9e44" stroke-width="2"></path>
-        <circle cx="270" cy="372" r="6" fill="#3a2600"></circle><circle cx="330" cy="372" r="6" fill="#3a2600"></circle>
-        <path d="M290 384q10 10 20 0" stroke="#3a2600" stroke-width="4" fill="none" stroke-linecap="round"></path>
-        <ellipse cx="250" cy="390" rx="13" ry="7" fill="#ff9ac6" opacity=".8"></ellipse><ellipse cx="350" cy="390" rx="13" ry="7" fill="#ff9ac6" opacity=".8"></ellipse>
-      </g>
-      <!-- lemon juice lettering -->
-      <g font-family="Chewy,cursive" text-anchor="middle">
-        <text x="300" y="248" font-size="64" fill="#e6b400" transform="translate(3 5)" opacity=".6">Fluffy Love</text>
-        <text x="300" y="248" font-size="64" fill="url(#juice)" stroke="#f2c000" stroke-width="2.5" paint-order="stroke">Fluffy Love</text>
-        <text x="282" y="300" font-size="44" fill="url(#juice)" stroke="#f2c000" stroke-width="2" paint-order="stroke">s</text>
-        <text x="320" y="302" font-size="50" fill="url(#drop)" stroke="#3aa8ef" stroke-width="2" paint-order="stroke" opacity=".95">2</text>
-      </g>
-      <path d="M346 268q6 10 0 16-6-6 0-16Z" fill="url(#drop)" stroke="#3aa8ef"></path>
-      <circle cx="338" cy="300" r="4" fill="#dff6ff" stroke="#3aa8ef"></circle><circle cx="352" cy="292" r="2.5" fill="#dff6ff" stroke="#3aa8ef"></circle>
-      <path d="M200 232q-6 14-2 26" stroke="#fff6a0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"></path>
-      <circle cx="198" cy="266" r="5" fill="#fff6a0"></circle>
+  <div class="plate">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true">
+      <ellipse cx="540" cy="565" rx="470" ry="460" fill="#000a45" opacity=".5" filter="url(#blur30)"/>
+      <circle cx="500" cy="500" r="470" fill="url(#rimG)" filter="url(#ceramic)"/>
+      <circle cx="500" cy="508" r="382" fill="#d9bc56" opacity=".5" filter="url(#blur3)"/>
+      <circle cx="500" cy="500" r="374" fill="url(#wellG)"/>
+      <circle cx="500" cy="500" r="374" fill="url(#wellShade)"/>
+      <path d="M150 360A365 365 0 0 1 400 112" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".5" filter="url(#blur3)"/>
+      <polygon id="spikes" fill="#1f6bff" stroke="#fff" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"/>
+
+      <g class="stk" filter="url(#stkPaper)" transform="translate(170 232) rotate(-12) scale(1.25)"><g filter="url(#gloss)">
+        <circle cx="-28" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><circle cx="0" cy="-12" r="26" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><circle cx="26" cy="0" r="20" fill="#fff" stroke="#c9d4ff" stroke-width="2"/><rect x="-44" y="-2" width="88" height="22" rx="11" fill="#fff"/>
+        <path d="M-26 18v14a6 6 0 0 0 12 0v-14Z" fill="#ffd84a"/><path d="M-6 18v22a6 6 0 0 0 12 0v-22Z" fill="#7fd3ff"/><path d="M14 18v12a6 6 0 0 0 12 0v-12Z" fill="#ff8fd0"/>
+        <circle cx="-11" cy="-4" r="3.5" fill="#2b2b5a"/><circle cx="11" cy="-4" r="3.5" fill="#2b2b5a"/><path d="M-6 4q6 6 12 0" stroke="#2b2b5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-21" cy="4" rx="5" ry="3" fill="#ffb3cf"/><ellipse cx="21" cy="4" rx="5" ry="3" fill="#ffb3cf"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(236 652) rotate(14) scale(1.25)"><g filter="url(#gloss)">
+        <ellipse cx="-20" cy="-14" rx="24" ry="18" transform="rotate(-30 -20 -14)" fill="url(#gelB)"/><ellipse cx="20" cy="-14" rx="24" ry="18" transform="rotate(30 20 -14)" fill="url(#gelB)"/>
+        <ellipse cx="-14" cy="14" rx="15" ry="12" fill="url(#gelB)"/><ellipse cx="14" cy="14" rx="15" ry="12" fill="url(#gelB)"/>
+        <rect x="-4" y="-22" width="8" height="46" rx="4" fill="#2758c9"/>
+        <circle cx="-22" cy="-16" r="2" fill="#fff"/><circle cx="24" cy="-10" r="2" fill="#fff"/><circle cx="-12" cy="16" r="1.6" fill="#fff"/><circle cx="16" cy="12" r="1.6" fill="#fff"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(330 806) rotate(8) scale(1.25)"><g filter="url(#gloss)">
+        <path d="M-12-6Q-6-40 14-46M14-46Q22-30 26-4" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14-46q16-8 24 4-14 6-24-4Z" fill="#5ed46a"/>
+        <circle cx="-14" cy="6" r="19" fill="#ff2d4f"/><circle cx="26" cy="8" r="19" fill="#ff2d4f"/><circle cx="-20" cy="-1" r="5.5" fill="#fff" opacity=".85"/><circle cx="20" cy="1" r="5.5" fill="#fff" opacity=".85"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(500 935) rotate(-4) scale(1.2)"><g filter="url(#gloss)">
+        <path d="M-50 18A50 50 0 0 1 50 18" stroke="#ff4f7a" stroke-width="8" fill="none"/><path d="M-41 18A41 41 0 0 1 41 18" stroke="#ffd21f" stroke-width="8" fill="none"/><path d="M-32 18A32 32 0 0 1 32 18" stroke="#3fd07a" stroke-width="8" fill="none"/><path d="M-23 18A23 23 0 0 1 23 18" stroke="#2ec8ff" stroke-width="8" fill="none"/>
+        <use href="#star5" transform="translate(44 -26) scale(.55)" fill="#ffe100" stroke="#ff9a00" stroke-width="3"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(650 858) rotate(10) scale(1.25)"><g filter="url(#gloss)">
+        <circle cx="-22" cy="-22" r="14" fill="#b97a4b"/><circle cx="22" cy="-22" r="14" fill="#b97a4b"/><circle r="32" fill="#b97a4b"/><circle cx="-22" cy="-22" r="7" fill="#e9b892"/><circle cx="22" cy="-22" r="7" fill="#e9b892"/>
+        <ellipse cy="10" rx="15" ry="11" fill="#f6e2c6"/><circle cx="-11" cy="-5" r="3.5" fill="#2a1208"/><circle cx="11" cy="-5" r="3.5" fill="#2a1208"/><ellipse cy="5" rx="5" ry="3.5" fill="#2a1208"/>
+        <ellipse cx="-20" cy="8" rx="5" ry="3" fill="#ff9fb8"/><ellipse cx="20" cy="8" rx="5" ry="3" fill="#ff9fb8"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(902 360) rotate(14) scale(1.2)"><g filter="url(#gloss)">
+        <rect x="-8" y="-68" width="6" height="22" rx="3" fill="#ff6fb5"/>
+        <rect x="-22" y="-48" width="44" height="42" rx="10" fill="#ff6fb5"/><rect x="-14" y="-40" width="28" height="24" rx="4" fill="#a9f1ff"/>
+        <text x="0" y="-23" text-anchor="middle" font-family="DotGothic16,monospace" font-size="10" fill="#0b1f8a">hi!♡</text>
+        <rect x="-24" y="-8" width="48" height="8" rx="4" fill="#e0559c"/><rect x="-22" y="2" width="44" height="46" rx="10" fill="#ff8cc6"/>
+        <g fill="#fff"><circle cx="-11" cy="14" r="3.5"/><circle cx="0" cy="14" r="3.5"/><circle cx="11" cy="14" r="3.5"/><circle cx="-11" cy="25" r="3.5"/><circle cx="0" cy="25" r="3.5"/><circle cx="11" cy="25" r="3.5"/><circle cx="-11" cy="36" r="3.5"/><circle cx="0" cy="36" r="3.5"/><circle cx="11" cy="36" r="3.5"/></g>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(772 214) rotate(-8) scale(1.2)"><g filter="url(#gloss)">
+        <path d="M-50-24h100a14 14 0 0 1 14 14v22a14 14 0 0 1-14 14h-70l-14 14v-14h-16a14 14 0 0 1-14-14v-22a14 14 0 0 1 14-14Z" fill="#ff2a8a"/>
+        <text x="0" y="12" text-anchor="middle" font-family="'Bagel Fat One',sans-serif" font-size="30" fill="#fff">LOVE</text>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(98 470) rotate(-8) scale(1.2)"><g filter="url(#gloss)">
+        <use href="#star5" transform="scale(1.5)" fill="url(#silver)" stroke="#8a93a8" stroke-width="2"/>
+        <circle cx="-9" cy="-2" r="3.5" fill="#222"/><circle cx="9" cy="-2" r="3.5" fill="#222"/><path d="M-7 7q7 7 14 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(352 84) rotate(12) scale(1.1)"><g filter="url(#gloss)">
+        <use href="#heart" transform="scale(2.1)" fill="url(#heartG)"/>
+        <g fill="#fff"><circle cx="-14" cy="-26" r="2"/><circle cx="10" cy="-20" r="1.6"/><circle cx="-4" cy="-6" r="1.4"/><circle cx="16" cy="-34" r="1.4"/></g>
+        <ellipse cx="-20" cy="-34" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 -20 -34)"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(610 78) scale(1.15)"><g filter="url(#gloss)">
+        <circle r="34" fill="url(#iri)"/><circle r="11" fill="#e4e9f3" stroke="#aab3c6" stroke-width="2"/><circle r="4" fill="#fff4b8"/>
+        <path d="M-26-14A30 30 0 0 1-10-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+      </g></g>
+      <g class="stk" filter="url(#stkPaper)" transform="translate(912 590) rotate(-12) scale(1.25)"><g filter="url(#gloss)">
+        <ellipse cy="8" rx="16" ry="20" fill="#d98b3a"/><path d="M-20 0q20-24 40 0Z" fill="#7a4a1f"/><rect x="-2.5" y="-20" width="5" height="10" rx="2" fill="#5a3412"/><ellipse cx="-6" cy="8" rx="4" ry="8" fill="#fff" opacity=".4"/>
+      </g></g>
+      <!-- 누운 반쪽 레몬 -->
+      <g id="juiceBack"></g>
+      <ellipse cx="560" cy="650" rx="400" ry="290" fill="#3a2a00" opacity=".45" filter="url(#blur30)" transform="rotate(-24 560 650)"/>
+      <g filter="url(#grain)"><g transform="translate(470 540) rotate(-24) scale(1.28)">
+        <ellipse cx="345" cy="0" rx="30" ry="24" fill="#e9b200" filter="url(#peel)"/>
+        <ellipse cx="95" cy="0" rx="258" ry="286" fill="url(#peelG)" filter="url(#peel)"/>
+        <ellipse cx="-30" cy="0" rx="140" ry="288" fill="#f7cf10"/>
+        <ellipse cx="-30" cy="0" rx="129" ry="273" fill="url(#pithG)"/>
+        <g id="segs" filter="url(#wet)"></g>
+        <ellipse cx="-30" cy="0" rx="11" ry="22" fill="#fffef4"/>
+        <ellipse cx="-70" cy="-120" rx="40" ry="90" fill="#fff" opacity=".22" filter="url(#blur3)"/>
+        <g id="lemSpr" filter="url(#spr)"></g>
+      </g></g>
+      <g id="juiceFront" filter="url(#grain)"></g>
+      <g id="dropSh" filter="url(#blur3)"></g><g id="dropB"></g>
+      <g id="title" filter="url(#grain)"></g>
+      <g id="tdSh" filter="url(#blur3)"></g><g id="tdB"></g>
+      <g id="juiceFx"></g>
+      <g id="sparks" filter="url(#glow)"></g>
     </svg>
-    <div class="ip" id="ip">접속 확인 중…</div>
     <div class="keybox">
       <input id="key" type="password" autocomplete="off" placeholder="KEY" inputmode="numeric" maxlength="16" aria-label="호스트 키">
-      <div class="chk" id="chk" title="호스트 키 상태">
-        <svg viewBox="0 0 8 8" id="chkIcon"><path fill="#fff" d="M1 1h1v1H1zM2 2h1v1H2zM3 3h2v2H3zM5 2h1v1H5zM6 1h1v1H6zM2 5h1v1H2zM1 6h1v1H1zM5 5h1v1H5zM6 6h1v1H6z"></path></svg>
-      </div>
+      <div class="chk" id="chk" title="호스트 키 상태"><svg viewBox="0 0 8 8" id="chkIcon"><path fill="#fff" d="M1 1h1v1H1zM2 2h1v1H2zM3 3h2v2H3zM5 2h1v1H5zM6 1h1v1H6zM2 5h1v1H2zM1 6h1v1H1zM5 5h1v1H5zM6 6h1v1H6z"/></svg></div>
       <div class="keyhint" id="keyhint">키 미입력</div>
     </div>
   </div>
 
-  <button class="choco squ" id="openList" aria-label="OOC 목록 열기" title="OOC 목록">
-    <svg viewBox="0 0 262 250" aria-hidden="true">
-      <defs>
-        <filter id="sh2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
-        <radialGradient id="cTop" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf3"></stop><stop offset=".7" stop-color="#fbeed2"></stop><stop offset="1" stop-color="#efdcb6"></stop></radialGradient>
-        <radialGradient id="mTop" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#d6a47c"></stop><stop offset="1" stop-color="#a8714a"></stop></radialGradient>
-        <radialGradient id="pk2" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd0da"></stop><stop offset="1" stop-color="#ff9fb4"></stop></radialGradient>
-        <path id="tail" d="M172 206C246 196 244 62 182 54 142 50 138 108 170 110 192 112 200 150 164 172Z"></path>
-        <g id="sqS"><ellipse cx="62" cy="66" rx="22" ry="26"></ellipse><ellipse cx="166" cy="66" rx="22" ry="26"></ellipse><ellipse cx="114" cy="138" rx="94" ry="80"></ellipse></g>
-        <clipPath id="sqClip"><ellipse cx="114" cy="138" rx="94" ry="80"></ellipse></clipPath>
-        <rect id="jm2" x="-7" y="-2.5" width="14" height="5" rx="2.5"></rect>
-      </defs>
-      <g transform="translate(16 -8)"><use href="#tail" fill="#0b145c" opacity=".3" filter="url(#sh2)" transform="translate(8 18)"></use>
-      <use href="#tail" fill="#6b4027" transform="translate(0 10)"></use>
-      <use href="#tail" fill="url(#mTop)"></use>
-      <path d="M190 80c26 10 30 70 4 100" stroke="#fbeed2" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"></path></g>
-      <use href="#sqS" fill="#0b145c" opacity=".35" filter="url(#sh2)" transform="translate(8 20)"></use>
-      <use href="#sqS" fill="#c9ad84" transform="translate(0 11)"></use>
-      <use href="#sqS" fill="#dcc39b" transform="translate(0 5)"></use>
-      <ellipse cx="62" cy="66" rx="22" ry="26" fill="url(#mTop)"></ellipse><ellipse cx="166" cy="66" rx="22" ry="26" fill="url(#mTop)"></ellipse>
-      <ellipse cx="62" cy="68" rx="11" ry="14" fill="#ffc2cc"></ellipse><ellipse cx="166" cy="68" rx="11" ry="14" fill="#ffc2cc"></ellipse>
-      <ellipse cx="114" cy="138" rx="94" ry="80" fill="url(#cTop)"></ellipse>
-      <g clip-path="url(#sqClip)">
-        <path d="M20 120Q40 50 114 52 188 50 208 120 160 96 114 100 68 96 20 120Z" fill="url(#mTop)"></path>
-        <path d="M100 54h28l-4 50h-20Z" fill="#6b4027"></path>
-      </g>
-      <path d="M40 118Q58 70 112 62" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".4"></path>
-      <g stroke="#3b2216" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M64 128l18 10-18 10"></path><path d="M164 128l-18 10 18 10"></path>
-      </g>
-      <ellipse cx="114" cy="150" rx="7" ry="5" fill="#3b2216"></ellipse>
-      <path d="M100 160q14 22 28 0Z" fill="#5a1f1f"></path><path d="M107 168q7 8 14 0" fill="#ff7c9a"></path>
-      <circle cx="62" cy="168" r="20" fill="url(#pk2)"></circle><circle cx="166" cy="168" r="20" fill="url(#pk2)"></circle>
-      <ellipse cx="56" cy="162" rx="6" ry="3.5" fill="#fff" opacity=".85"></ellipse><ellipse cx="160" cy="162" rx="6" ry="3.5" fill="#fff" opacity=".85"></ellipse>
-      <!-- flower -->
-      <g transform="translate(178 58)">
-        <g fill="#e7c94a" transform="translate(0 3)"><circle cy="-11" r="9"></circle><circle cx="10.5" cy="-3.4" r="9"></circle><circle cx="6.5" cy="9" r="9"></circle><circle cx="-6.5" cy="9" r="9"></circle><circle cx="-10.5" cy="-3.4" r="9"></circle></g>
-        <g fill="#fff7a8"><circle cy="-11" r="9"></circle><circle cx="10.5" cy="-3.4" r="9"></circle><circle cx="6.5" cy="9" r="9"></circle><circle cx="-6.5" cy="9" r="9"></circle><circle cx="-10.5" cy="-3.4" r="9"></circle></g>
-        <circle r="7" fill="#ffb84d"></circle><circle cx="-2" cy="-2" r="2.5" fill="#fff" opacity=".8"></circle>
-      </g>
-      <!-- sprinkles -->
-      <use href="#jm2" fill="#ff7eb6" transform="translate(70 96) rotate(-25)"></use>
-      <use href="#jm2" fill="#7fe0c8" transform="translate(150 84) rotate(30)"></use>
-      <use href="#jm2" fill="#ffe066" transform="translate(84 76) rotate(70)"></use>
-      <use href="#jm2" fill="#b49cff" transform="translate(164 106) rotate(-10)"></use>
-      <use href="#jm2" fill="#7cc8ff" transform="translate(44 150) rotate(50)"></use>
-      <use href="#jm2" fill="#ff9a6b" transform="translate(186 150) rotate(-60)"></use>
-      <use href="#jm2" fill="#ff7eb6" transform="translate(90 200) rotate(15)"></use>
-      <use href="#jm2" fill="#7fe0c8" transform="translate(142 202) rotate(-35)"></use>
-      <path d="M0 4C-7-1-6-7-2-7 0-7 0-5 0-4 0-5 0-7 2-7 6-7 7-1 0 4Z" fill="#ff5c8a" transform="translate(58 112) scale(1.5) rotate(-15)"></path>
-      <g fill="#fff"><circle cx="134" cy="72" r="2.5"></circle><circle cx="96" cy="118" r="2"></circle><circle cx="176" cy="186" r="2.5"></circle></g>
-      <g fill="#ffe066"><circle cx="120" cy="196" r="2.5"></circle><circle cx="60" cy="190" r="2.5"></circle></g>
-      <g fill="#b49cff"><circle cx="20" cy="222" r="3"></circle><circle cx="226" cy="30" r="3"></circle></g>
-      <use href="#jm2" fill="#ff7eb6" transform="translate(28 40) rotate(40)"></use><use href="#jm2" fill="#ffe066" transform="translate(226 232) rotate(-20)"></use>
-    </svg>
+  <button class="choco squ" id="openList" aria-label="목록 열기" title="목록">
+    <div class="card" id="card-squ"><div class="film"><canvas width="600" height="1120"></canvas></div><svg class="net" viewBox="0 0 300 560" aria-hidden="true"></svg></div>
   </button>
 </main>
 
 <style>
-.veil{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#5fd0ff55,#0a1a6acc);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;place-items:center;padding:clamp(10px,3vw,40px);z-index:10}
-.veil.on{display:grid}
-.win{position:relative;width:min(760px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;isolation:isolate;
-background:linear-gradient(170deg,#f4fdffd9 0%,#dff6ffd9 45%,#d9f7e6d9 100%);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
-border:1.5px solid #ffffffe6;box-shadow:0 30px 80px #00206e88,0 0 0 6px #ffffff33,inset 0 2px 0 #fff,inset 0 -30px 60px #9be8c933}
-.win::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
-radial-gradient(circle at 88% 82%,#ffffffcc 0 3%,#bdf0ff66 3.4% 7%,transparent 7.4%),
-radial-gradient(circle at 80% 92%,#ffffffaa 0 1.5%,#bdf0ff55 1.8% 3.6%,transparent 4%),
-radial-gradient(circle at 6% 70%,#ffffffaa 0 2%,#c8ffe055 2.3% 5%,transparent 5.4%),
-radial-gradient(120% 60% at 50% 110%,#7fe3b366,transparent 60%),
-radial-gradient(80% 40% at 20% 0%,#ffffffaa,transparent 70%)}
-.veil.on .win{animation:pop .32s cubic-bezier(.2,1.35,.4,1)}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}}
-.bar{position:relative;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;color:#fff;text-shadow:0 1px 2px #00508f;
-background:linear-gradient(180deg,#c9f6ff 0%,#6fd3ff 48%,#2aa6ef 50%,#3cc7d8 78%,#6fe0b4 100%);border-bottom:1px solid #ffffffb3;box-shadow:inset 0 1px 0 #fff}
-.bar::after{content:"";position:absolute;left:10px;right:10px;top:3px;height:44%;border-radius:20px 20px 40px 40px;background:linear-gradient(#ffffffcc,#ffffff22);pointer-events:none}
-.bar h2{margin:0;font-size:20px;font-weight:400;flex:1}
-.pill{min-height:40px;padding:6px 16px;border-radius:99px;border:1px solid #fff;color:#0d3d7a;background:linear-gradient(#fff,#dff3ff 50%,#b8e3ff 51%,#e8f8ff);box-shadow:0 2px 6px #0d3d7a33}
-.pill:hover{filter:brightness(1.05)}.pill:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
-.pill.g{color:#fff;text-shadow:0 1px 1px #0a6b2c;background:linear-gradient(#9ef2b5,#3fd06c 50%,#22b552 51%,#6be393)}
-.pill.r{color:#fff;text-shadow:0 1px 1px #8a1027;background:linear-gradient(#ffb0be,#ff5c7a 50%,#ef3a5c 51%,#ff8aa0)}
-.pill.s{min-height:36px;padding:4px 11px;font-size:14px}
-.body{padding:18px;overflow:auto;display:grid;gap:16px}
-.card{background:linear-gradient(#ffffffd9,#f2fbffbf);border:1px solid #ffffff;border-radius:18px;padding:16px;box-shadow:0 6px 18px #2a7fc022,inset 0 1px 0 #fff}
-.meta{font:13px DotGothic16,monospace;color:#4a6aa8;display:flex;gap:10px;flex-wrap:wrap}
-.card h3{margin:4px 0 8px;font-size:24px;line-height:1.2;font-weight:400;overflow-wrap:anywhere}
-.txt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;max-height:46vh;overflow:auto}
-.prev{display:block;max-width:100%;max-height:320px;border-radius:12px;margin:0 auto 10px;border:2px solid #fff;box-shadow:0 6px 18px #0024}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.empty{color:#5d74a8;text-align:center;padding:24px 8px}
-.tag{font-size:12px;background:#ffe35a;color:#6b4e00;padding:1px 8px;border-radius:99px}
-.hostonly{display:none!important}body.host .hostonly{display:grid!important}body.host .row.hostonly,body.host span.hostonly{display:flex!important}
-label{font-size:14px;color:#2a4a8a;display:grid;gap:4px}
-.f{width:100%;font:16px system-ui,"Apple SD Gothic Neo",sans-serif;padding:10px 12px;border-radius:12px;border:1px solid #9fd2ff;background:#fff;color:var(--ink)}
-.f:focus{outline:3px solid #8fd6ff}
-textarea.f{min-height:160px;resize:vertical}
-.gh{width:100%}.gh summary{cursor:pointer;color:#1f6fd0;font-size:16px;min-height:28px}.ghg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
-.ed{gap:12px}.ed h4{margin:0;font-weight:400;font-size:18px;color:#1f6fd0}
+.veil{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:clamp(8px,3vw,36px);background:radial-gradient(circle at 50% 25%,rgba(130,215,255,.5),rgba(4,22,140,.72));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.win{width:min(820px,100%);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;border-radius:12px;padding:0 7px 7px;font-family:"Segoe UI","Noto Sans KR",system-ui,sans-serif;
+background:linear-gradient(180deg,rgba(236,249,255,.9),rgba(176,220,246,.86) 55%,rgba(146,204,240,.88));border:1px solid rgba(255,255,255,.95);
+box-shadow:0 0 0 1px rgba(30,80,130,.55),0 28px 70px rgba(0,15,90,.6),inset 0 1px 0 #fff;backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);animation:pop .32s cubic-bezier(.2,1.3,.4,1)}
+.win.max{width:100%;height:calc(100dvh - 16px)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.tb{display:flex;align-items:center;gap:8px;padding:7px 0 5px 4px;color:#0f3460;font-size:14px;text-shadow:0 0 8px #fff,0 1px 0 #fff}
+.tb .ic{width:18px;height:18px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7fd6ff 40%,#1b7fd8 75%,#0b4fa0)}
+.tb .ic.g{background:radial-gradient(circle at 35% 30%,#fff,#b8f58a 40%,#3aa52a 75%,#1f6e12)}
+.tb b{flex:1;font-weight:600}
+.wb{width:32px;height:22px;padding:0;border:1px solid rgba(40,80,120,.55);border-radius:4px;background:linear-gradient(#fdfeff,#dbeefc 48%,#c3e0f6 52%,#e6f4fd);color:#1d3d63;font-size:12px;line-height:1}
+.wb.x{width:46px;background:linear-gradient(#ffb7a8,#f26a55 48%,#d8361f 52%,#f08a6f);color:#fff;border-color:#8a2214;text-shadow:0 1px 1px #8a2214}
+.nav{display:flex;gap:8px;align-items:center;padding:3px 0 8px}
+.addr{flex:1;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:5px;border:1px solid #7fa9cf;background:linear-gradient(#fff,#f2f8fd);box-shadow:inset 0 1px 3px rgba(0,40,90,.18);color:#24476f;font-size:13px;overflow:hidden}
+.addr span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.addr i{width:12px;height:12px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#6be35a 45%,#2c8a1c)}
+.gb{height:34px;padding:0 14px;border-radius:5px;border:1px solid #7fa9cf;background:linear-gradient(#fff,#e9f5fe 48%,#d4ebfb 52%,#eef8ff);color:#1d3d63;font-size:14px;white-space:nowrap}
+.gb:hover,.wb:hover{filter:brightness(1.06)}
+.pane{flex:1;min-height:120px;overflow:auto;background:rgba(255,255,255,.95);border:1px solid #8fb9dc;border-radius:7px;padding:clamp(14px,2.5vw,24px)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 2px 2px}
+.foot .st{flex:1 1 200px;font-size:13px;color:#24476f}
+.pill{min-height:42px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;border:1px solid #1c64b8;text-shadow:0 1px 1px rgba(0,50,110,.6);
+background:linear-gradient(#b4e1ff,#4aa8f0 48%,#1f86e0 52%,#5fbcff);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(0,40,100,.3)}
+.pill.g{border-color:#2f8a1f;text-shadow:0 1px 1px rgba(20,80,0,.6);background:linear-gradient(#d2f7a8,#7fd24a 48%,#4fb52a 52%,#8fe05d)}
+.pill:hover{filter:brightness(1.07)}
+.pill:focus-visible,.gb:focus-visible,.wb:focus-visible,.chip:focus-visible,.mini:focus-visible{outline:3px solid #ffd21f;outline-offset:2px}
+.empty{text-align:center;color:#4a6a95;padding:28px 10px}
+@media(max-width:600px){.win{padding:0 5px 5px}.nav .gb{display:none}.pill{padding:0 16px;flex:1 1 auto}.foot .st{flex-basis:100%}}
 </style>
 
-<div class="veil" id="vArea" role="dialog" aria-modal="true" aria-labelledby="tArea">
-  <section class="win">
-    <div class="bar"><h2 id="tArea">🐻 OOC 영역</h2><button class="pill s" data-close="">닫기</button></div>
-    <div class="body">
-      <div class="card" id="view">
-        <div class="empty" id="vEmpty">OOC 목록에서 하나를 골라 주세요.</div>
-        <div id="vFull" hidden="">
-          <div class="meta"><span id="vNum"></span><span id="vDate"></span><span class="tag" id="vTag" hidden="">미리보기</span></div>
-          <h3 id="vTitle"></h3>
-          <img class="prev" id="vImg" alt="미리보기 이미지" hidden="">
-          <div class="txt" id="vBody"></div>
-          <div class="row" style="margin-top:14px">
-            <button class="pill" id="cT">제목 복사</button><button class="pill" id="cB">내용 복사</button><button class="pill g" id="cA">전체 복사</button><button class="pill" id="cL">링크 복사</button>
-          </div>
+<div class="veil" id="veil" hidden>
+<style>
+.vmeta{font:13px DotGothic16,monospace;color:#2f8a1f;display:flex;gap:10px;flex-wrap:wrap}
+.vtitle{font-size:clamp(22px,3.2vw,30px);line-height:1.2;color:#1f86e0;font-weight:500;margin:4px 0 12px;overflow-wrap:anywhere}
+.vbody{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #d5e9f7;border-radius:8px;padding:12px 14px;background:#fbfdff;max-height:52vh;overflow:auto;font-size:16px}
+.lbl{display:grid;gap:5px;font-size:14px;color:#24476f;font-weight:500}
+.fld{width:100%;font:16px "Noto Sans KR",system-ui,sans-serif;padding:10px 12px;border-radius:6px;border:1px solid #8fb9dc;background:linear-gradient(#fff,#f6fbff);color:var(--ink);box-shadow:inset 0 1px 3px rgba(0,40,90,.12)}
+.fld:focus{outline:3px solid #9ad8ff;border-color:#3fa9f5}
+textarea.fld{min-height:170px;resize:vertical}
+.ed{display:grid;gap:14px}
+.edh{display:flex;align-items:center;gap:10px;font-weight:700;color:#0f3460}
+.edh .tag0{font:12px DotGothic16,monospace;color:#fff;background:#ff2a8a;padding:2px 8px;border-radius:99px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:#4a6a95;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tg{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;font-size:13px;color:#1d5fa8;background:linear-gradient(#f2faff,#d6ecfb);border:1px solid #a9d2ee}
+.pv{border:1px dashed #8fb9dc;border-radius:10px;padding:10px 14px;background:linear-gradient(#f4fbff,#fff)}
+.pv summary{cursor:pointer;color:#1f6fd0;font-size:14px;min-height:28px}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="win" id="wOOC" role="dialog" aria-modal="true" aria-labelledby="tOOC" hidden>
+    <div class="tb"><span class="ic"></span><b id="tOOC">OOC.exe</b><button class="wb" data-min aria-label="최소화">–</button><button class="wb" data-max aria-label="최대화">□</button><button class="wb x" data-close aria-label="닫기">✕</button></div>
+    <div class="nav"><div class="addr"><i></i><span id="addr"></span></div><button class="gb" id="addrCopy">링크 복사</button></div>
+    <div class="pane">
+      <div id="viewer">
+        <div class="empty" id="vEmpty">다람쥐 초콜릿(목록)에서 OOC를 골라 주세요.</div>
+        <article id="vFull" hidden><div class="vmeta"><span id="vNum"></span><span id="vDate"></span></div><h2 class="vtitle" id="vTitle"></h2><div class="vbody" id="vBody"></div></article>
+      </div>
+      <form class="ed" id="editor" hidden>
+        <div class="edh"><span class="tag0" id="edTag">NEW</span><span id="edHead">새 OOC 쓰기</span></div>
+        <label class="lbl">OOC 제목<input class="fld" id="eTitle" maxlength="200" autocomplete="off"></label>
+        <label class="lbl">OOC 내용<textarea class="fld" id="eBody"></textarea></label>
+        <label class="lbl">해시태그 (최대 3개, 띄어쓰기로 구분)<input class="fld" id="eTags" autocomplete="off" placeholder="#태그 #태그 #태그"></label>
+        <div class="hint" id="tagPrev"></div>
+        <div class="row2">
+          <label class="lbl">링크 미리보기 이미지 업로드<input class="fld" id="eImg" type="file" accept="image/*"></label>
+          <label class="lbl">또는 이미지 링크 (https://)<input class="fld" id="eUrl" type="url" placeholder="https://…/image.jpg" autocomplete="off"></label>
         </div>
-      </div>
-      <div class="card ed hostonly" id="editor">
-        <h4 id="edHead">편집 툴 · 새 OOC</h4>
-        <label>OOC 제목<input class="f" id="eTitle" maxlength="200"></label>
-        <label>OOC 내용<textarea class="f" id="eBody"></textarea></label>
-        <label>미리보기 이미지 (업로드)<input class="f" id="eImg" type="file" accept="image/*"></label>
-        <label>또는 이미지 링크 (https://)<input class="f" id="eUrl" type="url" placeholder="https://…/image.jpg"></label>
-        <div class="row"><span id="eImgState" style="font-size:14px;color:#4a6aa8">이미지 없음</span><button class="pill s r" id="eImgDel" hidden="">이미지 빼기</button></div>
-        <div class="row"><button class="pill" id="ePrev">미리보기 적용</button><button class="pill g" id="eSave">목록에 저장</button><button class="pill" id="eNew">새로 쓰기</button></div>
-      </div>
+        <div class="hint"><span id="eImgState">이미지 없음 · 링크를 공유할 때 카드 이미지로 쓰여요</span><button type="button" class="gb" id="eImgDel" hidden>이미지 빼기</button></div>
+        <details class="pv"><summary>게스트 화면 미리보기</summary><div style="margin-top:10px"><h2 class="vtitle" id="pTitle"></h2><div class="vbody" id="pBody"></div></div></details>
+      </form>
+    </div>
+    <div class="foot">
+      <span class="st" id="oStat"></span>
+      <button class="pill" id="fCopyT" hidden>제목 복사</button>
+      <button class="pill" id="fCopyB" hidden>내용 복사</button>
+      <button class="pill g" id="fCopyA" hidden>전체 복사</button>
+      <button class="pill" id="fShare" hidden>공유</button>
+      <button class="pill" id="fNew" hidden>새로 쓰기</button>
+      <button class="pill g" id="fSave" hidden>목록에 저장</button>
     </div>
   </section>
-</div>
 
-<div class="veil" id="vList" role="dialog" aria-modal="true" aria-labelledby="tList">
-  <section class="win">
-    <div class="bar"><h2 id="tList">🐿️ OOC 목록</h2><button class="pill s" data-close="">닫기</button></div>
-    <div class="body">
-      <div class="row">
-        <button class="pill s" data-view="order">내 순서</button><button class="pill s" data-view="date">날짜별</button><button class="pill s" data-view="title">제목별</button>
-        <span class="hostonly" style="margin-left:auto;gap:8px;flex-wrap:wrap;align-items:center"><button class="pill s g" id="addNew">+ 새 OOC</button><button class="pill s" id="exportBtn">백업 내려받기</button></span>
-        <div class="hostonly" style="font-size:13px;width:100%"><span id="expState"></span></div>
-        
-        <div class="row hostonly" style="align-items:center;width:100%"><span id="ghState" style="font-size:13px">저장하면 GitHub에 자동 게시돼요</span><button class="pill s" id="ghPub" style="margin-left:auto">지금 게시</button></div>
+<style>
+.ltb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{height:36px;padding:0 15px;border-radius:99px;border:1px solid #8fb9dc;background:linear-gradient(#fff,#e3f2fd);color:#28507a;font-size:14px}
+.chip[aria-pressed=true]{background:linear-gradient(#d2f7a8,#7fd24a 48%,#4fb52a 52%,#8fe05d);border-color:#2f8a1f;color:#fff;text-shadow:0 1px 1px rgba(20,80,0,.6)}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tagbar .chip{height:30px;font-size:13px;padding:0 12px}
+.pencil{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #c0337a;display:grid;place-items:center;margin-left:auto;
+background:radial-gradient(ellipse 60% 40% at 50% 22%,rgba(255,255,255,.85),transparent 70%),radial-gradient(circle at 50% 75%,#ffb3d9,#ff2a8a 62%,#b3105a);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(120,0,60,.35)}
+.pencil[aria-pressed=true]{box-shadow:0 0 0 3px #ffd21f,inset 0 1px 0 #fff}
+.pencil svg{width:18px;height:18px}
+.grp{font:13px DotGothic16,monospace;color:#fff;background:linear-gradient(#7cc8ff,#1f86e0);padding:3px 12px;border-radius:99px;justify-self:start;margin-top:4px}
+.lst{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #cfe5f6;border-radius:9px;padding:8px 10px;background:linear-gradient(#fff,#f3f9fe);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(20,90,160,.08)}
+.it.flash{animation:fl 1.8s}
+@keyframes fl{0%,45%{background:#fff7b3;border-color:#ffd21f}}
+.it .n{font:13px DotGothic16,monospace;color:#fff;background:#2f8a1f;border-radius:5px;padding:2px 7px}
+.it .t{border:0;background:none;text-align:left;padding:6px 0;color:var(--ink);font-size:16px;min-height:44px;overflow:hidden;display:grid;gap:2px}
+.it .t b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t small{font:12px DotGothic16,monospace;color:#5a7aa5}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags button{height:24px;padding:0 9px;border-radius:99px;border:1px solid #a9d2ee;background:linear-gradient(#f2faff,#d6ecfb);color:#1d5fa8;font-size:12px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini{height:36px;min-width:40px;padding:0 11px;border-radius:6px;border:1px solid #8fb9dc;background:linear-gradient(#fff,#e9f5fe 48%,#d4ebfb 52%,#eef8ff);color:#1d3d63;font-size:13px}
+.mini.del{border-color:#d2584a;color:#b3261e}
+.mini:disabled{opacity:.4;cursor:default}
+.it.editing{grid-template-columns:auto auto minmax(0,1fr) auto}
+.handle{cursor:grab;color:#8fb9dc;font-size:18px;padding:0 2px;user-select:none}
+.it.drag{opacity:.45}.it.over{border-color:#ff2a8a;box-shadow:0 0 0 2px #ffb3d9}
+@media(max-width:600px){.it,.it.editing{grid-template-columns:auto minmax(0,1fr)}.it .acts{grid-column:1/-1;justify-content:flex-start}.it.editing .handle{display:none}}
+</style>
+  <section class="win" id="wList" role="dialog" aria-modal="true" aria-labelledby="tList" hidden>
+    <div class="tb"><span class="ic g"></span><b id="tList">목록.exe</b><button class="wb" data-min aria-label="최소화">–</button><button class="wb" data-max aria-label="최대화">□</button><button class="wb x" data-close aria-label="닫기">✕</button></div>
+    <div class="pane">
+      <div class="ltb">
+        <button class="chip" data-view="all">전체목록</button><button class="chip" data-view="date">날짜별</button><button class="chip" data-view="tag">해시태그별</button>
+        <button class="pencil" id="pencil" aria-pressed="false" aria-label="목록 편집" title="목록 편집 (블록 위치 변경)" hidden><svg viewBox="0 0 20 20"><path d="M3 14.5V17h2.5L15 7.5 12.5 5 3 14.5Z" fill="#fff"/><path d="m13.5 4 2.5 2.5 1.2-1.2a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0L13.5 4Z" fill="#fff"/></svg></button>
+        <button class="gb" id="addNew" hidden>+ 새 OOC</button>
       </div>
-      <div id="list" style="display:grid;gap:14px"></div>
+      <div class="tagbar" id="tagbar" hidden></div>
+      <div class="lst" id="list"></div>
+    </div>
+    <div class="foot">
+      <span class="st" id="lStat"></span>
+      <button class="pill" id="fBackup" hidden>백업 내려받기</button>
+      <button class="pill g" id="fPub" hidden>지금 게시</button>
     </div>
   </section>
 </div>
 
 <style>
-.grp{font:13px DotGothic16,monospace;color:#fff;background:linear-gradient(#5ccaff,#2f9df0);padding:3px 12px;border-radius:99px;justify-self:start}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#ffffffd9;border:1px solid #cdeaff;border-radius:14px;padding:10px 12px}
-.it .n{font:14px DotGothic16,monospace;color:#fff;background:#ff7fc8;border-radius:8px;padding:2px 8px}
-.it .t{background:none;border:0;text-align:left;padding:6px 0;color:var(--ink);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:40px}
-.it .d{display:block;font:12px DotGothic16,monospace;color:#6a86b8}
-.it .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.it .hostonly{display:none!important}body.host .it .hostonly{display:inline-flex!important}
-@media(max-width:600px){.it{grid-template-columns:auto minmax(0,1fr)}.it .acts{grid-column:1/-1;justify-content:flex-start}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;transition:.25s;z-index:20;padding:10px 20px;border-radius:99px;color:#0d3d7a;background:linear-gradient(#fff,#d8f1ff);border:1px solid #fff;box-shadow:0 8px 24px #0004;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,24px);opacity:0;transition:.25s;padding:10px 20px;border-radius:99px;color:#0f3460;background:linear-gradient(#fff,#d8f1ff);border:1px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;font-size:15px;max-width:calc(100% - 24px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="ooc-data" type="application/json">{"exportedAt":1796719688975,"seq":2,"items":[{"n":1,"title":"3가지 소원","body":"*[OOC: NPC는 첫눈 오는 날 소원을 빈다. NPC가 빈 3가지 소원과, 그중에서 가장 지금 바로 이뤄지길 바란 소원과 소원을 빌며 떠올린 풍경과 감상을 포함해서 상세히 서술한다. NPC와 PC의 관계 롤플레잉 유저노트 장기기억을 반영한다.]*","img":"","created":1796718102130,"updated":1796719481236},{"n":2,"title":"0타니 입단시 혜택","body":"*[OOC: NPC는 그만 깜박 잠이 든다. 잠이 든 NPC는 눈 앞에 터무니 없는 A VS B가 있다. 「A가 제공하는 혜택」 VS 「B가 제공하는 혜택」, A의 혜택은 '신호 위반 10회 허용, 까방권 5회 제공, 000 이름명 0000으로 변경' 등 일상적이고 사소하고 웃음이 나오는 것이다. 게다가 일부 혜택은 (단,조건)처럼 조건기입이 되어있다. 반면 B의 혜택은 '15억 제공, 람보르기니 제공, 이사직 제공' 등 크고 물욕적이며 구미가 드는 것이다. A 혜택은 PC의 성향 말투 NPC와의 롤플레잉,유저노트 장기기억 등을 반영하며, B 혜택은 PC와 NPC의 세계관, 상황에 맞게 세속적으로 각각 15개씩 출력한다. 해당 선택지를 본 NPC의 반응과 NPC가 선택을 고르는 과정을 러브 코미디 풍으로 서술한다.]*","img":"","created":1796719571184}]}</script>
+<script id="ooc-data" type="application/json">{"exportedAt":0,"seq":0,"items":[]}</script>
 <script>
 {
 const TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-const $ = s => document.querySelector(s);
-// 호스트 키 검증값 (PBKDF2-SHA256, 310000회). 키 원문은 이 파일 어디에도 없음.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// 호스트 키 검증값 (PBKDF2-SHA256). 키 원문은 이 파일 어디에도 없음.
 const KV = {s:'3b5d9c43d4813992aee5a4701bea48fe', h:'e8b62849e3a73986b1dfa529e639114a58e67837b2110aa3a5ec8f6442016f66', i:310000};
-const LS = 'fluffy_ooc_work_v1';
+// GitHub 토큰: 호스트 키로만 풀리는 AES-GCM 암호문
+const TK = {"s":"050811932eab6a185ab1ceef2edfae2e","iv":"79d510cf5801ce995ab97d57","ct":"n6N5gQtcAzTciLGJvtcnJ/cEohA/nrjhKXBtXwELcgJGXBRDDVsJw9RI1gvro7C7ayeumq3D4GP0gNKTPN8YH3pWc2daL1ElQmBTCOddqy0EVS2LHEHZJjgtzRY+HaQI46DRa0F1Iqa7fFDNeg=="};
+const GH = {owner:'bear-care-club', repo:'fluffy-lovely', branch:'main'};
+const SITE = 'https://bear-care-club.github.io/fluffy-lovely/';
 const EMBED = JSON.parse($('#ooc-data').textContent || '{}');
-const S = {ver:0, token:null, base:EMBED.exportedAt||0, list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, view:'order', cur:null, editId:null, draftImg:'', host:false, dirty:false};
+const S = {list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, at:EMBED.exportedAt||0, view:'all', tagF:null, win:null, cur:null, editId:null, draftImg:'', host:false, token:null, ver:0, pubVer:0, listEdit:false, flash:null, drag:null};
 
-const toast = m => {const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+/* ========== 장식 생성 ========== */
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(20261208);
+const f1=n=>(+n).toFixed(1);
+const SPR=['#ff3d9a','#2ec8ff','#6be35a','#ffd21f','#a77bff','#ff7a2e','#ffffff'];
+function drop(sh,bd,x,y,s,deg,el){
+  const rx=s*(el||1);
+  if(sh)mk('ellipse',{cx:f1(x+s*.3),cy:f1(y+s*.5),rx:f1(rx*.95),ry:f1(s*.8),fill:'#6b3d00',opacity:.28,transform:`rotate(${Math.round(deg)} ${f1(x+s*.3)} ${f1(y+s*.5)})`},sh);
+  const g=mk('g',{transform:`translate(${f1(x)} ${f1(y)}) rotate(${Math.round(deg)})`},bd);
+  mk('ellipse',{rx:f1(rx),ry:f1(s),fill:'url(#juiceG)',stroke:'#8a5200','stroke-opacity':.32,'stroke-width':.8},g);
+  mk('ellipse',{cx:f1(rx*.3),cy:f1(s*.32),rx:f1(rx*.42),ry:f1(s*.24),fill:'#fff4b8',opacity:.6},g);
+  mk('ellipse',{cx:f1(x-s*.36),cy:f1(y-s*.38),rx:f1(Math.max(.6,s*.3)),ry:f1(Math.max(.5,s*.18)),fill:'#fff',opacity:.95,transform:`rotate(-30 ${f1(x-s*.36)} ${f1(y-s*.38)})`},bd);
+}
+// 과즙 리본: 중심선 + 폭 → 다각형
+function ribbon(p,pts,ws,fill){
+  const L=[],Rr=[],n=pts.length;
+  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w=ws[i]/2;
+    L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);Rr.push([pts[i][0]-nx*w,pts[i][1]-ny*w])}
+  const P=q=>f1(q[0])+' '+f1(q[1]);
+  mk('path',{d:'M'+L.map(P).join('L')+'L'+Rr.reverse().map(P).join('L')+'Z',fill:fill||'url(#juiceR)',stroke:'#fff8dc','stroke-opacity':.85,'stroke-width':1.2,'stroke-linejoin':'round'},p);
+  const avg=ws.reduce((x,y)=>x+y,0)/n;
+  if(avg>3)mk('path',{d:'M'+pts.slice(1,-1).map((q,i)=>P([q[0]-ws[i+1]*.18,q[1]-ws[i+1]*.22])).join('L'),fill:'none',stroke:'#fff','stroke-opacity':.6,'stroke-width':f1(Math.max(.8,avg*.16)),'stroke-linecap':'round','stroke-linejoin':'round'},p);
+}
+// 여러 방향으로 자연스럽게 튄 물기 (가운데 방울 + 가늘어지는 줄기 + 흩어진 작은 방울)
+function splat(p,x,y,R,sh,rf){const r=rf||rnd;
+  drop(sh,p,x,y,R*.55,r()*180,1.15);
+  const n=7+Math.floor(r()*5);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r()-.5)*.6,len=R*(.7+r()*2.3),w=R*(.1+r()*.16),bend=(r()-.5)*R*.7,pts=[],ws=[];
+    for(let j=0;j<=10;j++){const q=j/10,d=R*.32+len*q;pts.push([x+Math.cos(a)*d-Math.sin(a)*bend*q*q,y+Math.sin(a)*d+Math.cos(a)*bend*q*q]);ws.push(w*(1-.72*q)*(q<.15?1.5:1))}
+    ribbon(p,pts,ws,'url(#juiceW)');if(r()<.8){const e=pts[10];drop(sh,p,e[0]+Math.cos(a)*w*1.8,e[1]+Math.sin(a)*w*1.8,w*(.7+r()*.6),a*180/Math.PI,1.25)}}
+  for(let i=0;i<10;i++){const a=r()*Math.PI*2,d=R*(1.6+r()*2.6);drop(sh,p,x+Math.cos(a)*d,y+Math.sin(a)*d,.7+r()*R*.1,a*180/Math.PI,1.3)}
+}
+// 중력 방향으로 흐르는 줄기 + 끝 방울
+function drip(p,x,y,L,w,sh){const pts=[],ws=[],n=Math.max(4,Math.round(L/5)),wob=(rnd()-.5)*8;
+  for(let i=0;i<=n;i++){const t=i/n;pts.push([x+wob*Math.sin(t*2.6)*t,y+L*t]);ws.push(w*(t<.12?1.25-t*2:(1-.55*t)*(.9+.12*Math.sin(t*11))))}
+  ribbon(p,pts,ws);const e=pts[n];drop(sh,p,e[0],e[1]+w*.25,w*.8,90,1.05)}
+// 접시 곡면을 따라 아래로 흐르는 과즙
+function flowArc(p,r,a0,a1,w,sh,ox=500,oy=500){const pts=[],ws=[],n=Math.max(6,Math.round(Math.abs(a1-a0)*r/5));
+  for(let i=0;i<=n;i++){const t=i/n,a=a0+(a1-a0)*t,rr=r+Math.sin(t*7)*2.5;pts.push([ox+rr*Math.cos(a),oy+rr*Math.sin(a)]);ws.push(w*(1-.55*t)*(.85+.3*Math.sin(t*9)))}
+  ribbon(p,pts,ws);const e=pts[n];drop(sh,p,e[0],e[1],w*.7,0,1.1);return e}
+function chocSpr(sel,E,ok,n){
+  const g=$(sel);let c=0,tries=0;
+  while(c<n&&tries++<1500){
+    const x=E.cx+(rnd()*2-1)*E.rx,y=E.cy+(rnd()*2-1)*E.ry;
+    if(((x-E.cx)/E.rx)**2+((y-E.cy)/E.ry)**2>.88||!ok(x,y))continue;
+    const col=SPR[c%SPR.length];
+    if(c%5===4)mk('circle',{cx:f1(x),cy:f1(y),r:3,fill:col},g);
+    else mk('rect',{x:-7,y:-2.3,width:14,height:4.6,rx:2.3,fill:col,transform:`translate(${f1(x)} ${f1(y)}) rotate(${Math.round(rnd()*180)})`},g);
+    c++;
+  }
+}
+(function deco(){
+  // 비대칭 파랑 스파이크 (접시 밖으로)
+  const cx=470,cy=540,SP=[[-168,560,15],[-132,700,11],[-96,470,17],[-58,640,13],[-20,520,15],[14,720,10],[48,470,17],[84,610,13],[122,690,11],[158,480,15]];
+  const pts=[];const P=(a,r)=>f1(cx+r*Math.cos(a*Math.PI/180))+','+f1(cy+r*Math.sin(a*Math.PI/180));
+  SP.forEach(([a,l,w])=>{pts.push(P(a-w,190),P(a,l),P(a+w,190))});
+  $('#spikes').setAttribute('points',pts.join(' '));
+  // 레몬 단면 (로컬 좌표: 중심 -30,0 / 반경 118×258)
+  const seg=$('#segs'),N=10,ox=-30,rx=118,ry=258,gap=.04;
+  const Q=(a,k)=>f1(ox+rx*k*Math.cos(a))+' '+f1(ry*k*Math.sin(a));
+  for(let i=0;i<N;i++){
+    const a0=i/N*Math.PI*2+gap,a1=(i+1)/N*Math.PI*2-gap;
+    mk('path',{d:`M${Q(a0,.09)}L${Q(a0,1)}A${rx} ${ry} 0 0 1 ${Q(a1,1)}L${Q(a1,.09)}Z`,fill:'url(#segG)'},seg);
+    for(let j=0;j<10;j++){const a=a0+(a1-a0)*(.15+.7*rnd()),k=.25+rnd()*.68,x=ox+rx*k*Math.cos(a),y=ry*k*Math.sin(a),ang=Math.atan2(Math.sin(a)*ry,Math.cos(a)*rx)*180/Math.PI;
+      mk('ellipse',{cx:f1(x),cy:f1(y),rx:f1(7+rnd()*9),ry:f1(1.6+rnd()*1.8),fill:'#fff',opacity:(.25+rnd()*.35).toFixed(2),transform:`rotate(${f1(ang)} ${f1(x)} ${f1(y)})`},seg)}
+  }
+  const sp=$('#lemSpr');
+  for(let i=0;i<26;i++){const a=rnd()*Math.PI*2,k=Math.sqrt(rnd())*.85,x=ox+rx*k*Math.cos(a),y=ry*k*Math.sin(a),col=SPR[i%SPR.length];
+    if(i%4===3)mk('circle',{cx:f1(x),cy:f1(y),r:3.2,fill:col},sp);
+    else mk('rect',{x:-8,y:-2.6,width:16,height:5.2,rx:2.6,fill:col,transform:`translate(${f1(x)} ${f1(y)}) rotate(${Math.round(rnd()*180)})`},sp)}
+  // 물방울: 접시·레몬 곳곳
+  const sh=$('#dropSh'),bd=$('#dropB');
+  const fx=$('#juiceFx');
+  // 레몬 위에만 몇 방울 + 자연스럽게 여러 방향으로 튄 물기 하나
+  [[560,694,8],[612,742,5.5],[664,700,4.5],[522,764,6],[704,652,3.5],[590,800,3.5],[642,782,2.5],[486,716,3]].forEach(([x,y,r])=>drop(sh,bd,x,y,r,rnd()*180,1.1+rnd()*.3));
+  splat(fx,655,735,15,sh);
+  // 제목: 이어진 원 + 큰 세리프
+  const TP=[],T=$('#title'),circ=mk('g',{filter:'url(#paper)'},T),txt=mk('g',{},T);
+  [[['F','l','u','f','f','y'],318,150],[['L','o','v','e'],548,160]].forEach(([row,y,step])=>{
+    const x0=500-(row.length-1)*step/2;
+    row.forEach((ch,i)=>{const x=x0+i*step,yy=y+(i%2?14:-8);TP.push([x,yy]);
+      mk('circle',{cx:f1(x),cy:f1(yy),r:96,fill:'#1240ff'},circ);
+      const t=mk('text',{x:f1(x),y:f1(yy+52),'text-anchor':'middle','font-size':158,'font-family':"'Playfair Display','Times New Roman',serif",'font-weight':900,fill:'#ffe100',stroke:'#fff','stroke-width':7,'paint-order':'stroke','stroke-linejoin':'round',transform:`rotate(${((i%2?1:-1)*(2+rnd()*4)).toFixed(1)} ${f1(x)} ${f1(yy)})`},txt);t.textContent=ch})});
+  const ts=$('#tdSh'),tb=$('#tdB');
+  [[352,300,7],[640,360,9],[372,520,6],[812,286,5],[600,600,7]].forEach(([x,y,s])=>drop(ts,tb,x,y,s,rnd()*180,1.2));
+  [3,8].forEach(i=>{const [cx,cy]=TP[i],a0=(-90+(rnd()-.5)*60)*Math.PI/180,dir=a0>-Math.PI/2?1:-1,w=3.5+rnd()*3.5;
+    const e=flowArc(tb,93,a0,a0+dir*(1.4+rnd()*.9),w,ts,cx,cy);if(rnd()<.8)drip(tb,e[0],e[1]+w*.4,20+rnd()*70,w*.65,ts)});
+  [[800,186,5],[300,830,4],[616,64,5],[104,466,4]].forEach(([x,y,r])=>drop(sh,bd,x,y,r,rnd()*180,1.15));
+  const sk=$('#sparks'),s4='M0-1Q.13-.13 1 0Q.13 .13 0 1Q-.13 .13-1 0Q-.13-.13 0-1Z';
+  [[120,140,16],[880,120,20],[940,470,12],[70,820,14],[930,860,18],[260,40,10],[760,960,11],[40,330,9]].forEach(([x,y,s])=>mk('path',{d:s4,fill:'#fff',transform:`translate(${x} ${y}) scale(${s})`},sk));
+  // 종이 스티커: 접시 굴곡 왜곡 + 곡면 음영 + 긁힘 + 접힘
+  const pdefs=mk('defs',{},$('.plate svg')),FOLD=[5,7,8,9];
+  $$('.stk').forEach((g,i)=>{
+    const c=g.firstElementChild;c.removeAttribute('filter');
+    const b=c.cloneNode(true);b.id='stkb'+i;
+    b.querySelectorAll('*').forEach(e=>{if(e.tagName==='g')return;e.setAttribute('fill','#fff');e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','16');e.setAttribute('stroke-linejoin','round');e.removeAttribute('opacity');e.removeAttribute('stroke-dasharray')});
+    const inner=mk('g',{});g.insertBefore(inner,c);inner.append(b,c);
+    const bb=c.getBBox(),x0=bb.x-8,y0=bb.y-8,x1=bb.x+bb.width+8,y1=bb.y+bb.height+8,w=x1-x0,h=y1-y0;
+    const tf=g.getAttribute('transform'),m=/translate\(([-\d.]+) ([-\d.]+)\)(?:\s*rotate\(([-\d.]+)\))?/.exec(tf);
+    const X=+m[1],Y=+m[2],rot=+(m[3]||0),th=Math.atan2(Y-500,X-500)*180/Math.PI,dist=Math.hypot(X-500,Y-500);
+    if(dist>330)g.setAttribute('transform',`translate(${X} ${Y}) rotate(${th.toFixed(1)}) scale(${dist>400?.84:.9} 1) rotate(${(-th).toFixed(1)}) `+tf.replace(/translate\([^)]*\)\s*/,''));
+    const mask=mk('mask',{id:'stkm'+i,maskUnits:'userSpaceOnUse',x:x0-30,y:y0-30,width:w+60,height:h+60},pdefs);mk('use',{href:'#stkb'+i},mask);
+    const gr=mk('linearGradient',{id:'stks'+i,gradientTransform:`rotate(${(th-rot).toFixed(1)} .5 .5)`},pdefs);
+    [[0,'#fff',.3],[.45,'#fff',0],[.7,'#000',0],[1,'#000',dist>330?.2:.08]].forEach(([o,col,a])=>mk('stop',{offset:o,'stop-color':col,'stop-opacity':a},gr));
+    const ov=mk('g',{mask:`url(#stkm${i})`},inner);
+    mk('rect',{x:f1(x0),y:f1(y0),width:f1(w),height:f1(h),fill:`url(#stks${i})`},ov);
+    for(let k=0;k<6;k++){const ax=x0+rnd()*w,ay=y0+rnd()*h,ang=rnd()*Math.PI,len=(.25+rnd()*.6)*Math.max(w,h),bx=ax+Math.cos(ang)*len,by=ay+Math.sin(ang)*len;
+      mk('path',{d:`M${f1(ax)} ${f1(ay)}Q${f1((ax+bx)/2+rnd()*6-3)} ${f1((ay+by)/2+rnd()*6-3)} ${f1(bx)} ${f1(by)}`,fill:'none',stroke:k%3?'#fff':'#5a4a2a','stroke-opacity':k%3?.6:.18,'stroke-width':k%3?.7:.5,'stroke-linecap':'round'},ov)}
+    if(FOLD.includes(i)){
+      const f=Math.min(w,h)*.52,cc=x1+y1-f;
+      const cp=mk('clipPath',{id:'stkc'+i},pdefs);mk('polygon',{points:`-3000,-3000 ${f1(cc+3000)},-3000 -3000,${f1(cc+3000)}`},cp);
+      inner.setAttribute('clip-path',`url(#stkc${i})`);
+      const fc=mk('clipPath',{id:'stkf'+i},pdefs);mk('polygon',{points:`${f1(x1)},${f1(y1-f)} ${f1(x1-f)},${f1(y1)} ${f1(x1-f)},${f1(y1-f)}`},fc);
+      const fw=mk('g',{filter:'url(#flap)'},g),fl=mk('g',{'clip-path':`url(#stkf${i})`},fw);
+      mk('use',{href:'#stkb'+i,transform:`matrix(0 -1 -1 0 ${f1(cc)} ${f1(cc)})`},fl);
+    }
+  });
+})();
+
+/* ========== 세로 카드: 비트맵 디더링(진한 블루) + 하트 안 숫자 아스키 + 블러·격자·종이 노이즈 ========== */
+(function cards(){
+  const W=300,H=560,M=160,DPR=2,INK='#0d1f9c',PAPER='#eef1f8';
+  const FIG={
+    bear:{side:'L',ox:W,oy:-6,s:1.3,center:[0,290],heart:[W,262,112],digits:'1',
+      parts:[['e',-112,48,38,38,0],['e',112,48,38,38,0],['e',0,335,150,128,0],['e',-138,330,44,70,18],['e',138,330,44,70,-18],['e',0,140,140,108,0],['e',-78,420,66,50,0],['e',78,420,66,50,0]]},
+    squ:{side:'R',ox:0,oy:-4,s:1.3,center:[0,290],heart:[0,262,112],digits:'105',
+      parts:[['p','M80 440C250 470 330 330 300 200C280 110 230 40 170 50C130 58 150 110 190 120C220 140 230 210 200 290C175 360 130 390 80 400Z',80,40,330,470],
+        ['e',-70,42,22,44,-12],['e',70,42,22,44,12],['e',0,320,115,125,0],['e',0,130,105,90,0],['e',-70,290,30,52,20],['e',70,290,30,52,-20],['e',-60,435,52,32,0],['e',60,435,52,32,0]]}
+  };
+  const heartSub=(c,x,y,s)=>{c.moveTo(x,y+.75*s);c.bezierCurveTo(x-.1*s,y+.6*s,x-s,y+.15*s,x-s,y-.3*s);c.bezierCurveTo(x-s,y-.75*s,x-.4*s,y-.95*s,x,y-.5*s);
+    c.bezierCurveTo(x+.4*s,y-.95*s,x+s,y-.75*s,x+s,y-.3*s);c.bezierCurveTo(x+s,y+.15*s,x+.1*s,y+.6*s,x,y+.75*s);c.closePath()};
+  const heartPath=(c,x,y,s)=>{c.beginPath();heartSub(c,x,y,s)};
+  let seed=777;const rr=()=>(seed=seed*16807%2147483647)/2147483647;
+  const COLS=['#ff3d9a','#2ec8ff','#6be35a','#ffd21f','#a77bff','#ff7a2e'];
+  const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  function blurCopy(src,k){const w=Math.max(1,Math.round(src.width/k)),h=Math.max(1,Math.round(src.height/k));const s=document.createElement('canvas');s.width=w;s.height=h;
+    const c=s.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,w,h);return s}
+  function draw(kind){
+    const F=FIG[kind],card=document.querySelector('#card-'+kind),cv=card.querySelector('canvas');
+    cv.width=W*DPR;cv.height=H*DPR;
+    const EW=W+2*M,EH=H+2*M,mkC=()=>{const c=document.createElement('canvas');c.width=EW;c.height=EH;return c};
+    const lum=mkC(),msk=mkC(),bmk=mkC(),L=lum.getContext('2d'),K=msk.getContext('2d'),B=bmk.getContext('2d');
+    L.fillStyle='#000';L.fillRect(0,0,EW,EH);
+    const tx=x=>M+F.ox+F.s*x,ty=y=>M+F.oy+F.s*y;
+    F.parts.forEach((p,i)=>{
+      let cx,cy,rx,ry,path=null;
+      if(p[0]==='e'){cx=tx(p[1]);cy=ty(p[2]);rx=p[3]*F.s;ry=p[4]*F.s}
+      else{path=new Path2D();path.addPath(new Path2D(p[1]),new DOMMatrix([F.s,0,0,F.s,M+F.ox,M+F.oy]));cx=tx((p[2]+p[4])/2);cy=ty((p[3]+p[5])/2);rx=(p[4]-p[2])/2*F.s;ry=(p[5]-p[3])/2*F.s}
+      const fillOn=(c,style)=>{c.fillStyle=style;if(path)c.fill(path);else{c.beginPath();c.ellipse(cx,cy,rx,ry,p[5]*Math.PI/180,0,Math.PI*2);c.fill()}};
+      const g=L.createRadialGradient(cx-.3*rx,cy-.35*ry,0,cx-.15*rx,cy-.2*ry,Math.max(rx,ry)*1.2);
+      g.addColorStop(0,'#fff');g.addColorStop(.55,'#d2d2d2');g.addColorStop(1,'#8a8a8a');
+      L.save();if(i){L.shadowColor='rgba(0,0,0,.45)';L.shadowBlur=12;L.shadowOffsetX=5;L.shadowOffsetY=8}fillOn(L,g);L.restore();
+      fillOn(K,'#fff');if(!path)fillOn(B,'#fff');
+    });
+    const ld=L.getImageData(0,0,EW,EH).data,md=K.getImageData(0,0,EW,EH).data,bd=B.getImageData(0,0,EW,EH).data;
+    const at=(x,y)=>{x=Math.round(x)+M;y=Math.round(y)+M;if(x<0||y<0||x>=EW||y>=EH)return[0,0,0];const i=(y*EW+x)*4;return[md[i],ld[i]/255,bd[i]]};
+    const ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+    // 1) 비트맵 디더링 (4×4 Bayer) + 윤곽 픽셀
+    const CS=3;ctx.fillStyle=INK;
+    for(let y=0;y<H;y+=CS)for(let x=0;x<W;x+=CS){
+      const [a,l]=at(x+1.5,y+1.5);if(a<128)continue;
+      const edge=at(x+1.5-CS,y+1.5)[0]<128||at(x+1.5+CS,y+1.5)[0]<128||at(x+1.5,y+1.5-CS)[0]<128||at(x+1.5,y+1.5+CS)[0]<128;
+      const d=Math.min(1,(1-l)*1.05+.14),th=(BAYER[((y/CS|0)%4)*4+((x/CS|0)%4)]+.5)/16;
+      if(edge||d>th)ctx.fillRect(x,y,CS-.6,CS-.6);
+    }
+    // 도트 스프링클
+    let n=0,tries=0;
+    while(n<46&&tries++<4000){const x=Math.floor(rr()*W/CS)*CS,y=Math.floor(rr()*H*.82/CS)*CS;const [a,l]=at(x+1.5,y+1.5);if(a<128||l<.45)continue;
+      const col=COLS[n%COLS.length],dx=rr()<.5?CS:0,dy=dx?0:CS,len=n%4===3?1:3;ctx.fillStyle=col;
+      for(let k=0;k<len;k++)ctx.fillRect(x+dx*k,y+dy*k,CS-.4,CS-.4);n++}
+    // 2) 하트 밖: 블러 + 흰 격자 + 종이 노이즈
+    const base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;base.getContext('2d').drawImage(cv,0,0);
+    const bl=blurCopy(blurCopy(base,3),2),[hx,hy,hs]=F.heart;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);heartSub(ctx,hx,hy,hs);ctx.clip('evenodd');
+    ctx.imageSmoothingQuality='high';ctx.drawImage(bl,0,0,W,H);
+    ctx.fillStyle='rgba(244,247,255,.18)';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=.9;ctx.beginPath();
+    for(let x=0;x<=W;x+=20){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}for(let y=0;y<=H;y+=20){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}ctx.stroke();
+    const nz=document.createElement('canvas');nz.width=W;nz.height=H;const nc=nz.getContext('2d'),id=nc.createImageData(W,H);
+    for(let i=0;i<id.data.length;i+=4){const v=170+rr()*85;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}nc.putImageData(id,0,0);
+    ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.28;ctx.drawImage(nz,0,0);ctx.restore();
+    // 3) 하트 안: 숫자 아스키 아트 (곰 1 / 다람쥐 1·0·5)
+    ctx.save();heartPath(ctx,hx,hy,hs);ctx.clip();ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+    ctx.font='700 8px ui-monospace,Menlo,Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    const CW=5.4,CH=7;
+    for(let y=CH/2;y<H;y+=CH)for(let x=CW/2;x<W;x+=CW){const [a,l]=at(x,y);if(a<128)continue;
+      const d=Math.min(1,(1-l)*1.1+.12+(rr()-.5)*.1);
+      const ch=F.digits.length===1?'1':(d<.42?'1':d<.62?(rr()<.5?'0':'1'):(rr()<.6?'5':'0'));
+      ctx.fillStyle=`rgba(13,31,156,${(.4+.6*Math.min(1,d*1.4)).toFixed(2)})`;ctx.fillText(ch,x,y)}
+    ctx.restore();
+    ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle=INK;ctx.lineWidth=1.6;heartPath(ctx,hx,hy,hs);ctx.stroke();ctx.restore();
+    // 4) 몸통 형태를 따라 에워싸는 꺾은선 (꼬리 제외한 몸 실루엣 기준)
+    const ccx=F.ox+F.s*F.center[0],ccy=F.oy+F.s*F.center[1],pts=[],dir=F.side==='L'?-1:1,N=26;
+    for(let k=0;k<=N;k++){const a=-Math.PI/2+dir*k/N*Math.PI;let last=0;for(let r=0;r<620;r+=2){if(at(ccx+r*Math.cos(a),ccy+r*Math.sin(a))[2]>=128)last=r}
+      if(last)pts.push([ccx+(last+14)*Math.cos(a),ccy+(last+14)*Math.sin(a)])}
+    const svg=card.querySelector('.net'),P=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const nodes=pts.filter((_,i)=>i%2===0).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join('');
+    svg.innerHTML=`<defs><clipPath id="in-${kind}"><rect width="${W}" height="${H}"/></clipPath><clipPath id="out-${kind}"><path clip-rule="evenodd" d="M-700-700H${W+700}V${H+700}H-700Z M0 0V${H}H${W}V0Z"/></clipPath></defs>`+
+      `<g clip-path="url(#in-${kind})" stroke="#0a2be0" fill="#0a2be0"><polyline points="${P}" fill="none" stroke-width="1.6"/>${nodes}</g>`+
+      `<g clip-path="url(#out-${kind})" stroke="#fff" fill="#fff"><polyline points="${P}" fill="none" stroke-width="1.6"/>${nodes}</g>`;
+  }
+  try{draw('bear');draw('squ')}catch(e){console.error(e)}
+})();
+
+/* 화면에 튄 과즙 (유리 위에 맺히고 흘러내림) */
+function screenJuice(){
+  const sv=$('#screenFx');sv.replaceChildren();const r=$('.plate').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2+scrollY*0,R=r.width/2,W=innerWidth,H=innerHeight;
+  const blurG=mk('g',{filter:'url(#blur3)',opacity:.85},sv),g=mk('g',{},sv);let sd=4242;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+  const k=Math.max(.6,Math.min(1.4,R/330)),cards=[...document.querySelectorAll('.card')].map(c=>c.getBoundingClientRect()),inCard=(x,y,m)=>cards.some(b=>x>b.left-m&&x<b.right+m&&y>b.top-m&&y<b.bottom+m),th=-66*Math.PI/180;
+  const spots=[[.62,-.58,9],[-.7,.55,7],[.92,.18,5],[-.35,-.85,4],[.25,.95,5],[-.95,-.2,3.5]];
+  spots.forEach(([fx2,fy2,sz],i)=>{const x=cx+fx2*R*1.05,y=cy+fy2*R*1.05;if(x<0||x>W||y<0||y>H||inCard(x,y,24))return;drop(null,i<2?blurG:g,x,y,sz*k,rr()*180,1.1);if(i===0&&!inCard(x,y+80*k,20))drip(g,x,y+sz*k*.5,(50+rr()*40)*k,Math.max(3,sz*k*.5))});
+  const sx=cx+R*.78,sy=cy-R*.78;if(!inCard(sx,sy,60)&&sx<W-30&&sy>30)splat(g,sx,sy,11*k,null,rr);
+  for(let i=0;i<16;i++){const a=rr()*Math.PI*2,d=R*(.75+rr()*.55),x=cx+d*Math.cos(a),y=cy+d*Math.sin(a);if(inCard(x,y,10))continue;drop(null,g,x,y,(.8+rr()*1.8)*k,a*180/Math.PI,1+rr())}
+}
+screenJuice();let sjT;addEventListener('resize',()=>{clearTimeout(sjT);sjT=setTimeout(screenJuice,200)});
+/* ========== 공통 ========== */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1900)};
 async function copy(text,msg){
   try{await navigator.clipboard.writeText(text);toast(msg)}
   catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy');toast(msg)}catch(_){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요')}ta.remove()}
 }
-const pad = n => String(n).padStart(2,'0');
-const fmt = ms => {const d=new Date(ms);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())};
-const imgSrc = it => it && it.img && (it.img.startsWith('data:image/') || it.img.startsWith('https://') || /^img\/[\w.-]+$/.test(it.img)) ? it.img : '';
-const SITE = 'https://bear-care-club.github.io/fluffy-lovely/';
-const linkOf = it => SITE + 'ooc/' + it.n + '/';
+const pad=n=>String(n).padStart(2,'0');
+const fmt=ms=>{const d=new Date(ms);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())};
+const imgSrc=v=>v&&(v.startsWith('data:image/')||v.startsWith('https://')||/^img\/[\w.-]+$/.test(v))?v:'';
+const linkOf=it=>SITE+'ooc/'+it.n+'/';
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full=it=>(it.title||'')+'\n\n'+(it.body||'');
+const tagsOf=it=>Array.isArray(it.tags)?it.tags:[];
+function parseTags(str){const out=[];for(const t of String(str).split(/[\s,]+/)){const v=t.replace(/^#+/,'').trim().slice(0,20);if(v&&!out.includes(v))out.push(v)}return out}
+function setTop(){$('#mode').textContent=S.host?'HOST':'GUEST'}
+function changed(delay){S.ver++;setTop();autoPublish(delay);render()}
 
-/* ---------- 작업본 저장 (호스트 브라우저) ---------- */
-function saveWork(){
-  S.dirty=true;S.ver++;
-  try{localStorage.setItem(LS,JSON.stringify({base:S.base,dirty:true,seq:S.seq,items:S.list}))}
-  catch(e){toast('브라우저 저장 공간이 부족해요. GitHub에 게시해 주세요')}
-  updateStatus();setTop();autoPublish(1200);
-}
-function loadWork(){
-  try{const w=JSON.parse(localStorage.getItem(LS)||'null');
-    if(w&&w.base>=(EMBED.exportedAt||0)&&Array.isArray(w.items)){S.list=w.items;S.seq=w.seq||0;S.base=w.base;S.dirty=!!w.dirty;return S.dirty}
-    if(w)localStorage.removeItem(LS);
-  }catch(e){}
-  return false;
-}
-function updateStatus(){
-  const el=$('#expState');if(!el)return;
-  el.textContent=S.dirty?'게시 대기 중인 변경이 있어요':'게시된 최신 상태';
-  el.style.color=S.dirty?'#d6336c':'#2b8a3e';
-}
+/* ========== 창 ========== */
+function openWin(w){$('#veil').hidden=false;S.win=w;$('#wOOC').hidden=w!=='ooc';$('#wList').hidden=w!=='list';render()}
+function closeWin(){$('#veil').hidden=true;S.win=null;$$('.win').forEach(x=>x.classList.remove('max'))}
+$('#openOOC').onclick=()=>openWin('ooc');
+$('#openList').onclick=()=>openWin('list');
+$$('[data-close],[data-min]').forEach(b=>b.onclick=closeWin);
+$$('[data-max]').forEach(b=>b.onclick=()=>b.closest('.win').classList.toggle('max'));
+$('#veil').addEventListener('click',e=>{if(e.target===e.currentTarget)closeWin()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.win)closeWin()});
+$('#addrCopy').onclick=()=>copy($('#addr').textContent,'링크를 복사했어요');
+function render(){if(S.win==='ooc')renderOOC();else if(S.win==='list')renderList()}
+function stat(id,t,bad){const e=$(id);e.textContent=t;e.style.color=bad?'#c62f6b':''}
+function pubText(){return S.ver!==S.pubVer?'게시 대기 중…':'저장하면 GitHub에 자동 게시돼요'}
+let lastPub='';
 
-/* ---------- modal ---------- */
-function open(which){$('#vArea').classList.toggle('on',which==='area');$('#vList').classList.toggle('on',which==='list');if(which==='list')renderList()}
-function closeAll(){document.querySelectorAll('.veil').forEach(v=>v.classList.remove('on'))}
-$('#openArea').onclick=()=>open('area');
-$('#openList').onclick=()=>open('list');
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-document.querySelectorAll('.veil').forEach(v=>v.addEventListener('click',e=>{if(e.target===v)closeAll()}));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+/* ========== OOC 창 (게스트: 보기 / 호스트: 작성) ========== */
+function renderOOC(){
+  const host=S.host,it=S.cur;
+  $('#tOOC').textContent=host?'OOC 작성.exe':'OOC.exe';
+  $('#viewer').hidden=host;$('#editor').hidden=!host;
+  ['#fCopyT','#fCopyB','#fCopyA','#fShare'].forEach(id=>$(id).hidden=host||!it);
+  $('#fNew').hidden=!host;$('#fSave').hidden=!host;
+  if(host){$('#addr').textContent=S.editId!=null?linkOf({n:S.editId}):SITE;stat('#oStat',lastPub||pubText());updPreview();return}
+  $('#addr').textContent=it?linkOf(it):SITE;stat('#oStat','');
+  $('#vEmpty').hidden=!!it;$('#vFull').hidden=!it;
+  if(it){$('#vNum').textContent='#'+it.n;$('#vDate').textContent=fmt(it.created);$('#vTitle').textContent=it.title||'(제목 없음)';$('#vBody').textContent=it.body||''}
+}
+$('#fCopyT').onclick=()=>S.cur&&copy(S.cur.title||'','제목을 복사했어요');
+$('#fCopyB').onclick=()=>S.cur&&copy(S.cur.body||'','내용을 복사했어요');
+$('#fCopyA').onclick=()=>S.cur&&copy(full(S.cur),'전체를 복사했어요');
+$('#fShare').onclick=async()=>{if(!S.cur)return;const url=linkOf(S.cur);
+  if(navigator.share){try{await navigator.share({title:'#'+S.cur.n+' '+(S.cur.title||'OOC'),url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  copy(url,'공유 링크를 복사했어요')};
 
-/* ---------- viewer ---------- */
-function show(it,isPreview){
-  if(!isPreview)S.cur=it;
-  $('#vEmpty').hidden=!!it;$('#vFull').hidden=!it;if(!it)return;
-  $('#vNum').textContent=it.n?('#'+it.n):'#새 글';
-  $('#vDate').textContent=fmt(it.created||Date.now());
-  $('#vTag').hidden=!isPreview;
-  $('#vTitle').textContent=it.title||'(제목 없음)';
-  $('#vBody').textContent=it.body||'';
-  const im=$('#vImg'),src=imgSrc(it);if(src){im.src=src;im.hidden=false}else{im.removeAttribute('src');im.hidden=true}
-  $('#cL').hidden=!!isPreview||!it.n;
+function updPreview(){
+  $('#pTitle').textContent=$('#eTitle').value.trim()||'(제목 없음)';$('#pBody').textContent=$('#eBody').value;
+  const tg=parseTags($('#eTags').value),box=$('#tagPrev');box.replaceChildren();
+  tg.slice(0,3).forEach(t=>{const s=document.createElement('span');s.className='tg';s.textContent='#'+t;box.append(s)});
+  if(tg.length>3){const s=document.createElement('span');s.style.color='#c62f6b';s.textContent='3개까지만 저장돼요';box.append(s)}
+  const v=S.draftImg;$('#eImgState').textContent=!v?'이미지 없음 · 링크를 공유할 때 카드 이미지로 쓰여요':v.startsWith('https://')?'링크 이미지 사용 중':'업로드 이미지 사용 중';$('#eImgDel').hidden=!v;
 }
-const shown=()=>({title:$('#vTitle').textContent,body:$('#vBody').textContent});
-$('#cT').onclick=()=>copy(shown().title,'제목을 복사했어요');
-$('#cB').onclick=()=>copy(shown().body,'내용을 복사했어요');
-$('#cA').onclick=()=>{const s=shown();copy(s.title+'\n\n'+s.body,'전체를 복사했어요')};
-$('#cL').onclick=()=>S.cur&&copy(linkOf(S.cur),'#'+S.cur.n+' 링크를 복사했어요');
-
-/* ---------- list ---------- */
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;renderList()});
-function note(t){const d=document.createElement('div');d.className='empty';d.textContent=t;return d}
-function btn(label,cls,fn,host){const b=document.createElement('button');b.className='pill s '+(cls||'')+(host?' hostonly':'');b.textContent=label;b.onclick=fn;return b}
-function renderList(){
-  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('g',b.dataset.view===S.view));
-  updateStatus();
-  const box=$('#list');box.replaceChildren();
-  if(!S.list.length){box.append(note(S.host?'아직 OOC가 없어요. + 새 OOC로 첫 글을 써 보세요.':'아직 등록된 OOC가 없어요.'));return}
-  let arr=[...S.list];
-  if(S.view==='date')arr.sort((a,b)=>b.created-a.created);
-  if(S.view==='title')arr.sort((a,b)=>(a.title||'').localeCompare(b.title||'','ko'));
-  let last=null;
-  arr.forEach((it,i)=>{
-    const g=S.view==='date'?fmt(it.created):S.view==='title'?(((it.title||'?').trim()[0])||'?').toUpperCase():null;
-    if(g&&g!==last){const h=document.createElement('div');h.className='grp';h.textContent=g;box.append(h);last=g}
-    box.append(item(it,i,arr.length));
-  });
-}
-function item(it,i,len){
-  const row=document.createElement('div');row.className='it';
-  const n=document.createElement('span');n.className='n';n.textContent='#'+it.n;
-  const t=document.createElement('button');t.className='t';t.textContent=it.title||'(제목 없음)';
-  const d=document.createElement('span');d.className='d';d.textContent=fmt(it.created);t.append(d);
-  t.onclick=()=>{show(it);open('area');history.replaceState(null,'','#ooc-'+it.n)};
-  const a=document.createElement('div');a.className='acts';
-  a.append(btn('복사','g',()=>copy((it.title||'')+'\n\n'+(it.body||''),'#'+it.n+' 복사했어요')));
-  a.append(btn('링크','',()=>copy(linkOf(it),'#'+it.n+' 링크를 복사했어요'),true));
-  if(S.view==='order'){
-    const up=btn('▲','',()=>move(i,-1),true),dn=btn('▼','',()=>move(i,1),true);
-    up.disabled=i===0;dn.disabled=i===len-1;up.setAttribute('aria-label','위로');dn.setAttribute('aria-label','아래로');a.append(up,dn);
-  }
-  a.append(btn('편집','',()=>startEdit(it),true));
-  const del=btn('삭제','r',()=>{
-    if(!del.dataset.arm){del.dataset.arm=1;del.textContent='정말 삭제?';setTimeout(()=>{delete del.dataset.arm;del.textContent='삭제'},3000);return}
-    S.list=S.list.filter(x=>x.n!==it.n);if(S.cur&&S.cur.n===it.n)show(null);
-    saveWork();renderList();toast('#'+it.n+' 삭제했어요');
-  },true);
-  a.append(del);
-  row.append(n,t,a);return row;
-}
-function move(i,dir){
-  const j=i+dir;if(!S.list[j])return;
-  [S.list[i],S.list[j]]=[S.list[j],S.list[i]];saveWork();renderList();
-}
-
-/* ---------- editor ---------- */
-function setImgState(){
-  const s=S.draftImg;
-  $('#eImgState').textContent=!s?'이미지 없음':s.startsWith('https://')?'링크 이미지':'업로드 이미지';
-  $('#eImgDel').hidden=!s;
-}
-function startEdit(it){
-  S.editId=it?it.n:null;S.draftImg=it?(it.img||''):'';
-  $('#eTitle').value=it?it.title||'':'';$('#eBody').value=it?it.body||'':'';$('#eImg').value='';
-  $('#eUrl').value=it&&it.img&&it.img.startsWith('https://')?it.img:'';
-  $('#edHead').textContent=it?('편집 툴 · #'+it.n+' 수정 중'):'편집 툴 · 새 OOC';
-  setImgState();if(it)show(it);open('area');$('#eTitle').focus();
-}
-$('#addNew').onclick=()=>startEdit(null);
-$('#eNew').onclick=()=>startEdit(null);
-$('#eImgDel').onclick=()=>{S.draftImg='';$('#eUrl').value='';$('#eImg').value='';setImgState()};
-$('#eUrl').addEventListener('change',()=>{
-  const v=$('#eUrl').value.trim();if(!v)return;
-  if(!v.startsWith('https://')){toast('https:// 로 시작하는 이미지 링크만 쓸 수 있어요');return}
-  S.draftImg=v;$('#eImg').value='';setImgState();
-});
-function shrink(file){
-  return new Promise((res,rej)=>{
-    const img=new Image(),url=URL.createObjectURL(file);
-    img.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');
-      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};
-    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('이미지를 읽을 수 없어요'))};img.src=url;
-  });
-}
-$('#eImg').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{S.draftImg=await shrink(f);$('#eUrl').value='';setImgState();toast('이미지를 넣었어요')}catch(err){toast(err.message)}
-};
-const draft=()=>{const old=S.list.find(x=>x.n===S.editId)||{};
-  return {title:$('#eTitle').value.trim(),body:$('#eBody').value,img:S.draftImg,n:old.n||0,created:old.created||Date.now()}};
-$('#ePrev').onclick=()=>{show(draft(),true);$('#view').scrollIntoView({behavior:'smooth'})};
-$('#eSave').onclick=()=>{
+function resetEditor(){S.editId=null;S.draftImg='';['#eTitle','#eBody','#eTags','#eImg','#eUrl'].forEach(id=>$(id).value='');$('#edTag').textContent='NEW';$('#edHead').textContent='새 OOC 쓰기';updPreview()}
+function startEdit(it){S.editId=it.n;S.draftImg=it.img||'';$('#eTitle').value=it.title||'';$('#eBody').value=it.body||'';$('#eTags').value=tagsOf(it).map(t=>'#'+t).join(' ');
+  $('#eImg').value='';$('#eUrl').value=(it.img||'').startsWith('https://')?it.img:'';$('#edTag').textContent='#'+it.n;$('#edHead').textContent='수정 중';openWin('ooc');$('#eTitle').focus()}
+['#eTitle','#eBody','#eTags'].forEach(id=>$(id).addEventListener('input',updPreview));
+$('#editor').addEventListener('submit',e=>e.preventDefault());
+$('#eUrl').addEventListener('change',()=>{const v=$('#eUrl').value.trim();if(!v)return;
+  if(!v.startsWith('https://')){toast('https:// 로 시작하는 이미지 링크만 쓸 수 있어요');return}S.draftImg=v;$('#eImg').value='';updPreview()});
+$('#eImgDel').onclick=()=>{S.draftImg='';$('#eUrl').value='';$('#eImg').value='';updPreview()};
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('이미지를 읽을 수 없어요'))};img.src=url})}
+$('#eImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.draftImg=await shrink(f);$('#eUrl').value='';updPreview()}catch(err){toast(err.message)}};
+$('#fNew').onclick=()=>{resetEditor();render();$('#eTitle').focus()};
+$('#fSave').onclick=()=>{
   if(!S.host)return;
-  const d=draft();if(!d.title&&!d.body.trim()){toast('제목이나 내용을 써 주세요');return}
-  let it;
-  if(S.editId){it=S.list.find(x=>x.n===S.editId);Object.assign(it,{title:d.title,body:d.body,img:d.img,updated:Date.now()})}
-  else{S.seq=Math.max(S.seq,...S.list.map(x=>x.n||0))+1;it={n:S.seq,title:d.title,body:d.body,img:d.img,created:Date.now()};S.list.push(it);S.editId=it.n}
-  saveWork();show(it);
-  $('#edHead').textContent='편집 툴 · #'+it.n+' 수정 중';
-  toast('#'+it.n+' 저장 · 링크 자동 생성 중');
+  const title=$('#eTitle').value.trim(),body=$('#eBody').value,tags=parseTags($('#eTags').value).slice(0,3);
+  if(!title&&!body.trim()){toast('제목이나 내용을 써 주세요');return}
+  let it=S.editId!=null?S.list.find(x=>x.n===S.editId):null;
+  if(it)Object.assign(it,{title,body,tags,img:S.draftImg,updated:Date.now()});
+  else{S.seq=Math.max(S.seq,0,...S.list.map(x=>x.n||0))+1;it={n:S.seq,title,body,tags,img:S.draftImg,created:Date.now()};S.list.push(it)}
+  S.flash=it.n;resetEditor();S.view='all';S.tagF=null;openWin('list');changed(500);
+  toast('#'+it.n+' 목록에 저장 · 링크 자동 생성 중');
 };
 
-/* ---------- 빌드 ---------- */
-const buildIndex = (items,seq,at) => {
-  const data=JSON.stringify({exportedAt:at,seq,items}).replace(/</g,'\\u003c');
-  return TEMPLATE.replace(/(<script id="ooc-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
-};
-const escH = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function oocPage(it,site){
-  const title='#'+it.n+' '+(it.title||'OOC'), desc=(it.body||'').replace(/\s+/g,' ').slice(0,120)||'Fluffy Love OOC';
-  const img=it.img?(it.img.startsWith('https://')?it.img:site+it.img):'';
-  const go='../../#ooc-'+it.n;
-  return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'+
-    '<title>'+escH(title)+'</title>\n<meta name="description" content="'+escH(desc)+'">\n'+
-    '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Fluffy Love OOC">\n'+
-    '<meta property="og:title" content="'+escH(title)+'">\n<meta property="og:description" content="'+escH(desc)+'">\n'+
-    '<meta property="og:url" content="'+escH(site+'ooc/'+it.n+'/')+'">\n'+
-    (img?'<meta property="og:image" content="'+escH(img)+'">\n':'')+
-    '<meta name="twitter:card" content="'+(img?'summary_large_image':'summary')+'">\n'+
-    '<meta http-equiv="refresh" content="0;url='+go+'">\n<scr'+'ipt>location.replace("'+go+'")<\/scr'+'ipt>\n'+
-    '</head><body style="margin:0;background:#2d44c9;color:#fff;font-family:sans-serif;display:grid;place-items:center;min-height:100vh">'+
-    '<a href="'+go+'" style="color:#fff">'+escH(title)+' 보러 가기</a></body></html>\n';
+/* ========== 목록 창 ========== */
+$$('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;S.tagF=null;if(S.view!=='all')S.listEdit=false;render()});
+$('#pencil').onclick=()=>{S.listEdit=!S.listEdit;if(S.listEdit){S.view='all';S.tagF=null}render();toast(S.listEdit?'편집 모드: 블록을 끌거나 ▲▼로 위치를 바꿔요':'편집 모드를 껐어요')};
+$('#addNew').onclick=()=>{resetEditor();openWin('ooc');$('#eTitle').focus()};
+function btn(label,cls,fn,aria){const b=document.createElement('button');b.className='mini '+(cls||'');b.textContent=label;b.onclick=fn;if(aria)b.setAttribute('aria-label',aria);return b}
+function head(text){const h=document.createElement('div');h.className='grp';h.textContent=text;return h}
+function renderList(){
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===S.view)));
+  $('#pencil').hidden=!S.host;$('#addNew').hidden=!S.host;$('#pencil').setAttribute('aria-pressed',String(S.host&&S.listEdit));
+  $('#fBackup').hidden=!S.host;$('#fPub').hidden=!S.host;
+  stat('#lStat',S.host?(lastPub||pubText()):'항목을 누르면 OOC가 열려요');
+  const bar=$('#tagbar'),box=$('#list');box.replaceChildren();bar.replaceChildren();
+  const all=new Map();S.list.forEach(it=>tagsOf(it).forEach(t=>all.set(t,(all.get(t)||0)+1)));
+  const tagNames=[...all.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
+  bar.hidden=S.view!=='tag'||!tagNames.length;
+  if(S.view==='tag'){const c0=document.createElement('button');c0.className='chip';c0.textContent='모든 태그';c0.setAttribute('aria-pressed',String(!S.tagF));c0.onclick=()=>{S.tagF=null;render()};bar.append(c0);
+    tagNames.forEach(t=>{const c=document.createElement('button');c.className='chip';c.textContent='#'+t+' '+all.get(t);c.setAttribute('aria-pressed',String(S.tagF===t));c.onclick=()=>{S.tagF=t;render()};bar.append(c)})}
+  if(!S.list.length){const d=document.createElement('div');d.className='empty';d.textContent=S.host?'아직 OOC가 없어요. 곰 초콜릿(OOC)에서 첫 글을 써 보세요.':'아직 등록된 OOC가 없어요.';box.append(d);return}
+  const edit=S.host&&S.listEdit&&S.view==='all';
+  if(S.view==='all')S.list.forEach((it,i)=>box.append(row(it,i,S.list.length,edit)));
+  else if(S.view==='date'){let last=null;[...S.list].sort((a,b)=>b.created-a.created).forEach(it=>{const g=fmt(it.created);if(g!==last){box.append(head(g));last=g}box.append(row(it))})}
+  else{
+    const groups=S.tagF?[S.tagF]:tagNames;
+    groups.forEach(t=>{box.append(head('#'+t));S.list.filter(it=>tagsOf(it).includes(t)).forEach(it=>box.append(row(it)))});
+    if(!S.tagF){const none=S.list.filter(it=>!tagsOf(it).length);if(none.length){box.append(head('태그 없음'));none.forEach(it=>box.append(row(it)))}}
+  }
+  if(S.flash!=null){const r=box.querySelector(`[data-n="${S.flash}"]`);if(r){r.classList.add('flash');r.scrollIntoView({block:'nearest'})}S.flash=null}
 }
-const download=(text,name)=>{const blob=new Blob([text],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-$('#exportBtn').onclick=()=>{download(buildIndex(S.list,S.seq,Date.now()),'index.html');toast('백업용 index.html을 내려받았어요')};
+function row(it,i,len,edit){
+  const r=document.createElement('div');r.className='it'+(edit?' editing':'');r.dataset.n=it.n;
+  if(edit){const h=document.createElement('span');h.className='handle';h.textContent='⋮⋮';h.setAttribute('aria-hidden','true');r.append(h);r.draggable=true;
+    r.addEventListener('dragstart',e=>{S.drag=it.n;r.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(it.n))}catch(_){}});
+    r.addEventListener('dragend',()=>{r.classList.remove('drag');$$('.it.over').forEach(x=>x.classList.remove('over'))});
+    r.addEventListener('dragover',e=>{e.preventDefault();r.classList.add('over')});
+    r.addEventListener('dragleave',()=>r.classList.remove('over'));
+    r.addEventListener('drop',e=>{e.preventDefault();r.classList.remove('over');moveTo(S.drag,it.n)})}
+  const n=document.createElement('span');n.className='n';n.textContent='#'+it.n;
+  const t=document.createElement('div');t.className='t';
+  const tb=document.createElement('button');tb.style.cssText='all:unset;cursor:pointer;display:grid;gap:2px;min-width:0';
+  const b=document.createElement('b');b.textContent=it.title||'(제목 없음)';const sm=document.createElement('small');sm.textContent=fmt(it.created);tb.append(b,sm);
+  tb.onclick=()=>{if(S.host){copy(full(it),'#'+it.n+' 전체를 복사했어요');return}S.cur=it;history.replaceState(null,'','#ooc-'+it.n);openWin('ooc')};
+  t.append(tb);
+  if(tagsOf(it).length){const tg=document.createElement('div');tg.className='tags';tagsOf(it).forEach(x=>{const c=document.createElement('button');c.textContent='#'+x;c.onclick=()=>{S.view='tag';S.tagF=x;S.listEdit=false;render()};tg.append(c)});t.append(tg)}
+  const a=document.createElement('div');a.className='acts';
+  if(!edit)a.append(btn('복사','',()=>copy(full(it),'#'+it.n+' 복사했어요')));
+  else{
+    const up=btn('▲','',()=>moveBy(it.n,-1),'위로'),dn=btn('▼','',()=>moveBy(it.n,1),'아래로');up.disabled=i===0;dn.disabled=i===len-1;
+    const del=btn('삭제','del',()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent='정말?';setTimeout(()=>{delete del.dataset.arm;del.textContent='삭제'},3000);return}
+      S.list=S.list.filter(x=>x.n!==it.n);if(S.cur&&S.cur.n===it.n)S.cur=null;if(S.editId===it.n)resetEditor();changed(800);toast('#'+it.n+' 삭제했어요')});
+    a.append(up,dn,btn('✎ 편집','',()=>startEdit(it)),btn('링크','',()=>copy(linkOf(it),'#'+it.n+' 링크를 복사했어요')),del);
+  }
+  r.append(n,t,a);return r;
+}
+function moveBy(n,d){const i=S.list.findIndex(x=>x.n===n),j=i+d;if(i<0||!S.list[j])return;[S.list[i],S.list[j]]=[S.list[j],S.list[i]];S.flash=n;changed(1500)}
+function moveTo(from,to){if(from==null||from===to)return;const i=S.list.findIndex(x=>x.n===from),j=S.list.findIndex(x=>x.n===to);if(i<0||j<0)return;
+  const [m]=S.list.splice(i,1);S.list.splice(j,0,m);S.flash=from;changed(1500)}
 
-/* ---------- GitHub 자동 게시 ---------- */
-const GH = {owner:'bear-care-club', repo:'fluffy-lovely', branch:'main'};
-// GitHub 토큰: 호스트 키로만 풀리는 AES-GCM 암호문 (원문 없음)
-const TK = {"s":"050811932eab6a185ab1ceef2edfae2e","iv":"79d510cf5801ce995ab97d57","ct":"n6N5gQtcAzTciLGJvtcnJ/cEohA/nrjhKXBtXwELcgJGXBRDDVsJw9RI1gvro7C7ayeumq3D4GP0gNKTPN8YH3pWc2daL1ElQmBTCOddqy0EVS2LHEHZJjgtzRY+HaQI46DRa0F1Iqa7fFDNeg=="};
-function ghState(t,bad){const e=$('#ghState');if(e){e.textContent=t;e.style.color=bad?'#d6336c':'#1f6fd0'}}
+/* ========== 게시 (GitHub) ========== */
+const buildIndex=(items,seq,at)=>{const data=JSON.stringify({exportedAt:at,seq,items}).replace(/</g,'\\u003c');
+  return TEMPLATE.replace(/(<script id="ooc-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b)};
+function oocPage(it){
+  const title='#'+it.n+' '+(it.title||'OOC'),tg=tagsOf(it).map(t=>'#'+t).join(' '),
+    desc=((tg?tg+' · ':'')+(it.body||'').replace(/\s+/g,' ')).slice(0,140)||'Fluffy Love OOC',
+    img=it.img?(it.img.startsWith('https://')?it.img:SITE+it.img):'',go='../../#ooc-'+it.n;
+  return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'+
+    '<title>'+escH(title)+'</title>\n<meta name="description" content="'+escH(desc)+'">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Fluffy Love OOC">\n'+
+    '<meta property="og:title" content="'+escH(title)+'">\n<meta property="og:description" content="'+escH(desc)+'">\n<meta property="og:url" content="'+escH(linkOf(it))+'">\n'+
+    (img?'<meta property="og:image" content="'+escH(img)+'">\n':'')+'<meta name="twitter:card" content="'+(img?'summary_large_image':'summary')+'">\n'+
+    '<meta http-equiv="refresh" content="0;url='+go+'">\n<scr'+'ipt>location.replace("'+go+'")<\/scr'+'ipt>\n'+
+    '</head><body style="margin:0;background:#0a2be0;color:#fff;font-family:sans-serif;display:grid;place-items:center;min-height:100vh"><a href="'+go+'" style="color:#fff">'+escH(title)+' 보러 가기</a></body></html>\n';
+}
 async function gh(path,opt={}){
-  const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,Object.assign({},opt,{headers:{
-    'Accept':'application/vnd.github+json','Authorization':'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));
+  const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,Object.assign({},opt,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){const msg=r.status===401?'토큰이 만료됐거나 올바르지 않아요':r.status===403?('권한 거부: '+(j.message||'토큰 권한을 확인해 주세요')):r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요':(j.message||('HTTP '+r.status));throw new Error(msg)}
+  if(!r.ok)throw new Error(r.status===401?'토큰이 만료됐거나 올바르지 않아요':r.status===403?('권한 거부: '+(j.message||'토큰 권한을 확인해 주세요')):r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요':(j.message||('HTTP '+r.status)));
   return j;
 }
+function setPub(t,bad){lastPub=t;['#oStat','#lStat'].forEach(id=>{if(S.host)stat(id,t,bad)});clearTimeout(setPub.h);setPub.h=setTimeout(()=>{lastPub='';render()},9000)}
 async function ghPublish(){
-  if(!S.token){ghState('호스트 키를 입력해야 게시돼요',true);return false}
-  const v0=S.ver,items=S.list.map(x=>Object.assign({},x)),uploaded=[];
+  if(!S.token){setPub('호스트 키를 입력해야 게시돼요',1);return true}
+  const v0=S.ver,items=S.list.map(x=>Object.assign({},x)),up=[];
   try{
-    ghState('GitHub에 게시 중…');
-    const ref=await gh('/git/ref/heads/'+GH.branch);
-    const head=await gh('/git/commits/'+ref.object.sha);
-    const tree=await gh('/git/trees/'+head.tree.sha+'?recursive=1');
-    const have=new Set((tree.tree||[]).filter(x=>x.type==='blob').map(x=>x.path));
-    const entries=[],keep=new Set();
+    setPub('GitHub에 게시 중…');
+    const ref=await gh('/git/ref/heads/'+GH.branch),hd=await gh('/git/commits/'+ref.object.sha),tree=await gh('/git/trees/'+hd.tree.sha+'?recursive=1');
+    const have=new Set((tree.tree||[]).filter(x=>x.type==='blob').map(x=>x.path)),entries=[],keep=new Set();
     for(const it of items){
       if(it.img&&it.img.startsWith('data:image/')){
-        const m=/^data:image\/(\w+);base64,(.+)$/.exec(it.img);
-        const path='img/'+it.n+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
+        const m=/^data:image\/(\w+);base64,(.+)$/.exec(it.img),path='img/'+it.n+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
         const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:m[2],encoding:'base64'})});
-        entries.push({path,mode:'100644',type:'blob',sha:blob.sha});uploaded.push({n:it.n,data:it.img,path});it.img=path;
+        entries.push({path,mode:'100644',type:'blob',sha:blob.sha});up.push({n:it.n,data:it.img,path});it.img=path;
       }
       if(it.img&&it.img.startsWith('img/'))keep.add(it.img);
-      const p='ooc/'+it.n+'/index.html';keep.add(p);
-      entries.push({path:p,mode:'100644',type:'blob',content:oocPage(it,SITE)});
+      const p='ooc/'+it.n+'/index.html';keep.add(p);entries.push({path:p,mode:'100644',type:'blob',content:oocPage(it)});
     }
     const at=Date.now();
     entries.push({path:'index.html',mode:'100644',type:'blob',content:buildIndex(items,S.seq,at)});
+    entries.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify({exportedAt:at,seq:S.seq,items})});
     if(!have.has('.nojekyll'))entries.push({path:'.nojekyll',mode:'100644',type:'blob',content:''});
     for(const p of have)if((/^ooc\/\d+\/index\.html$/.test(p)||/^img\//.test(p))&&!keep.has(p))entries.push({path:p,mode:'100644',type:'blob',sha:null});
-    const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree:entries})});
-    const cm=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'OOC 업데이트 ('+items.length+'개)',tree:nt.sha,parents:[head.sha]})});
+    const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:hd.tree.sha,tree:entries})});
+    const cm=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'OOC 업데이트 ('+items.length+'개)',tree:nt.sha,parents:[hd.sha]})});
     await gh('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:cm.sha})});
-    for(const u of uploaded){const it=S.list.find(x=>x.n===u.n&&x.img===u.data);if(it)it.img=u.path}
-    if(S.draftImg&&uploaded.some(u=>u.data===S.draftImg))S.draftImg=uploaded.find(u=>u.data===S.draftImg).path;
-    S.base=at;S.dirty=S.ver!==v0;
-    try{localStorage.setItem(LS,JSON.stringify({base:at,dirty:S.dirty,seq:S.seq,items:S.list}))}catch(e){}
-    updateStatus();if($('#vList').classList.contains('on'))renderList();
-    ghState('게시 완료 · 1~2분 뒤 링크가 열려요');
+    for(const u of up){const it=S.list.find(x=>x.n===u.n&&x.img===u.data);if(it)it.img=u.path;if(S.draftImg===u.data)S.draftImg=u.path}
+    S.at=at;S.pubVer=v0;
+    setPub(S.ver===v0?'게시 완료 · 1~2분 뒤 링크가 열려요':'게시 완료 · 남은 변경 게시 대기');
     return S.ver===v0;
-  }catch(e){ghState('게시 실패: '+e.message+' (지금 게시로 다시 시도)',true);return true}
+  }catch(e){setPub('게시 실패: '+e.message+' (지금 게시로 다시 시도)',1);return true}
 }
 let pubBusy=false,pubAgain=false,pubT;
-function autoPublish(delay){if(!S.host)return;clearTimeout(pubT);ghState('잠시 뒤 자동 게시…');pubT=setTimeout(runPub,delay)}
-async function runPub(){
-  if(pubBusy){pubAgain=true;return}
-  pubBusy=true;const done=await ghPublish();pubBusy=false;
-  if(pubAgain||!done){pubAgain=false;if(S.dirty&&S.token)runPub()}
-}
-$('#ghPub').onclick=()=>{clearTimeout(pubT);runPub()};
-async function unlockToken(k){
-  const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('fluffylove-token:'+k),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hx(TK.s),iterations:310000},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  const ct=Uint8Array.from(atob(TK.ct),c=>c.charCodeAt(0));
-  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hx(TK.iv)},key,ct));
-}
+function autoPublish(delay){if(!S.host)return;clearTimeout(pubT);pubT=setTimeout(runPub,delay||0)}
+async function runPub(){if(pubBusy){pubAgain=true;return}pubBusy=true;const done=await ghPublish();pubBusy=false;
+  if(pubAgain||!done){pubAgain=false;if(S.ver!==S.pubVer&&S.token)runPub()}}
+$('#fPub').onclick=()=>{clearTimeout(pubT);runPub()};
+$('#fBackup').onclick=()=>{const blob=new Blob([buildIndex(S.list,S.seq,Date.now())],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('백업용 index.html을 내려받았어요')};
+addEventListener('beforeunload',e=>{if(S.host&&(S.ver!==S.pubVer||pubBusy)){e.preventDefault();e.returnValue=''}});
 
-/* ---------- host key ---------- */
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-async function derive(k){
-  const salt=new Uint8Array(KV.s.match(/../g).map(h=>parseInt(h,16)));
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('fluffylove:'+k),'PBKDF2',false,['deriveBits']);
-  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:KV.i},base,256));
+/* ========== 최신 데이터 ========== */
+function adopt(d){
+  if(!d||!Array.isArray(d.items)||(d.exportedAt||0)<=S.at||S.ver!==S.pubVer)return;
+  S.list=d.items;S.seq=d.seq||0;S.at=d.exportedAt;if(S.cur)S.cur=S.list.find(x=>x.n===S.cur.n)||null;render();
 }
-const OK_ICON='M1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 5h1v1H4zM5 4h1v1H5zM6 3h1v1H6zM7 2h1v1H7z';
-const NO_ICON=$('#chkIcon path').getAttribute('d');
-function setTop(){$('#ip').textContent=(S.host?'HOST MODE':'GUEST')+' · OOC '+S.list.length+'개'}
+async function refresh(){try{const r=await fetch(new URL('data.json',location.href).href+'?t='+Date.now(),{cache:'no-store'});if(r.ok)adopt(await r.json())}catch(e){}}
+async function pullLatest(){try{const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/data.json?ref='+GH.branch,{headers:{Accept:'application/vnd.github.raw',Authorization:'Bearer '+S.token},cache:'no-store'});if(r.ok)adopt(await r.json())}catch(e){}}
+
+/* ========== 호스트 키 ========== */
+const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function derive(k){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('fluffylove:'+k),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hx(KV.s),iterations:KV.i},base,256))}
+async function unlockToken(k){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('fluffylove-token:'+k),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hx(TK.s),iterations:310000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hx(TK.iv)},key,Uint8Array.from(atob(TK.ct),c=>c.charCodeAt(0))))}
+const OK_ICON='M1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 5h1v1H4zM5 4h1v1H5zM6 3h1v1H6zM7 2h1v1H7z',NO_ICON=$('#chkIcon path').getAttribute('d');
 function setHost(on,hint){
   const was=S.host;S.host=on;document.body.classList.toggle('host',on);
-  $('#chk').classList.toggle('ok',on);$('#chkIcon path').setAttribute('d',on?OK_ICON:NO_ICON);
-  $('#keyhint').textContent=hint;
-  if(on&&!was&&loadWork())toast('이 브라우저에 저장된 작업본을 불러왔어요');
-  if(!on&&was){S.token=null;clearTimeout(pubT);S.list=(EMBED.items||[]).slice();S.seq=EMBED.seq||0;S.base=EMBED.exportedAt||0;S.dirty=false}
-  setTop();if($('#vList').classList.contains('on'))renderList();
+  $('#chk').classList.toggle('ok',on);$('#chkIcon path').setAttribute('d',on?OK_ICON:NO_ICON);$('#keyhint').textContent=hint;
+  if(on&&!was){S.cur=null;resetEditor();if(S.token)pullLatest()}
+  if(!on&&was){S.token=null;S.listEdit=false;clearTimeout(pubT)}
+  setTop();render();
 }
-let kt,seq=0;
+let kt,kseq=0;
 $('#key').addEventListener('input',()=>{clearTimeout(kt);kt=setTimeout(checkKey,300)});
 $('#key').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(kt);checkKey()}});
 async function checkKey(){
-  const k=$('#key').value.replace(/\D/g,''),my=++seq;
+  const k=$('#key').value.replace(/\D/g,''),my=++kseq;
   if(!k)return setHost(false,'키 미입력');
   if(k.length!==11)return setHost(false,'11자리 숫자를 입력해 주세요');
-  if(!(crypto&&crypto.subtle))return setHost(false,'https 주소에서 열어 주세요');
+  if(!(window.crypto&&crypto.subtle))return setHost(false,'https 주소에서 열어 주세요');
   $('#keyhint').textContent='확인 중…';
-  const ok=(await derive(k))===KV.h;if(my!==seq)return;
+  const ok=(await derive(k))===KV.h;if(my!==kseq)return;
   if(ok){try{S.token=await unlockToken(k)}catch(e){S.token=null}}else S.token=null;
-  if(my!==seq)return;
+  if(my!==kseq)return;
   setHost(ok,ok?(S.token?'호스트 모드 ON · 자동 게시 켜짐':'호스트 모드 ON · 토큰 해제 실패'):'키가 달라요');
-  if(ok&&S.dirty)autoPublish(800);
 }
 
-/* ---------- route ---------- */
-function route(){
-  const m=/^#ooc-(\d+)$/.exec(location.hash);if(!m)return;
-  const it=S.list.find(x=>String(x.n)===m[1]);
-  if(it){show(it);open('area')}else toast('#'+m[1]+' OOC를 찾을 수 없어요');
-}
+/* ========== 링크로 접속 ========== */
+function route(){const m=/^#ooc-(\d+)$/.exec(location.hash);if(!m)return false;const it=S.list.find(x=>String(x.n)===m[1]);if(!it)return false;
+  if(!S.host){S.cur=it;openWin('ooc')}return true}
 addEventListener('hashchange',route);
-setTop();route();
+setTop();
+const routed=route();
+refresh().then(()=>{if(!routed&&location.hash.startsWith('#ooc-')&&!route())toast('해당 OOC를 찾을 수 없어요')});
 }
-</script></body></html>
+</script>
+</body>
+</html>
