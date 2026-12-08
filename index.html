@@ -535,13 +535,13 @@ $('#exportBtn').onclick=()=>{download(buildIndex(S.list,S.seq,Date.now()),'index
 /* ---------- GitHub 자동 게시 ---------- */
 const GH = {owner:'bear-care-club', repo:'fluffy-lovely', branch:'main'};
 // GitHub 토큰: 호스트 키로만 풀리는 AES-GCM 암호문 (원문 없음)
-const TK = {"s":"fc94861aef3c3e7e64abe2d6739043ab","iv":"2fb03a3a86b599fcaf2d7fd7","ct":"kicWiv6/xN87iVBqR2hKY+X0EydA3JHhrZnF65jEBnNoyE9l/Vylsu1WWlUmgwMUrxFJOK3k2oT2NIcSM0sEEp21WVzqK3Yjcr2AUK9OB4FIEB4S+fEpfxEbE8VIJDVbHD6OPebYz1F/x7IX9A=="};
+const TK = {"s":"050811932eab6a185ab1ceef2edfae2e","iv":"79d510cf5801ce995ab97d57","ct":"n6N5gQtcAzTciLGJvtcnJ/cEohA/nrjhKXBtXwELcgJGXBRDDVsJw9RI1gvro7C7ayeumq3D4GP0gNKTPN8YH3pWc2daL1ElQmBTCOddqy0EVS2LHEHZJjgtzRY+HaQI46DRa0F1Iqa7fFDNeg=="};
 function ghState(t,bad){const e=$('#ghState');if(e){e.textContent=t;e.style.color=bad?'#d6336c':'#1f6fd0'}}
 async function gh(path,opt={}){
   const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,Object.assign({},opt,{headers:{
     'Accept':'application/vnd.github+json','Authorization':'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){const msg=r.status===401?'토큰이 만료됐거나 올바르지 않아요':r.status===403?'토큰에 쓰기 권한이 없어요':r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요':(j.message||('HTTP '+r.status));throw new Error(msg)}
+  if(!r.ok){const msg=r.status===401?'토큰이 만료됐거나 올바르지 않아요':r.status===403?('권한 거부: '+(j.message||'토큰 권한을 확인해 주세요')):r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요':(j.message||('HTTP '+r.status));throw new Error(msg)}
   return j;
 }
 async function ghPublish(){
