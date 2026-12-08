@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fluffy Love OOC</title>
-<meta name="description" content="Fluffy Lovely: OOC 백업">
-<meta property="og:title" content="Fluffy Lovely: OOC 백업">
+<meta name="description" content="Fluffy Love OOC 백업">
+<meta property="og:title" content="Fluffy Love OOC">
 <meta property="og:description" content="OOC 백업 · 복사해서 가져가세요">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Jua&family=DotGothic16&display=swap" rel="stylesheet">
@@ -322,17 +322,8 @@ textarea.f{min-height:160px;resize:vertical}
         <button class="pill s" data-view="order">내 순서</button><button class="pill s" data-view="date">날짜별</button><button class="pill s" data-view="title">제목별</button>
         <span class="hostonly" style="margin-left:auto;gap:8px;flex-wrap:wrap;align-items:center"><button class="pill s g" id="addNew">+ 새 OOC</button><button class="pill s" id="exportBtn">백업 내려받기</button></span>
         <div class="hostonly" style="font-size:13px;width:100%"><span id="expState"></span></div>
-        <details class="card hostonly gh">
-          <summary>GitHub 게시 설정</summary>
-          <div class="ghg">
-            <label>GitHub 계정<input class="f" id="ghOwner" autocomplete="off" placeholder="username"></label>
-            <label>저장소 이름<input class="f" id="ghRepo" autocomplete="off" placeholder="fluffy-ooc"></label>
-            <label>브랜치<input class="f" id="ghBranch" autocomplete="off" placeholder="main"></label>
-            <label>토큰 (이 브라우저에만 저장)<input class="f" id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-          </div>
-          <div class="row" style="margin-top:10px"><button class="pill s" id="ghSave">설정 저장</button><button class="pill s r" id="ghForget">토큰 지우기</button></div>
-        </details>
-        <div class="row hostonly" style="align-items:center;width:100%"><button class="pill g" id="ghPub">GitHub에 게시</button><span id="ghState" style="font-size:13px"></span></div>
+        
+        <div class="row hostonly" style="align-items:center;width:100%"><span id="ghState" style="font-size:13px">저장하면 GitHub에 자동 게시돼요</span><button class="pill s" id="ghPub" style="margin-left:auto">지금 게시</button></div>
       </div>
       <div id="list" style="display:grid;gap:14px"></div>
     </div>
@@ -362,7 +353,7 @@ const $ = s => document.querySelector(s);
 const KV = {s:'3b5d9c43d4813992aee5a4701bea48fe', h:'e8b62849e3a73986b1dfa529e639114a58e67837b2110aa3a5ec8f6442016f66', i:310000};
 const LS = 'fluffy_ooc_work_v1';
 const EMBED = JSON.parse($('#ooc-data').textContent || '{}');
-const S = {base:EMBED.exportedAt||0, list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, view:'order', cur:null, editId:null, draftImg:'', host:false, dirty:false};
+const S = {ver:0, token:null, base:EMBED.exportedAt||0, list:(EMBED.items||[]).slice(), seq:EMBED.seq||0, view:'order', cur:null, editId:null, draftImg:'', host:false, dirty:false};
 
 const toast = m => {const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
 async function copy(text,msg){
@@ -373,15 +364,15 @@ async function copy(text,msg){
 const pad = n => String(n).padStart(2,'0');
 const fmt = ms => {const d=new Date(ms);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())};
 const imgSrc = it => it && it.img && (it.img.startsWith('data:image/') || it.img.startsWith('https://') || /^img\/[\w.-]+$/.test(it.img)) ? it.img : '';
-const SITE = () => location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'').replace(/\/?$/,'/');
-const linkOf = it => SITE() + 'ooc/' + it.n + '/';
+const SITE = 'https://bear-care-club.github.io/fluffy-lovely/';
+const linkOf = it => SITE + 'ooc/' + it.n + '/';
 
 /* ---------- 작업본 저장 (호스트 브라우저) ---------- */
 function saveWork(){
-  S.dirty=true;
+  S.dirty=true;S.ver++;
   try{localStorage.setItem(LS,JSON.stringify({base:S.base,dirty:true,seq:S.seq,items:S.list}))}
   catch(e){toast('브라우저 저장 공간이 부족해요. GitHub에 게시해 주세요')}
-  updateStatus();setTop();
+  updateStatus();setTop();autoPublish(1200);
 }
 function loadWork(){
   try{const w=JSON.parse(localStorage.getItem(LS)||'null');
@@ -392,7 +383,7 @@ function loadWork(){
 }
 function updateStatus(){
   const el=$('#expState');if(!el)return;
-  el.textContent=S.dirty?'GitHub에 게시하지 않은 변경이 있어요 (링크는 게시 후 생겨요)':'게시된 최신 상태';
+  el.textContent=S.dirty?'게시 대기 중인 변경이 있어요':'게시된 최신 상태';
   el.style.color=S.dirty?'#d6336c':'#2b8a3e';
 }
 
@@ -514,7 +505,7 @@ $('#eSave').onclick=()=>{
   else{S.seq=Math.max(S.seq,...S.list.map(x=>x.n||0))+1;it={n:S.seq,title:d.title,body:d.body,img:d.img,created:Date.now()};S.list.push(it);S.editId=it.n}
   saveWork();show(it);
   $('#edHead').textContent='편집 툴 · #'+it.n+' 수정 중';
-  toast('#'+it.n+' 저장했어요 · 공개하려면 HTML 내보내기');
+  toast('#'+it.n+' 저장 · 링크 자동 생성 중');
 };
 
 /* ---------- 빌드 ---------- */
@@ -541,69 +532,70 @@ function oocPage(it,site){
 const download=(text,name)=>{const blob=new Blob([text],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 $('#exportBtn').onclick=()=>{download(buildIndex(S.list,S.seq,Date.now()),'index.html');toast('백업용 index.html을 내려받았어요')};
 
-/* ---------- GitHub 게시 ---------- */
-const GHK='fluffy_ooc_github_v1';
-function ghGuess(){
-  const h=location.hostname,m=/^([\w-]+)\.github\.io$/i.exec(h);if(!m)return {};
-  const seg=location.pathname.split('/').filter(Boolean)[0];
-  return {owner:m[1],repo:(seg&&seg!=='index.html')?seg:h};
-}
-function ghLoad(){let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'{}')}catch(e){}
-  const g=ghGuess();$('#ghOwner').value=c.owner||g.owner||'';$('#ghRepo').value=c.repo||g.repo||'';$('#ghBranch').value=c.branch||'main';$('#ghToken').value=c.token||''}
-function ghConf(){return {owner:$('#ghOwner').value.trim(),repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim()||'main',token:$('#ghToken').value.trim()}}
-$('#ghSave').onclick=()=>{try{localStorage.setItem(GHK,JSON.stringify(ghConf()));toast('GitHub 설정을 이 브라우저에 저장했어요')}catch(e){toast('저장 실패')}};
-$('#ghForget').onclick=()=>{try{localStorage.removeItem(GHK)}catch(e){}$('#ghToken').value='';toast('토큰을 지웠어요')};
-const ghSite=c=>'https://'+c.owner.toLowerCase()+'.github.io/'+(c.repo.toLowerCase()===c.owner.toLowerCase()+'.github.io'?'':c.repo+'/');
-function ghState(t,bad){const e=$('#ghState');e.textContent=t;e.style.color=bad?'#d6336c':'#1f6fd0'}
-async function gh(c,path,opt={}){
-  const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)+path,Object.assign({},opt,{headers:{
-    'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));
+/* ---------- GitHub 자동 게시 ---------- */
+const GH = {owner:'bear-care-club', repo:'fluffy-lovely', branch:'main'};
+// GitHub 토큰: 호스트 키로만 풀리는 AES-GCM 암호문 (원문 없음)
+const TK = {"s":"fc94861aef3c3e7e64abe2d6739043ab","iv":"2fb03a3a86b599fcaf2d7fd7","ct":"kicWiv6/xN87iVBqR2hKY+X0EydA3JHhrZnF65jEBnNoyE9l/Vylsu1WWlUmgwMUrxFJOK3k2oT2NIcSM0sEEp21WVzqK3Yjcr2AUK9OB4FIEB4S+fEpfxEbE8VIJDVbHD6OPebYz1F/x7IX9A=="};
+function ghState(t,bad){const e=$('#ghState');if(e){e.textContent=t;e.style.color=bad?'#d6336c':'#1f6fd0'}}
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,Object.assign({},opt,{headers:{
+    'Accept':'application/vnd.github+json','Authorization':'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){const msg=r.status===401?'토큰이 올바르지 않아요':r.status===403?'토큰에 쓰기 권한이 없어요':r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요 (README를 하나 만들어 주세요)':(j.message||('HTTP '+r.status));throw new Error(msg)}
+  if(!r.ok){const msg=r.status===401?'토큰이 만료됐거나 올바르지 않아요':r.status===403?'토큰에 쓰기 권한이 없어요':r.status===404?'저장소/브랜치를 찾을 수 없어요':r.status===409?'저장소가 비어 있어요':(j.message||('HTTP '+r.status));throw new Error(msg)}
   return j;
 }
 async function ghPublish(){
-  const c=ghConf();
-  if(!c.owner||!c.repo||!c.token){ghState('계정, 저장소, 토큰을 입력해 주세요',true);return}
-  const b=$('#ghPub');b.disabled=true;
+  if(!S.token){ghState('호스트 키를 입력해야 게시돼요',true);return false}
+  const v0=S.ver,items=S.list.map(x=>Object.assign({},x)),uploaded=[];
   try{
-    ghState('GitHub 연결 중…');
-    const ref=await gh(c,'/git/ref/heads/'+encodeURIComponent(c.branch));
-    const head=await gh(c,'/git/commits/'+ref.object.sha);
-    const tree=await gh(c,'/git/trees/'+head.tree.sha+'?recursive=1');
+    ghState('GitHub에 게시 중…');
+    const ref=await gh('/git/ref/heads/'+GH.branch);
+    const head=await gh('/git/commits/'+ref.object.sha);
+    const tree=await gh('/git/trees/'+head.tree.sha+'?recursive=1');
     const have=new Set((tree.tree||[]).filter(x=>x.type==='blob').map(x=>x.path));
-    const site=ghSite(c),entries=[],keep=new Set(['index.html','.nojekyll']);
-    const items=S.list.map(x=>Object.assign({},x));
-    let k=0;
+    const entries=[],keep=new Set();
     for(const it of items){
       if(it.img&&it.img.startsWith('data:image/')){
-        ghState('이미지 올리는 중… '+(++k));
         const m=/^data:image\/(\w+);base64,(.+)$/.exec(it.img);
-        const ext=m[1]==='jpeg'?'jpg':m[1],path='img/'+it.n+'-'+Date.now().toString(36)+'.'+ext;
-        const blob=await gh(c,'/git/blobs',{method:'POST',body:JSON.stringify({content:m[2],encoding:'base64'})});
-        entries.push({path,mode:'100644',type:'blob',sha:blob.sha});it.img=path;
+        const path='img/'+it.n+'-'+Date.now().toString(36)+'.'+(m[1]==='jpeg'?'jpg':m[1]);
+        const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:m[2],encoding:'base64'})});
+        entries.push({path,mode:'100644',type:'blob',sha:blob.sha});uploaded.push({n:it.n,data:it.img,path});it.img=path;
       }
       if(it.img&&it.img.startsWith('img/'))keep.add(it.img);
       const p='ooc/'+it.n+'/index.html';keep.add(p);
-      entries.push({path:p,mode:'100644',type:'blob',content:oocPage(it,site)});
+      entries.push({path:p,mode:'100644',type:'blob',content:oocPage(it,SITE)});
     }
     const at=Date.now();
     entries.push({path:'index.html',mode:'100644',type:'blob',content:buildIndex(items,S.seq,at)});
     if(!have.has('.nojekyll'))entries.push({path:'.nojekyll',mode:'100644',type:'blob',content:''});
     for(const p of have)if((/^ooc\/\d+\/index\.html$/.test(p)||/^img\//.test(p))&&!keep.has(p))entries.push({path:p,mode:'100644',type:'blob',sha:null});
-    ghState('커밋 만드는 중…');
-    const nt=await gh(c,'/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree:entries})});
-    const cm=await gh(c,'/git/commits',{method:'POST',body:JSON.stringify({message:'OOC 업데이트 ('+items.length+'개)',tree:nt.sha,parents:[head.sha]})});
-    await gh(c,'/git/refs/heads/'+encodeURIComponent(c.branch),{method:'PATCH',body:JSON.stringify({sha:cm.sha})});
-    S.list=items;S.base=at;S.dirty=false;
-    try{localStorage.setItem(LS,JSON.stringify({base:at,dirty:false,seq:S.seq,items}))}catch(e){}
-    updateStatus();renderList();
-    ghState('게시 완료! 1~2분 뒤 '+site+' 에 반영돼요');toast('GitHub에 게시했어요');
-  }catch(e){ghState('게시 실패: '+e.message,true)}
-  b.disabled=false;
+    const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree:entries})});
+    const cm=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'OOC 업데이트 ('+items.length+'개)',tree:nt.sha,parents:[head.sha]})});
+    await gh('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:cm.sha})});
+    for(const u of uploaded){const it=S.list.find(x=>x.n===u.n&&x.img===u.data);if(it)it.img=u.path}
+    if(S.draftImg&&uploaded.some(u=>u.data===S.draftImg))S.draftImg=uploaded.find(u=>u.data===S.draftImg).path;
+    S.base=at;S.dirty=S.ver!==v0;
+    try{localStorage.setItem(LS,JSON.stringify({base:at,dirty:S.dirty,seq:S.seq,items:S.list}))}catch(e){}
+    updateStatus();if($('#vList').classList.contains('on'))renderList();
+    ghState('게시 완료 · 1~2분 뒤 링크가 열려요');
+    return S.ver===v0;
+  }catch(e){ghState('게시 실패: '+e.message+' (지금 게시로 다시 시도)',true);return true}
 }
-$('#ghPub').onclick=ghPublish;
-ghLoad();
+let pubBusy=false,pubAgain=false,pubT;
+function autoPublish(delay){if(!S.host)return;clearTimeout(pubT);ghState('잠시 뒤 자동 게시…');pubT=setTimeout(runPub,delay)}
+async function runPub(){
+  if(pubBusy){pubAgain=true;return}
+  pubBusy=true;const done=await ghPublish();pubBusy=false;
+  if(pubAgain||!done){pubAgain=false;if(S.dirty&&S.token)runPub()}
+}
+$('#ghPub').onclick=()=>{clearTimeout(pubT);runPub()};
+async function unlockToken(k){
+  const hx=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode('fluffylove-token:'+k),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hx(TK.s),iterations:310000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const ct=Uint8Array.from(atob(TK.ct),c=>c.charCodeAt(0));
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hx(TK.iv)},key,ct));
+}
 
 /* ---------- host key ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -620,7 +612,7 @@ function setHost(on,hint){
   $('#chk').classList.toggle('ok',on);$('#chkIcon path').setAttribute('d',on?OK_ICON:NO_ICON);
   $('#keyhint').textContent=hint;
   if(on&&!was&&loadWork())toast('이 브라우저에 저장된 작업본을 불러왔어요');
-  if(!on&&was){S.list=(EMBED.items||[]).slice();S.seq=EMBED.seq||0;S.base=EMBED.exportedAt||0;S.dirty=false}
+  if(!on&&was){S.token=null;clearTimeout(pubT);S.list=(EMBED.items||[]).slice();S.seq=EMBED.seq||0;S.base=EMBED.exportedAt||0;S.dirty=false}
   setTop();if($('#vList').classList.contains('on'))renderList();
 }
 let kt,seq=0;
@@ -633,7 +625,10 @@ async function checkKey(){
   if(!(crypto&&crypto.subtle))return setHost(false,'https 주소에서 열어 주세요');
   $('#keyhint').textContent='확인 중…';
   const ok=(await derive(k))===KV.h;if(my!==seq)return;
-  setHost(ok,ok?'호스트 모드 ON · 편집 가능':'키가 달라요');
+  if(ok){try{S.token=await unlockToken(k)}catch(e){S.token=null}}else S.token=null;
+  if(my!==seq)return;
+  setHost(ok,ok?(S.token?'호스트 모드 ON · 자동 게시 켜짐':'호스트 모드 ON · 토큰 해제 실패'):'키가 달라요');
+  if(ok&&S.dirty)autoPublish(800);
 }
 
 /* ---------- route ---------- */
