@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "title": "Bear Care Club",
+  "subtitle": "cozy fluffy Lov3",
+  "theme": "sky",
+  "nick": "곰",
+  "status": "폭신폭신 오늘도 좋은 하루 🐻",
+  "pairs": [
+    {
+      "name": "단바냐",
+      "emo": "🐿️♥🐻",
+      "heart": "#b08a68",
+      "f": {
+        "name": "청단"
+      },
+      "m": {
+        "name": "이반"
+      },
+      "blocks": []
+    },
+    {
+      "name": "미카엘",
+      "emo": "🐼♥🪼",
+      "heart": "#2f5fe0",
+      "f": {
+        "name": "미야"
+      },
+      "m": {
+        "name": "카시엘"
+      },
+      "blocks": []
+    },
+    {
+      "name": "랑샤오",
+      "emo": "🐺♥🍊",
+      "heart": "#2f6a1e",
+      "f": {
+        "name": "주창얀"
+      },
+      "m": {
+        "name": "허즈랑"
+      },
+      "blocks": []
+    }
+  ],
+  "cats": [
+    {
+      "name": "단바냐",
+      "subs": [
+        "서사",
+        "일상",
+        "세례부",
+        "OOC"
+      ]
+    },
+    {
+      "name": "미카엘",
+      "subs": [
+        "서사",
+        "동거",
+        "OOC"
+      ]
+    },
+    {
+      "name": "랑샤오",
+      "subs": [
+        "서사",
+        "구룡성채",
+        "탈출",
+        "대학생",
+        "OOC"
+      ]
+    },
+    {
+      "name": "CDD",
+      "subs": []
+    },
+    {
+      "name": "그외",
+      "subs": []
+    }
+  ],
+  "aboutBlocks": [],
+  "cards": {
+    "trait": [],
+    "ng": []
+  },
+  "gallery": [],
+  "dist": [],
+  "event": "",
+  "mail": null,
+  "beauty": [],
+  "beautyLink": "",
+  "friends": {
+    "banners": [],
+    "people": []
+  },
+  "intro": "어서 오세요! 🐻💙",
+  "about": "",
+  "letterLink": "",
+  "bgmAutoplay": true,
+  "bgm": [],
+  "locks": {
+    "normal": {
+      "name": "비밀글",
+      "hint": "000night",
+      "salt": "",
+      "iter": 300000
+    },
+    "adult": {
+      "name": "19금",
+      "hint": "아기곰!",
+      "salt": "",
+      "iter": 300000
+    },
+    "gallery": {
+      "name": "N 갤러리",
+      "hint": "백야를 보기 좋은 날",
+      "salt": "",
+      "iter": 300000,
+      "check": null
+    },
+    "dist": {
+      "name": "배포",
+      "hint": "",
+      "salt": "",
+      "iter": 300000,
+      "check": null
+    }
+  },
+  "host": null
+}

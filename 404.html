@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>준비 중 · Bear Care Club</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:14px;color:#2f6fe8;
+    font-family:"Galmuri11","DotGothic16","Dotum","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  .win{width:min(100%,360px);border:2px solid #7fd0fa;border-radius:20px;overflow:hidden;text-align:center;
+    background:linear-gradient(165deg,rgba(212,240,255,.78) 0%,rgba(234,247,255,.76) 52%,rgba(255,246,200,.76) 100%);
+    box-shadow:0 0 0 3px rgba(255,255,255,.6),0 10px 26px rgba(70,150,225,.22)}
+  .tb{height:36px;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 14px;
+    background:linear-gradient(rgba(206,238,255,.95),rgba(180,226,251,.9));border-bottom:1.5px solid rgba(127,208,250,.7)}
+  .tb i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9f1ff 0 18%,#6fc0fb 45%,#3f9bf0 100%);box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+  .body{padding:30px 20px 26px;display:grid;gap:14px;justify-items:center}
+  .bear{font-size:52px;animation:floaty 4.2s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+  p{margin:0;font-size:15px;line-height:1.7;text-shadow:0 1px 0 #fff}
+  a{display:inline-block;margin-top:4px;padding:7px 20px;border:2px solid #e8a400;border-radius:999px;font-weight:700;color:#2a45b0;text-decoration:none;
+    background:linear-gradient(#fff9b0 0%,#ffe45c 45%,#ffc928 100%);box-shadow:0 3px 0 #d28e00,inset 0 2px 0 rgba(255,255,255,.9)}
+  a:active{transform:translateY(2px);box-shadow:0 1px 0 #d28e00}
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="tb"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="bear">🐻💙</div>
+      <p>아직 곰이 이 방을 꾸미는 중이에요.<br>조금만 기다려 주세요!</p>
+      <!-- 404.html은 어떤 주소에서든 뜨기 때문에 여기만 레포 이름을 넣은 절대 경로를 써요 -->
+      <a href="/fluffy-time/">main</a>
+    </div>
+  </div>
+</body>
+</html>
